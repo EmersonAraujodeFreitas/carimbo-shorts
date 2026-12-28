@@ -9,6 +9,7 @@ RAIZ=Path(__file__).resolve().parent.parent
 CATS=['geral','fofoca','politica','futebol','humor','curiosidades','games','musica','tv','noticias','familia']
 UA={'User-Agent':'Mozilla/5.0 (compatible; CarimboShorts/1.0)','Accept-Language':'pt-BR,pt;q=0.9'}
 class Erro(Exception):pass
+longo=lambda:os.environ.get('TIPO')=='video' or (os.environ.get('TIPO')=='dia' and os.environ.get('LONGA')=='sim')
 def baixa(u,dados=None,cab=None,t=20,lim=3_000_000):
     r=urllib.request.Request(u,data=dados,headers={**UA,**(cab or {})});
     with urllib.request.urlopen(r,timeout=t) as f:b=f.read(lim);return b.decode(f.headers.get_content_charset() or 'utf-8','replace')
@@ -99,6 +100,17 @@ def historico():
     repo=os.environ.get('GITHUB_REPOSITORY','EmersonAraujodeFreitas/carimbo-shorts');t=tenta(baixa,f'https://raw.githubusercontent.com/{repo}/videos/historico.json') or '[]';h=json.loads(t)
     if not h:h=[x['tema']['titulo'] for x in json.loads(tenta(baixa,f'https://raw.githubusercontent.com/{repo}/videos/fila.json') or '[]')]
     return h
+_li=None
+def licoes():
+    """O que o Vigia aprendeu com o canal e com o mercado. Entra nos pedidos à IA."""
+    global _li
+    if _li is None:
+        repo=os.environ.get('GITHUB_REPOSITORY','EmersonAraujodeFreitas/carimbo-shorts');_li=''
+        try:
+            c=json.loads(tenta(baixa,f'https://raw.githubusercontent.com/{repo}/dados/canal.json?t={int(time.time()//600)}') or '{}');xs=[limpo(str(x['t']))[:160] for x in c.get('licoes',{}).get('lista',[])][:6];tp=[f"{limpo(v['t'])[:80]} ({v['v']} views)" for v in sorted(c.get('videos',[]),key=lambda v:-v['v'])[:3] if v['v']>0]
+            if xs:_li='O QUE O CANAL APRENDEU COM OS NÚMEROS (use para decidir assunto, gancho e título, sem forçar):\n- '+'\n- '.join(xs+(['os vídeos do canal com mais views: '+'; '.join(tp)] if tp else []));diz(None,None,[f'professor: {len(xs)} lições aplicadas'])
+        except Exception as e:print('  lições:',type(e).__name__)
+    return _li
 # ---------- link de react ----------
 PLAT={'youtube.com':'YouTube','youtu.be':'YouTube','twitch.tv':'Twitch','kick.com':'Kick','tiktok.com':'TikTok','instagram.com':'Instagram','facebook.com':'Facebook','fb.watch':'Facebook','x.com':'X','twitter.com':'X','vimeo.com':'Vimeo','dailymotion.com':'Dailymotion','kwai.com':'Kwai'}
 OE={'YouTube':'https://www.youtube.com/oembed?format=json&url=','TikTok':'https://www.tiktok.com/oembed?url=','Vimeo':'https://vimeo.com/api/oembed.json?url=','Dailymotion':'https://www.dailymotion.com/services/oembed?format=json&url=','X':'https://publish.twitter.com/oembed?omit_script=1&url='}
@@ -141,7 +153,7 @@ JSON: {{"titulo":"tema em até 90 letras","cat":"uma de {'|'.join(CATS)}","angul
     if not ev:raise Erro('Não achei fonte confiável sobre este tema. Escreva de outro jeito.')
     return {'tema':{'titulo':limpo(str(j.get('titulo') or t))[:150],'cat':j['cat'] if j.get('cat') in CATS else 'geral','tipo':'tema pedido'},'angulo':str(j.get('angulo',''))[:500],'porque':'Tema pedido por você.','provas':ev}
 # ---------- escolha do assunto ----------
-def acha_assunto():
+def candidatos():
     tr,nt,rd=coleta();ja=historico()
     if not tr and not nt:raise Erro('As fontes de notícias não responderam agora. Tente de novo em alguns minutos.')
     cs=[]
@@ -152,8 +164,32 @@ def acha_assunto():
         if n['url'] in usados:continue
         par=[q for q in nt if q['fonte']!=n['fonte'] and len(pal(q['titulo'])&pal(n['titulo']))>=3][:2]
         cs.append({'assunto':n['titulo'],'sinal':f'notícia de hoje em {1+len(par)} veículo(s)','noticias':[n]+par})
-    cs=[c for c in cs if c['noticias']][:90];ver=[{'n':i,'assunto':c['assunto'],'sinal':c['sinal'],'manchetes':[f"{q['fonte']}: {q['titulo']}" for q in c['noticias'][:3]]} for i,c in enumerate(cs)]
+    cs=[c for c in cs if c['noticias']][:90];return cs,[{'n':i,'assunto':c['assunto'],'sinal':c['sinal'],'manchetes':[f"{q['fonte']}: {q['titulo']}" for q in c['noticias'][:3]]} for i,c in enumerate(cs)],rd,ja
+FOCO={'futebol':'futebol e esportes','famosos':'famosos, música, TV e cinema','tecnologia':'tecnologia, jogos e ciência','dinheiro':'economia do dia a dia, preços, trabalho e serviços','curioso':'curiosidades, natureza e histórias incomuns'}
+FORA='morte, tragédia, crime, violência, acusação contra pessoa, doença ou vida íntima de alguém, menores de idade, aposta como incentivo, propaganda e política eleitoral'
+def acha_dia():
+    """Junta os principais assuntos do dia, cada um com fonte lida de verdade."""
+    cs,ver,rd,ja=candidatos();fo=FOCO.get(os.environ.get('UNIVERSO',''),'');hj=f'{datetime.date.today():%d/%m/%Y}';q=5 if longo() else 4
+    j=ia(f"""Você é o editor de um resumo diário brasileiro no YouTube. Hoje é {hj}. Escolha 9 assuntos bem diferentes entre si que o Brasil está comentando hoje, do mais forte para o mais fraco.
+{('Só valem assuntos de '+fo+'.') if fo else 'Misture áreas: esporte, famosos, tecnologia, dinheiro, curiosidade, serviço.'}
+{licoes()}
+Prefira os que têm sinal forte, fato concreto e imagem fácil de imaginar. Descarte: {FORA}.
+{AVISO}
+{dados({'candidatos':ver,'shorts_em_alta':rd})}
+JSON: {{"escolhas":[{{"n":0,"curto":"nome do assunto em até 18 letras","angulo":"o fato mais surpreendente"}}]}}""",.5);ps=[];nomes=[];ang=[]
+    for e in j.get('escolhas') or []:
+        if len(nomes)>=q:break
+        try:c=cs[int(e['n'])];cu=re.sub('[<>]','',limpo(str(e['curto'])))[:20]
+        except (KeyError,ValueError,IndexError,TypeError):continue
+        with ThreadPoolExecutor(3) as ex:pg=[p for p in ex.map(pagina,c['noticias'][:3]) if p][:2]
+        if not cu or not pg or cu in nomes:continue
+        nomes.append(cu);ang.append(f"{len(nomes)}. {cu}: {limpo(str(e.get('angulo','')))[:200]}");diz(None,None,[f'assunto {len(nomes)}: {cu}']);ps+=[{**p,'texto':p['texto'][:3000],'assunto':len(nomes)} for p in pg]
+    if len(nomes)<3:raise Erro('Poucos assuntos de hoje passaram na conferência de fontes. Tente de novo mais tarde ou escolha Tudo.')
+    return {'tema':{'titulo':f"{len(nomes)} assuntos de {hj}"+(f': {fo.split(",")[0].split(" e ")[0]}' if fo else ''),'cat':'futebol' if os.environ.get('UNIVERSO')=='futebol' else 'noticias','tipo':'assuntos do dia'},'angulo':'\n'.join(ang),'porque':'Os assuntos mais fortes de hoje: '+', '.join(nomes)+'.','provas':ps,'dia':nomes}
+def acha_assunto():
+    cs,ver,rd,ja=candidatos()
     j=ia(f"""Você é o editor de um canal brasileiro de YouTube Shorts com narração e desenhos animados. Hoje é {datetime.date.today():%d/%m/%Y}. Escolha os 5 assuntos com mais chance de viralizar, do melhor para o pior.
+{licoes()}
 Compare: força do sinal, surpresa, emoção, utilidade para muita gente, chance de contar com desenhos em 40 segundos e fatos fáceis de confirmar.
 Descarte: morte, tragédia, crime, violência, acusação contra pessoa, doença ou vida íntima de alguém, menores de idade, aposta como incentivo, propaganda e política eleitoral. Descarte também o que o canal já fez.
 {AVISO}
@@ -226,7 +262,7 @@ def cena(c,ult,tag_=''):
     return r
 norma=lambda s:re.sub(r'\W+',' ',str(s).lower()).strip()
 def confere(j,provas,obra=''):
-    vid=os.environ.get('TIPO')=='video'
+    vid=longo()
     er=[];fs=j.get('falas') if isinstance(j.get('falas'),list) else [];tx=[norma(p['titulo']+' '+p['texto']) for p in provas];out=[];nu=set(re.findall(r'\d+',re.sub(r'(?<=\d)[.](?=\d{3})','',' '.join(p['titulo']+' '+p['texto'] for p in provas))))
     if not ((20,30) if vid else (8,12))[0]<=len(fs)<=((20,30) if vid else (8,12))[1]:er.append(f"são {len(fs)} falas; use de {'22 a 28' if vid else '9 a 11'}")
     for i,f in enumerate(fs):
@@ -265,10 +301,10 @@ def etiquetas(hs):
     for h in hs:
         h='#'+re.sub(r'\W','',unicodedata.normalize('NFD',str(h)).encode('ascii','ignore').decode()).lower()
         if 3<len(h)<=30 and h not in t and h!='#shorts':t.append(h)
-    return t[:5]+([] if os.environ.get('TIPO')=='video' or os.environ.get('LONGA')=='sim' else ['#shorts'])
+    return t[:5]+([] if longo() or os.environ.get('LONGA')=='sim' else ['#shorts'])
 def direcao(P):
     """Com a Cloudflare ligada, troca as cenas prontas por imagens de IA dirigidas fala a fala."""
-    R=json.loads((P/'roteiro.json').read_text());b=json.loads((P/'assunto.json').read_text());ob=(b.get('react') or {}).get('obra','');vid=os.environ.get('TIPO')=='video'
+    R=json.loads((P/'roteiro.json').read_text());b=json.loads((P/'assunto.json').read_text());ob=(b.get('react') or {}).get('obra','');vid=longo()
     j=ia(f"""Você é diretor de fotografia de cinema. Crie uma cena filmada, realista e impactante para cada fala deste {'vídeo' if vid else 'Short'}, na mesma ordem.
 Tema: {b['tema']['titulo']}
 {dados([{'n':i+1,'fala':f['texto']} for i,f in enumerate(R['falas'])])}
@@ -291,6 +327,7 @@ JSON: {{"elenco":[{{"nome":"","visual":"em inglês, 25 a 45 palavras, muito espe
         elif v.get('tipo')=='pergunta':p['placa']=v.get('texto')
         elif pl:p['placa']=pl
         if ob and 'cineminha'==v.get('tipo'):p['tag']=ob[:22]
+        if f.get('bloco'):p['bloco']=f['bloco'];p.pop('placa',None)
         palco[id]=p;f['cena']=id;f.pop('tremor',None);out.append({'id':id,'imagem':limpo(str(q.get('imagem')))[:420],'mostra':f['texto'],'personagens':[x for x in q.get('personagens') or [] if x in el][:3],'plano':q.get('plano'),'quem':''})
     ant={c:f'i{i}' for i,c in enumerate(velho)};R['efeitos']=[{**e,'cena':ant.get(e['cena'],e['cena'])} for e in R.get('efeitos',[])];R['efeitos']=[e for e in R['efeitos'] if e['cena'] in palco];R['palco']=palco;R['corte']=True;R['elenco']={'narrador':{'tipo':'homem jovem','voz':'Puck'}}
     if vid:R['larg'],R['alt']=1920,1080
@@ -309,11 +346,12 @@ def imagens(P):
         f=json.loads((P/'ficha.json').read_text());f['pagina']['descricao']+='\nImagens e voz criadas com inteligência artificial.';(P/'ficha.json').write_text(json.dumps(f,ensure_ascii=False,indent=1))
     (P/'roteiro.json').write_text(json.dumps(R,ensure_ascii=False,indent=1))
 def roteiro(P):
-    b=json.loads((P/'assunto.json').read_text());pv=b['provas'];num=[{'prova':i,**{k:p[k] for k in('fonte','titulo','texto')}} for i,p in enumerate(pv)];re_=b.get('react')
-    vid=os.environ.get('TIPO')=='video'
+    b=json.loads((P/'assunto.json').read_text());pv=b['provas'];dia=b.get('dia');num=[{'prova':i,**({'assunto':p['assunto']} if 'assunto' in p else {}),**{k:p[k] for k in('fonte','titulo','texto')}} for i,p in enumerate(pv)];re_=b.get('react')
+    vid=longo()
     base=f"""Você escreve {'vídeos' if vid else 'YouTube Shorts'} brasileiros que prendem até o fim. Hoje é {datetime.date.today():%d/%m/%Y}.
 Tema: {b['tema']['titulo']}
 Ângulo: {b['angulo']}
+{licoes()}
 {AVISO}
 {dados(num)}
 REGRAS DO TEXTO
@@ -324,6 +362,7 @@ REGRAS DO TEXTO
 - Conte com as suas palavras: não copie frases das provas no "texto". O que ainda não é certo, trate como possibilidade. Atribua o que for declaração de alguém.
 - Sem acusação, ofensa, conselho de saúde ou de dinheiro, sem tomar lado em política e sem promessa falsa.
 {'- É um comentário em primeira pessoa do narrador do canal, com opinião própria e humor respeitoso. Nunca fale em robô ou mascote. Cite o streamer pelo nome uma vez. Não invente a reação dele nem o que ele disse. Sem contar o final da obra.\n- O formato é o cineminha: uma turma de amigos assistindo pela primeira vez. Use a cena cineminha em 5 ou 6 falas, com emoji e placa diferentes em cada uma, inclusive na primeira. A placa é a reação da turma, como "Que homem é esse?!". As outras falas usam pelo menos 3 outros tipos.' if re_ else ''}
+{f'- É um resumo do dia com {len(dia)} assuntos, na ordem do ângulo. Fala 1: gancho com o assunto mais surpreendente de todos. Depois, cada assunto em bloco: '+('4 a 5 falas' if vid else '2 falas')+' por assunto, sem frase de passagem vazia. Em cada fala, "assunto" é o número dele, ou 0 na abertura e no fechamento. Não diga o número em voz alta. A última fala pergunta qual assunto a pessoa quer ver no próximo vídeo. Os títulos citam os 2 assuntos mais fortes.' if dia else ''}
 {'CENAS: ignore, deixe cena vazia.' if vid else 'CENAS'+chr(10)+CENAS}
 - Uma cena por fala, que mostre a ideia da fala. Use pelo menos 6 tipos diferentes e nunca o mesmo tipo em seguida. A primeira é {'cineminha' if re_ else 'impacto, numero ou palco'}. A última é pergunta.
 - Pessoa real nunca aparece desenhada nem com fala inventada. Sem marca ou personagem conhecido.
@@ -331,11 +370,15 @@ PÁGINA
 - 3 títulos fiéis ao vídeo, de 30 a 70 letras, que despertem curiosidade, com no máximo uma palavra em maiúsculas.
 - descricao: 2 ou 3 frases com as palavras que as pessoas buscam. hashtags: 5, as mais procuradas sobre este tema, em português, sem espaço nem acento. busca: 6 termos.
 - fixado: pergunta para o comentário fixado. respostas: 3 pares de comentário provável e resposta, só com fatos das provas.
-JSON: {{"falas":[{{"texto":"","prova":0,"trecho":"","cena":{{"tipo":"impacto","emoji":"","placa":"","tom":0}}}}],"titulos":["","",""],"descricao":"","hashtags":["#"],"busca":[""],"fixado":"","respostas":[{{"cliente":"","resposta":""}}],"energia":"calma, normal ou alta"}}"""
+JSON: {{"falas":[{{"texto":"","assunto":0,"prova":0,"trecho":"","cena":{{"tipo":"impacto","emoji":"","placa":"","tom":0}}}}],"titulos":["","",""],"descricao":"","hashtags":["#"],"busca":[""],"fixado":"","respostas":[{{"cliente":"","resposta":""}}],"energia":"calma, normal ou alta"}}"""
     ped=base;bom=None
     for volta in range(5):
         agentes.agente('roteiro','vez','escrevendo o roteiro' if not volta else f'reescrevendo, versão {volta+1}')
         j=ia(ped,.85 if not volta else .5);er,out,ts=confere(j,pv,re_['obra'] if re_ else '') if isinstance(j,dict) else (['responda com um objeto JSON'],[],[])
+        if not er and dia:
+            tem=[int(f.get('assunto') or 0) if str(f.get('assunto') or 0).isdigit() else 0 for f in j['falas']];falta=[dia[k-1] for k in range(1,len(dia)+1) if k not in tem];gr=[t for k,t in enumerate(tem) if t and (not k or tem[k-1]!=t)]
+            if falta:er=['faltam falas sobre: '+', '.join(falta)]
+            elif len(gr)!=len(set(gr)):er=['deixe as falas de cada assunto juntas, sem voltar a um assunto anterior']
         if not er:
             agentes.agente('roteiro','ok',f'versão {volta+1} entregue: '+out[0][0])
             def _ck():
@@ -355,6 +398,14 @@ JSON: {{"nota":0 a 10,"problemas":["fala 1: o que mudar e como"]}}""",.3);n=agen
     tons,mel=[([55,55,65.4,49],[4,6,4.76,6,4,7.13,6,4.76]),([49,58.27,65.4,58.27],[4,4.76,6,8,6,4.76,4,6]),([55,65.4,73.42,49],[4,6,8,6,7.13,6,4.76,4]),([51.91,51.91,61.74,69.3],[4,5.04,6,8,6,5.04,6,4])][sem%4]
     SOM={'impacto':'baque','cineminha':'baque','numero':'pop','comparar':'pop','chuva':'pop','caminho':'pop','tempo':'pop','destaque':'sino','jornal':'pop','conversa':'pop','selo':'baque','lupa':'sino','grafico':'pop','palco':'pop','robo':'pop','pergunta':'sino'}
     (P/'roteiro.json').write_text(json.dumps({'titulo':b['tema']['titulo'],'cat':b['tema']['cat'],'voz':'pm_alex','velocidade':1.15,'bpm':{'calma':94,'alta':118}.get(en,106),'tons':tons,'melodia':mel,'semente':sem,'cores':[['#ff5a3c','#ffd72e','#17b3a3'],['#7a49d1','#ffd72e','#ff5a8a'],['#17b3a3','#ff5a3c','#2f7fe0']][sem%3],'destaque':'#ffd72e','capa':1.3,'falas':[{'cena':f'c{i}','texto':t,**({'tremor':14} if c['tipo'] in('impacto','selo') else {})} for i,(t,c) in enumerate(out)],'efeitos':[{'cena':f'c{i}','som':SOM.get(c['tipo'],'pop'),'em':.35 if c['tipo']!='selo' else .9,'vol':.4} for i,(t,c) in enumerate(out) if i],'palco':{f'c{i}':c for i,(t,c) in enumerate(out)}},ensure_ascii=False,indent=1))
+    if dia:
+        R=json.loads((P/'roteiro.json').read_text());ant=0
+        for i,f in enumerate(R['falas']):
+            k=int(j['falas'][i].get('assunto') or 0) if str(j['falas'][i].get('assunto') or 0).isdigit() else 0
+            if 0<k<=len(dia):f['bloco']=[k,len(dia),dia[k-1],k!=ant]
+            if 0<k!=ant:R['efeitos'].append({'cena':f['cena'],'som':'baque','em':.05,'vol':.7})
+            ant=k
+        (P/'roteiro.json').write_text(json.dumps(R,ensure_ascii=False,indent=1))
     tags=etiquetas(j['hashtags'])
     us=sorted({int(f['prova']) for f in j['falas'] if str(f.get('prova')).isdigit()});fon=[pv[i] for i in us] or pv
     fatos=[{'fato':cur(f['texto'],240),'fonte':cur(pv[int(f['prova'])]['fonte'],60),'url':pv[int(f['prova'])]['url']} for f in j['falas'] if str(f.get('prova')).isdigit()][:8]
@@ -372,10 +423,10 @@ if __name__=='__main__':
                 try:imagem.cota()
                 except imagem.ErroImagem as e:raise Erro(str(e))
             agentes.agente('pauta','vez');diz(3,'assunto',['abrindo as fontes de notícias' if not os.environ.get('LINK') else 'abrindo o link do react'],ja=True)
-            if os.environ.get('TIPO')=='video':
+            if longo() or os.environ.get('TIPO')=='dia':
                 import imagem
                 if not imagem.tem():raise Erro('Faltam as chaves da Cloudflare para criar as imagens do vídeo.')
-            l=os.environ.get('LINK','').strip();aj=limpo(os.environ.get('AJUDA',''))[:600];b=acha_react(l[:600],aj) if l else acha_pedido(aj) if len(aj)>3 else acha_assunto();(P/'assunto.json').write_text(json.dumps(b,ensure_ascii=False,indent=1));print('Assunto:',b['tema']['titulo']);agentes.agente('pauta','ok',b['tema']['titulo']);diz(14,None,['escolhido: '+b['tema']['titulo'],b['porque']]+[f"fonte: {p['fonte']}" for p in b['provas']],ja=True,titulo=b['tema']['titulo'])
+            l=os.environ.get('LINK','').strip();aj=limpo(os.environ.get('AJUDA',''))[:600];b=acha_react(l[:600],aj) if l else acha_dia() if os.environ.get('TIPO')=='dia' else acha_pedido(aj) if len(aj)>3 else acha_assunto();(P/'assunto.json').write_text(json.dumps(b,ensure_ascii=False,indent=1));print('Assunto:',b['tema']['titulo']);agentes.agente('pauta','ok',b['tema']['titulo']);diz(14,None,['escolhido: '+b['tema']['titulo'],b['porque']]+[f"fonte: {p['fonte']}" for p in b['provas']],ja=True,titulo=b['tema']['titulo'])
         elif sys.argv[1]=='roteiro':
             if os.environ.get('TIPO')=='novela':sys.exit()
             diz(15,'roteiro',['escrevendo o gancho e as falas'],ja=True);roteiro(P);R=json.loads((P/'roteiro.json').read_text());diz(26,None,[f['texto'] for f in R['falas']],ja=True,falas=[['',f['texto']] for f in R['falas']])

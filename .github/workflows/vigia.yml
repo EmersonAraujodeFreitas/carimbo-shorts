@@ -1,0 +1,39 @@
+name: Vigia do canal
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [vigia.mjs, .github/workflows/vigia.yml]
+  schedule:
+    - cron: '7,37 * * * *'
+permissions:
+  contents: write
+concurrency: vigia
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Lendo o canal
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          mkdir -p /tmp/dados
+          git fetch -q --depth 1 origin dados && git show FETCH_HEAD:canal.json > /tmp/dados/canal.json || rm -f /tmp/dados/canal.json
+          git fetch -q --depth 1 origin videos && git show FETCH_HEAD:fila.json > /tmp/fila.json || rm -f /tmp/fila.json
+          node vigia.mjs
+      - name: Guardando
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/dados
+          git init -q -b dados
+          git config user.name "vigia"
+          git config user.email "vigia@users.noreply.github.com"
+          git add canal.json
+          git commit -qm "Leitura do canal"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" dados

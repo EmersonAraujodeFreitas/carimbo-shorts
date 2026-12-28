@@ -7,14 +7,14 @@ on:
         description: Código do pedido (o site preenche)
         required: false
       tipo:
-        description: short, novela, video ou react
+        description: dia, short, novela, video ou react
         required: false
         default: short
       novela:
         description: Código da novelinha para continuar
         required: false
       universo:
-        description: frutas, pets, monstros, objetos, gente ou herois
+        description: estilo da novelinha ou foco dos assuntos do dia
         required: false
       longa:
         description: sim para um episódio longo e deitado

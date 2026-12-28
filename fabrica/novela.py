@@ -66,6 +66,7 @@ Capítulos anteriores:
 {hist}
 {('O dono do canal pediu para este capítulo: '+pedido) if pedido else ''}
 {REGRA}
+{g.licoes()}
 COMO PRENDER
 - {'28 a 34 quadros, 300 a 430 palavras no total, 2 a 3 minutos, com 3 ou 4 cenas em lugares diferentes e uma virada em cada uma' if lg else 'Exatamente 3 quadros. Cada quadro é uma tomada contínua, sem corte, de 8 a 12 segundos, com 20 a 30 palavras de UMA pessoa falando com intensidade para alguém ali perto. Os três quadros têm lugares ou enquadramentos diferentes e, juntos, contam começo, virada e gancho. A primeira frase de cada quadro prende na hora' if tres else '9 a 11 quadros, 90 a 130 palavras no total, 35 a 50 segundos. Cada quadro é uma tomada filmada de 3 a 6 segundos, com ator de verdade se mexendo e falando'}.
 - Quadro 1: já no meio da briga ou da descoberta, em até 10 palavras. Nada de apresentação.
