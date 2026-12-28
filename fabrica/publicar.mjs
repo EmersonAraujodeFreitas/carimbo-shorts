@@ -12,8 +12,17 @@ export function proximaVaga(ocupados, horario, agora = Date.now()) {
   }
   throw new Error('Sem vaga na agenda');
 }
+// Diz qual segredo corrigir, sem mostrar nenhum valor (os registros são públicos).
+export function explica(tr, id, seg, rt) {
+  const d = [];
+  if (!/^[\w-]+\.apps\.googleusercontent\.com$/.test(id)) d.push('YT_CLIENT_ID não parece um ID de cliente: ele termina em .apps.googleusercontent.com.');
+  if (!seg.startsWith('GOCSPX-')) d.push('YT_CLIENT_SECRET não parece uma chave secreta: ela costuma começar com GOCSPX-.');
+  if (!rt.startsWith('1//')) d.push('YT_REFRESH_TOKEN não parece um Refresh token: ele costuma começar com 1//.');
+  if (!d.length) d.push(tr.error === 'invalid_client' ? (/not found/i.test(tr.error_description || '') ? 'O Google não achou esse YT_CLIENT_ID. Copie de novo o ID do cliente Carimbo automático.' : 'O YT_CLIENT_SECRET não é a chave desse YT_CLIENT_ID. Copie os dois do mesmo cliente.') : tr.error === 'unauthorized_client' ? 'O YT_REFRESH_TOKEN foi gerado com outro cliente. Gere de novo no Playground com as suas credenciais.' : 'Gere o YT_REFRESH_TOKEN de novo no Playground.');
+  return `O Google recusou a conexão (${tr.error || '?'}).\n- ` + d.join('\n- ');
+}
 export async function rodar({ env = process.env, f = fetch, ler = p => readFile(p, 'utf8'), gravar = writeFile, agora = Date.now() } = {}) {
-  const { YT_CLIENT_ID: id, YT_CLIENT_SECRET: seg, YT_REFRESH_TOKEN: rt, GITHUB_REPOSITORY: repo } = env;
+  const lim = k => String(env[k] || '').replace(/^[\s"']+|[\s"',]+$/g, ''), id = lim('YT_CLIENT_ID'), seg = lim('YT_CLIENT_SECRET'), rt = lim('YT_REFRESH_TOKEN'), repo = env.GITHUB_REPOSITORY;
   if (!id || !seg || !rt) return 'O envio automático ainda não foi ligado: faltam os segredos YT_CLIENT_ID, YT_CLIENT_SECRET e YT_REFRESH_TOKEN.';
   const ag = JSON.parse(await ler('agenda.json')); if (ag.automatico !== true) return 'Envio automático pausado no agenda.json.';
   const horario = /^([01]\d|2[0-3]):[0-5]\d$/.test(ag.horario) ? ag.horario : '18:00';
@@ -21,7 +30,7 @@ export async function rodar({ env = process.env, f = fetch, ler = p => readFile(
   const fr = await f(base + 'fila.json?t=' + agora); if (!fr.ok) return 'A fila ainda está vazia.';
   const novos = (await fr.json()).filter(x => !pub[x.id] && agora - x.em < 3 * DIA).reverse(); if (!novos.length) return 'Nada novo para agendar.';
   const tr = await (await f('https://oauth2.googleapis.com/token', { method: 'POST', body: new URLSearchParams({ client_id: id, client_secret: seg, refresh_token: rt, grant_type: 'refresh_token' }) })).json();
-  if (!tr.access_token) throw new Error('O Google recusou a conexão (' + (tr.error || '?') + '). Gere o YT_REFRESH_TOKEN de novo.');
+  if (!tr.access_token) throw new Error(explica(tr, id, seg, rt));
   const H = { Authorization: 'Bearer ' + tr.access_token }, A = 'https://www.googleapis.com/youtube/v3/';
   const j = async (u, o) => { const r = await f(u, { headers: H, ...o }), b = await r.json().catch(() => ({})); if (!r.ok) throw new Error('YouTube: ' + (b.error?.message || r.status)); return b; };
   const canal = (await j(A + 'channels?part=contentDetails&mine=true')).items?.[0]; if (!canal) throw new Error('Esta conta não tem canal no YouTube.');
