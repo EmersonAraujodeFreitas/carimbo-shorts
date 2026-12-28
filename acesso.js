@@ -1,8 +1,8 @@
 // Login com Google. A lista de quem entra fica no servidor (regras do Firestore), não neste arquivo.
-import config from './firebase-config.js?v=202612272342';
+import config from './firebase-config.js?v=202612280034';
 const V='13.4.0',B=`https://www.gstatic.com/firebasejs/${V}/`,porta=document.getElementById('porta'),app=document.getElementById('app');
 const el=(t,p={},...k)=>{const e=document.createElement(t);Object.assign(e,p);e.append(...k.filter(Boolean));return e};
-const arte=()=>{const a=el('div',{className:'arte trio'});a.innerHTML=['copywriter','motion','espiao'].map(i=>Cena.retrato(AG.find(x=>x.id==i))).join('');return a};
+const arte=()=>{const a=el('div',{className:'arte trio'});a.innerHTML='<svg id="portaf" aria-hidden="true"></svg>';setTimeout(()=>Mapa.vitrine(document.getElementById('portaf')));return a};
 const tela=(t,p,...k)=>{app.hidden=true;porta.hidden=false;porta.replaceChildren(el('div',{},el('h1',{textContent:t}),el('p',{textContent:p}),...k),arte())};
 const limpaLocal=()=>{for(const k of Object.keys(localStorage))if(k.startsWith('carimbo:')&&k!='carimbo:tema')localStorage.removeItem(k)};
 if(!config)tela('Falta ligar o login','O painel fica fechado até o login do Google ser configurado.');
@@ -26,7 +26,7 @@ else try{
    liberar:(e,p)=>D.setDoc(D.doc(db,'acessos',e.toLowerCase()),{papel:p}),remover:e=>D.deleteDoc(D.doc(db,'acessos',e)),
    youtube:async()=>{const r=await A.reauthenticateWithPopup(auth.currentUser,prov('https://www.googleapis.com/auth/youtube.force-ssl')).catch(e=>{throw{msg:{'auth/popup-blocked':'O navegador bloqueou a janela do Google. Libere pop-ups para este site.','auth/user-mismatch':'Escolha a mesma conta Google que entrou no painel.','auth/popup-closed-by-user':'A janela do Google foi fechada.'}[e.code]||'O Google não liberou o YouTube. Confira se a sua conta está em usuários de teste.'}});const t=A.GoogleAuthProvider.credentialFromResult(r)?.accessToken;if(!t)throw{msg:'O Google não enviou a permissão do YouTube.'};return t},
    sair:async()=>{YT.solta();limpaLocal();await A.signOut(auth)}};
-  porta.hidden=true;app.hidden=false;aberto=true;verif=false;
-  const s=el('button',{textContent:'Sair'});s.onclick=()=>Acesso.sair();document.getElementById('conta').replaceChildren(el('span',{textContent:u.email}),s);
-  comeca();mostra(location.hash.slice(1)||'inicio');ligaNuvem(col('painel/dados/shorts'),col('painel/dados/geral')).then(buscaFabrica).then(vigia)});
+  porta.hidden=true;porta.replaceChildren();app.hidden=false;aberto=true;
+  const s=el('button',{textContent:'Sair'});s.onclick=()=>Acesso.sair();document.getElementById('conta').replaceChildren(s);
+  comeca();ligaNuvem(col('painel/dados/shorts'),col('painel/dados/geral')).then(buscaFabrica).then(vigia)});
 }catch(e){console.error(e);tela('Não consegui abrir o login','Verifique a internet e recarregue a página.')}

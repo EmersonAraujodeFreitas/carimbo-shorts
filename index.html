@@ -1,62 +1,34 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-tema="pitaya"><head><meta charset="utf-8">
-<title>Carimbo Shorts</title>
-<meta name="claude:search" content="Administrador de conteúdo para YouTube Shorts: radar de virais do Brasil, estúdio com 12 robôs animados em SVG, quadro de conteúdos, calendário, modelos de vídeo, publicação, metas de monetização e configurações com seis temas de cor. A pessoa escolhe um assunto, aprova cada peça e agenda. Também: gerenciador de canal, CMS de vídeos, painel de criador.">
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
 <meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wdth,wght@75..125,400..900&display=swap">
-<link rel="stylesheet" href="painel.css?v=202612272342">
-<script>try{document.documentElement.dataset.tema=JSON.parse(localStorage.getItem('carimbo:tema'))||'pitaya'}catch{}</script>
-</head><body>
-<div id="porta" hidden></div>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<title>Carimbo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c8ff2e'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='%23070b16'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="central.css?v=202612280034">
+</head>
+<body>
+<div id="porta"></div>
 <div id="app" hidden>
-<aside id="lado"><a class="logo" href="#inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="var(--pri)"/><path d="M14 10h12l-2 9h6v6H10v-6h6z" fill="var(--prii)"/><rect x="9" y="28" width="22" height="4" rx="2" fill="var(--sec)"/></svg><b>Carimbo</b></a><nav id="nav" aria-label="Principal"></nav><div id="conta"></div></aside>
-<div id="corpo">
-<header id="topo"><h1 id="tit"></h1><select id="camps" aria-label="Short aberto"></select><button id="nova" class="go">Novo Short</button></header>
+<header id="topo"><a class="marca" href="#criar" aria-label="Carimbo, criar"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--lima)"/><path d="M12 9l11 7-11 7z" fill="var(--bg)"/></svg><b>Carimbo</b></a><nav id="nav" aria-label="Principal"></nav><div id="conta"></div></header>
 <main>
-
-<section class="v" data-v="inicio"><div id="ini"></div></section>
-
-<section class="v" data-v="radar">
-<p class="mut" id="rquando"></p><div id="cats" class="chips"></div>
-<form id="rform" class="cx"><input id="rtermo" aria-label="Assunto ou tema" placeholder="Assunto, pessoa ou tema seu (opcional)" maxlength="200"><select id="rhoras" aria-label="Período"><option value="24">Últimas 24h</option><option value="72" selected>Últimos 3 dias</option><option value="168">Última semana</option></select><button class="go" id="rbt">Procurar virais</button><button type="button" id="rmeu">Usar meu tema</button></form>
-<div class="row" style="margin-top:10px"><label class="btn s">Carregar radar.json<input id="rarq" type="file" accept=".json,application/json"></label><span id="rmsg" role="status" class="forte"></span></div>
-<div class="rad"><div class="cx"><h2>Shorts em alta</h2><ol id="rv"></ol><button id="rmais" style="margin-top:16px;width:100%" hidden>Ver mais vídeos</button></div><div class="cx"><h2>Assuntos do dia</h2><ul id="rt"></ul></div></div></section>
-
-<section class="v" data-v="reacts"><div id="rea"></div></section>
-
-<section class="v" data-v="conteudos"><div class="row"><input id="cbusca" type="search" placeholder="Buscar por título" aria-label="Buscar conteúdo" style="flex:1 1 220px"><select id="ccat" aria-label="Categoria" style="flex:0 1 190px"></select><button id="cideia">Anotar ideia</button></div><div id="quadro"></div></section>
-
-<section class="v" data-v="estudio">
-<div class="palcocx"><ol id="etapas"></ol>
-<div id="log"><i></i><span id="logt" role="status">Toque em um robô para ver o que ele entregou.</span><button id="para" hidden>Parar</button><button id="segue" hidden>Continuar</button><button id="demo">Repetir</button><button id="zoom" aria-pressed="false">Ver de perto</button><button id="anim">Pausar</button></div>
-<div id="palco"><svg id="cena" role="group" aria-label="Prédio com os 12 robôs do time e a sua mesa"></svg></div></div>
-<div id="mesa"><div class="row" style="justify-content:space-between"><div><h2>Na sua mesa</h2><p class="mut" id="mesatx"></p></div><div class="row"><span class="mut s" id="contatx"></span><b id="contan"></b></div></div>
-<div id="tabs" role="tablist"></div><div id="peca" class="cx"></div></div>
-<div class="dois" style="margin-top:22px"><div class="cx"><h2>Fechar o Short</h2><p class="mut" style="margin-block:6px 14px">Só entra no kit o que você carimbou.</p><div class="row"><a class="btn go" href="#publicar">Publicar ou agendar</a><button id="kit">Baixar o kit</button><button id="leva">Copiar para o site</button></div><p class="s" id="kitmsg" role="status" style="margin-top:10px"></p></div>
-<div class="cx"><h2>Semana sugerida</h2><ul id="cal"></ul><button id="calideias" style="margin-top:12px">Pôr no calendário</button></div></div></section>
-
-<section class="v" data-v="calendario"><div class="row" style="justify-content:space-between"><h2 id="mes"></h2><div class="row"><button id="mant" aria-label="Mês anterior">←</button><button id="mhoje">Hoje</button><button id="mdep" aria-label="Próximo mês">→</button></div></div><div id="grade"></div></section>
-
-<section class="v" data-v="publicar"><div id="pub"></div></section>
-
-<section class="v" data-v="modelos"><h2>Formatos de vídeo</h2><p class="mut">Cada formato já vem com estrutura, visual e cores. Toque para começar um Short com ele.</p><div id="mods"></div></section>
-
-<section class="v" data-v="crescimento">
-<p style="max-width:74ch">Hoje o YouTube pede mil inscritos e 10 milhões de views de Shorts em 90 dias. Para quem pedir a partir de 01/02/2027, serão 20 milhões. <a href="https://canaltech.com.br/internet-e-redes-sociais/youtube-muda-regras-e-dificulta-monetizacao-de-novos-canais-veja-exigencias" target="_blank" rel="noopener">Fonte: Canaltech</a></p>
-<div class="dois" style="margin-top:18px"><div class="cx"><b class="g" id="gins"></b><div class="barra"><i id="bins"></i></div><p id="tins"></p><label for="cins" class="s">Inscritos agora</label><input id="cins" type="number" min="0" inputmode="numeric"></div>
-<div class="cx"><b class="g" id="gv"></b><div class="barra"><i id="bv"></i></div><p id="tv"></p><label for="m90" class="s">Views de Shorts nos últimos 90 dias</label><input id="m90" type="number" min="0" inputmode="numeric"></div></div>
-<div class="cx" style="margin-top:18px"><div class="row" style="justify-content:space-between"><h2>Resultados dos seus Shorts</h2><button id="ysinc" hidden>Atualizar do YouTube</button></div><p class="mut">Anote os números uns 2 dias depois de postar. O time usa isso nos próximos vídeos.</p>
-<form id="cform"><div><label for="ct">Short</label><input id="ct" list="ctl" required maxlength="160"><datalist id="ctl"></datalist></div><div><label for="cv">Views</label><input id="cv" type="number" min="0" inputmode="numeric" required></div><div><label for="cf">Assistiram (%)</label><input id="cf" type="number" min="0" max="100" step="0.1" inputmode="decimal"></div><div><label for="cn">Inscritos</label><input id="cn" type="number" inputmode="numeric"></div><button class="go">Anotar</button></form>
-<ul id="clista"></ul><div class="row" style="margin-top:18px"><button id="aprende">Ver o que está funcionando</button><span id="cmsg" role="status" class="forte"></span></div><div id="licoes"></div></div></section>
-
-<section class="v" data-v="config"><div class="chips" id="ctabs" role="tablist"></div>
-<div data-c="canal" class="cx"><h2>Seu canal</h2><form id="fform"></form></div>
-<div data-c="aparencia" class="cx"><h2>Tema do painel</h2><div id="temas"></div></div>
-<div data-c="acessos" class="cx"><div id="acs"></div></div>
-<div data-c="ligacoes"><div class="cx" id="ghk" style="margin-bottom:18px"></div><div class="dois"><div class="cx"><h2>Dentro do painel</h2><ul id="caps" class="lig"></ul></div><div class="cx"><h2>Ferramentas</h2><ul id="fora" class="lig"></ul></div></div></div>
-<div data-c="dados" class="cx"><h2>Seus dados</h2><p class="mut" style="margin-block:6px 14px">Guarde uma cópia de tudo ou traga de volta: conteúdos, canal, radar e resultados.</p><div class="row"><button id="bkp">Baixar cópia</button><label class="btn">Restaurar cópia<input id="bkr" type="file" accept=".json,application/json"></label></div><p id="bkm" role="status" class="forte" style="margin-top:10px"></p></div></section>
-</main></div></div>
-<dialog id="dlg"></dialog><div id="aviso" role="status"></div>
-<script>window.SITE=1</script><script src="dados.js?v=202612272342"></script><script src="arte.js?v=202612272342"></script><script src="cena.js?v=202612272342"></script><script src="radar.js?v=202612272342"></script><script src="app.js?v=202612272342"></script><script src="youtube.js?v=202612272342"></script><script src="gerador.js?v=202612272342"></script><script src="editor.js?v=202612272342"></script><script src="reacts.js?v=202612272342"></script><script src="painel.js?v=202612272342"></script><script type="module" src="acesso.js?v=202612272342"></script>
-</body></html>
+<section class="v" data-v="criar">
+<h1 class="so">Criar</h1>
+<div id="mesa"></div>
+<div id="mapa"><svg id="fluxo" role="img" aria-label="Caminho do vídeo, das fontes até o YouTube"></svg><div id="medidor" role="status" aria-live="polite"></div></div>
+<div id="vivo"><div id="cons" aria-label="Andamento"><div class="barrac"><i></i><i></i><i></i><span id="constit">andamento</span></div><ol id="linhas"></ol></div><div id="tira" hidden></div></div>
+</section>
+<section class="v" data-v="videos"><h1>Meus vídeos</h1><div id="vids"></div></section>
+<section class="v" data-v="ajustes"><h1>Ajustes</h1><div id="aju"></div></section>
+</main>
+</div>
+<dialog id="dlg"></dialog>
+<div id="aviso" role="status"></div>
+<script src="nucleo.js?v=202612280034"></script><script src="mapa.js?v=202612280034"></script><script src="radar.js?v=202612280034"></script><script src="youtube.js?v=202612280034"></script><script src="trechos.js?v=202612280034"></script><script src="editor.js?v=202612280034"></script><script src="central.js?v=202612280034"></script>
+<script type="module" src="acesso.js?v=202612280034"></script>
+</body>
+</html>

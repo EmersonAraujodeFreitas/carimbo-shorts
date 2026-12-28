@@ -6,6 +6,19 @@ on:
       pedido:
         description: Código do pedido (o site preenche)
         required: false
+      tipo:
+        description: short, novela, video ou react
+        required: false
+        default: short
+      novela:
+        description: Código da novelinha para continuar
+        required: false
+      universo:
+        description: frutas, pets, monstros, objetos, gente ou herois
+        required: false
+      longa:
+        description: sim para um episódio longo e deitado
+        required: false
       link:
         description: Link de um react para comentar (opcional)
         required: false
@@ -15,6 +28,17 @@ on:
 permissions:
   contents: write
 concurrency: gerar
+env:
+  PEDIDO: ${{ inputs.pedido }}
+  TIPO: ${{ inputs.tipo }}
+  NOVELA: ${{ inputs.novela }}
+  UNIVERSO: ${{ inputs.universo }}
+  LONGA: ${{ inputs.longa }}
+  LINK: ${{ inputs.link }}
+  AJUDA: ${{ inputs.ajuda }}
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 jobs:
   gerar:
     runs-on: ubuntu-latest
@@ -29,28 +53,25 @@ jobs:
           path: |
             ~/.cache/kokoro
             ~/.cache/figuras
-          key: fabrica-1
+          key: fabrica-2
       - name: Ligando os robôs
+        env:
+          TOKEN: ${{ github.token }}
         run: |
+          git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
+          pip install -q pillow
+          python3 -c "import sys;sys.path.insert(0,'fabrica');from andamento import diz;diz(1,'ligando',['ligando os robôs'],ja=True)"
           pip install -q kokoro-onnx soundfile playwright numpy
           playwright install --with-deps chromium > /dev/null
           which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg)
           [ -d ~/.cache/figuras/node_modules ] || npm i --silent --prefix ~/.cache/figuras @iconify-json/fluent-emoji-flat@1
       - name: Analisando o assunto
         run: python3 fabrica/gerar.py assunto /tmp/short
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          LINK: ${{ inputs.link }}
-          AJUDA: ${{ inputs.ajuda }}
       - name: Escrevendo o roteiro
         run: python3 fabrica/gerar.py roteiro /tmp/short
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Criando as imagens
+        run: python3 fabrica/gerar.py imagens /tmp/short
       - name: Gravando e animando
         run: python3 fabrica/filmar.py /tmp/short
       - name: Entregando no site
-        run: |
-          git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
-          python3 fabrica/entregar.py /tmp/short botao
-        env:
-          TOKEN: ${{ github.token }}
+        run: python3 fabrica/entregar.py /tmp/short botao
