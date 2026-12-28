@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Carimbo Shorts</title>
+<meta name="claude:search" content="Central de YouTube Shorts com radar de virais do Brasil e 12 robôs que se movem por um prédio em SVG. A pessoa escolhe um viral ou assunto do dia, o time apura, escreve, anima e monta capa, título, série e comentários, e ela aprova cada peça. Faixas em azul, rosa e amarelo. Também: caçador de virais, gerador de Shorts, painel para criador de conteúdo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10111c);--ink:light-dark(#11132e,#f3f2fb);--mut:light-dark(#565a78,#b0b3cf);--line:light-dark(#c9ccdf,#3b3e5c);
+--blue:light-dark(#1b2bd0,#1a2494);--pink:light-dark(#ffc9d6,#43192a);--yel:light-dark(#ffe27a,#3f340c);--card:light-dark(#fff,#1b1d2e);--red:light-dark(#cf1d15,#ff6a5c);--ok:light-dark(#0b6b4f,#6fdcb4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}a{color:inherit}html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(28px,5vw,68px) max(5vw,16px)}section>*,footer>*{max-width:1240px;margin-inline:auto}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:850;font-stretch:112%;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}h1{font-size:clamp(34px,5.4vw,56px)}h2{font-size:clamp(28px,4vw,42px)}h3{font-size:19px;line-height:1.2;font-weight:800}
+button,select,input,textarea{font:inherit;color:inherit}button,.btn{min-height:44px;padding:9px 18px;border:2px solid currentColor;border-radius:8px;background:none;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.go{background:var(--red);border-color:var(--red);color:light-dark(#fff,#1c0503)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,textarea,select{width:100%;min-height:44px;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card)}textarea{resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mut{color:var(--mut)}small,.s{font-size:14px}[hidden]{display:none!important}
+dialog{width:min(640px,calc(100vw - 24px));max-height:88vh;overflow:auto;border:0;border-radius:14px;padding:22px;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0b0f3dcc}
+[contenteditable]{border-radius:4px;outline-offset:4px}[contenteditable]:hover{background:light-dark(#1b2bd012,#ffffff14)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.selo{animation:none!important}}
+</style></head><body>
+
+<style>
+#time{background:var(--blue);color:#fff;padding-top:14px;padding-bottom:clamp(18px,3vw,36px)}#time :focus-visible{outline-color:#ffe27a}
+#bar{display:flex;gap:10px;align-items:center;margin-bottom:clamp(18px,3vw,32px)}#bar b{font:400 21px "Archivo Black",Arial;margin-right:auto}
+#bar select{width:auto;max-width:46vw;background:#0b0f3d;border-color:#ffffff66;color:#fff}#bar button{padding-inline:12px}
+.top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}.top h1{flex:1 1 440px;font-size:clamp(32px,4.4vw,48px)}
+#go .go{background:#ffe27a;border-color:#ffe27a;color:#11132e}
+#etapas{list-style:none;padding:0 0 4px;margin-block:20px 10px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+#etapas button{width:100%;display:block;text-align:left;border:0;padding:10px 12px;background:#0b0f3d;color:#fff;border-radius:8px;position:relative;overflow:hidden;min-height:62px;line-height:1.2}
+#etapas b{display:block;font-size:15px}#etapas small{font-weight:500;font-size:13px;color:#c3c9f5}#etapas i{position:absolute;left:0;bottom:0;height:5px;background:#ffe27a;transition:width .5s}
+#etapas .on button{background:#ffe27a;color:#11132e}#etapas .on small{color:#11132e}#etapas .on i{background:#cf1d15}#etapas [aria-pressed=true]{box-shadow:0 0 0 3px #fff}
+#log{padding:10px 14px;background:#0b0f3d;border-radius:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600}#log span{flex:1 1 200px}
+#log>i{width:11px;height:11px;border-radius:50%;background:#6fdcb4;flex:none}#log.on>i{background:#ffe27a}#log button{border-color:#ffffff66;min-height:44px;padding-inline:12px}#log [aria-pressed=true]{background:#fff;color:#11132e}
+#palco{margin-top:12px;touch-action:pan-y}#cena{display:block;width:100%;font-family:Archivo,Arial,sans-serif}
+#cena [role=button]{cursor:pointer}#cena .bot{cursor:pointer}#cena [role=button]:focus{outline:none}#cena .sala:focus-visible .par{stroke:#ffe27a;stroke-width:4}#cena .pc:focus-visible .fo{stroke:#1b2bd0;stroke-width:4}
+.sala .par{opacity:.42;transition:opacity .4s}.sala .luz{opacity:0;transition:opacity .4s}.sala.pronto .par{opacity:.8}.sala.faz .par,.sala:hover .par{opacity:1}.sala.faz .luz{opacity:.2}.lamp{fill:#5b62a8}.faz .lamp{fill:#ffe27a}.pronto .lamp{fill:#6fdcb4}.erro .lamp{fill:#ff6a5c}
+.fo{fill:#ffffff66;stroke:#11132e;stroke-width:2;stroke-dasharray:4 4}.pc .ic,.pc .ck{opacity:0}.tem .fo{fill:#fff;stroke-dasharray:none}.tem .ic{opacity:1}.ok .ck{opacity:1}.pc.treme .fo,.pc.treme .ic{animation:treme .12s 3}@keyframes treme{50%{translate:0 4px}}
+#cena .gira,#cena .pis,#cena .acende,#cena .risco,#cena .sobe,#cena .corre,#cena .voa,#cena .carta,#cena .cai,#cena .cresce,#cena .varre{animation-play-state:paused}#cena .faz *,#cena .sempre{animation-play-state:running!important}#cena.parada *{animation:none!important}
+.gira{animation:gira 1.8s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}.pis{animation:pis 1s infinite}@keyframes pis{50%{opacity:.2}}
+.acende{animation:acende 1.8s infinite}@keyframes acende{0%,100%{opacity:1}45%{opacity:.18}}.risco{stroke-dasharray:1;animation:risco 2.4s infinite}@keyframes risco{0%{stroke-dashoffset:1}25%,100%{stroke-dashoffset:0}}
+.sobe{animation:sobe 2s steps(7) infinite}@keyframes sobe{0%{transform:translateY(24px)}}.corre{animation:corre 2.2s linear infinite}@keyframes corre{to{transform:translateX(40px)}}
+.voa{animation:voa 1.8s infinite}@keyframes voa{to{transform:translate(4px,-34px);opacity:0}}.carta{animation:carta 2.4s infinite}@keyframes carta{0%,100%{transform:translateX(-14px)}45%{transform:translateX(16px)}70%{transform:translateX(0)}}
+.cai{animation:cb 1.9s infinite}@keyframes cb{0%{transform:translateY(-30px);opacity:0}30%,100%{transform:none;opacity:1}}.cresce{transform-box:fill-box;transform-origin:50% 100%;animation:cresce 1.6s infinite alternate}@keyframes cresce{from{transform:scaleY(.25)}}
+.varre{animation:varre 1.7s infinite alternate ease-in-out}@keyframes varre{to{transform:translateY(68px)}}.ac{transform-box:fill-box;transform-origin:50% 100%;animation:ac 1.4s infinite}@keyframes ac{50%{transform:scale(1.18)}}.fogo{transform-box:fill-box;transform-origin:50% 0;animation:cresce .16s infinite alternate}
+@media(max-width:820px){#etapas{display:flex;overflow-x:auto;margin-inline:-5vw;padding-inline:5vw}#etapas li{flex:0 0 132px}.top .go,.top .btn{flex:1}.top .row{width:100%}}
+@media(max-width:440px){#bar b{font-size:18px}#go .btn{padding-inline:8px;font-size:15px;white-space:nowrap;flex:1 1 auto}#log button{padding-inline:11px;font-size:15px}}
+</style>
+<section id="time">
+<div id="bar"><b>Carimbo</b><select id="camps" aria-label="Short aberto"></select><button id="nova">Novo</button></div>
+<div class="top"><h1>Doze robôs fazem seus Shorts. Você só carimba.</h1><div class="row" id="go"><a class="btn go" href="#radar">Achar um viral</a><a class="btn" href="#mesa">Ver a mesa</a></div></div>
+<ol id="etapas"></ol>
+<div id="log"><i></i><span id="logt" role="status">Toque em um robô para ver o que ele entregou.</span><button id="para" hidden>Parar</button><button id="segue" hidden>Continuar</button><button id="demo">Repetir</button><button id="zoom" aria-pressed="false">Ver de perto</button><button id="anim">Pausar</button></div>
+<div id="palco"><svg id="cena" role="group" aria-label="Prédio com os 12 robôs do time e a sua mesa"></svg></div>
+</section>
+
+<style>
+#cats{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 10px;margin-top:18px}#cats button{flex:none;border-color:var(--line)}#cats [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#rform{display:grid;grid-template-columns:minmax(0,1fr) 170px auto auto;gap:10px;margin-top:8px}#foraclaude{grid-column:1/-1}
+.rad{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(26px,4vw,60px);margin-top:26px}.rad ol,.rad ul{list-style:none;margin:8px 0 0;padding:0}
+#rv li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;padding-block:18px;border-bottom:2px solid var(--line)}#rv .n{font:400 30px/1 "Archivo Black",Arial;color:var(--mut)}#rv li>div{display:grid;gap:8px}#rv h3,#rt h3{overflow-wrap:anywhere}
+.fo2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.fo2 i{height:16px;min-width:4px;border-radius:3px;background:var(--red)}
+#rt li{padding-block:16px;border-bottom:2px solid var(--line);display:grid;gap:6px}#rarq{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}label.btn:focus-within{outline:3px solid var(--red)}
+@media(max-width:820px){.rad{grid-template-columns:minmax(0,1fr)}#rform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#rtermo,#rform .go{grid-column:1/-1}#rform .go{order:3}#rform select{width:100%}#foraclaude{order:4}}
+</style>
+<section id="radar"><h2>Radar de virais do Brasil</h2><p class="mut" style="margin-top:8px" id="rquando"></p>
+<div id="cats"></div>
+<form id="rform"><input id="rtermo" aria-label="Assunto ou tema" placeholder="Assunto, pessoa ou tema seu (opcional)" maxlength="200"><select id="rhoras" aria-label="Período"><option value="24">Últimas 24h</option><option value="72" selected>Últimos 3 dias</option><option value="168">Última semana</option></select><button class="go" id="rbt">Procurar virais</button><button type="button" id="rmeu">Usar meu tema</button>
+<div id="foraclaude" hidden><label for="rchave" style="font-weight:750">Chave da API do YouTube</label><input id="rchave" type="password" autocomplete="off" placeholder="Fica só neste navegador"></div></form>
+<div class="row" style="margin-top:10px"><label class="btn s">Carregar radar.json<input id="rarq" type="file" accept=".json,application/json"></label><span id="rmsg" role="status" style="font-weight:650"></span></div>
+<div class="rad"><div><h3>Shorts em alta</h3><ol id="rv"></ol><button id="rmais" style="margin-top:16px;width:100%" hidden>Ver mais vídeos</button></div><div><h3>Assuntos do dia</h3><ul id="rt"></ul></div></div></section>
+
+<style>
+#ficha form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}#ficha .w{grid-column:1/-1}
+#ficha label{font-weight:750;display:block;margin-bottom:6px}.fld{position:relative}.mic{position:absolute;right:6px;bottom:6px;min-height:36px;padding:4px 10px;font-size:14px;background:var(--card)}.mic.on{background:var(--red);color:#fff}
+#canais{display:flex;flex-wrap:wrap;gap:8px}#canais label{margin:0;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:8px;font-weight:600;cursor:pointer}#canais input{position:absolute;opacity:0;width:1px;min-height:0;height:1px}
+#canais label:has(:checked){background:var(--blue);border-color:var(--blue);color:#fff}#canais label:has(:focus-visible){outline:3px solid var(--red)}
+@media(max-width:700px){#ficha form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="ficha" style="padding-top:0"><h2>Seu canal</h2>
+<form id="fform"></form></section>
+
+<style>
+#mesa{background:var(--pink)}#tabs{display:flex;gap:8px;overflow-x:auto;margin-block:20px;padding:4px}#tabs button{flex:none;background:var(--card);border-color:transparent}#tabs [aria-selected=true]{background:var(--ink);color:var(--bg)}#tabs .ok::after{content:"✓";color:var(--ok);font-weight:900}#tabs [aria-selected=true].ok::after{color:inherit}
+#peca{background:var(--card);border-radius:12px;padding:clamp(16px,3vw,34px);position:relative}
+.duo{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}.duo>div{display:grid;gap:16px}canvas{display:block;width:100%;border-radius:10px;background:#1b2bd0}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.car>div{flex:0 0 min(220px,64%);scroll-snap-align:start}
+.bloco{border-top:2px solid var(--line);padding-top:12px}.bloco h3{margin-bottom:6px}.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.op{width:100%;justify-content:flex-start;text-align:left;margin-bottom:8px;border-color:var(--line)}.op[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.cores{display:flex;gap:8px}.cores button{width:44px;padding:0;border:3px solid var(--card);outline:2px solid var(--line)}.cores [aria-pressed=true]{outline:3px solid var(--ink)}
+.pg{border-radius:10px;overflow:hidden;border:2px solid var(--line);background:#fff;color:#17171c}.pg>div{padding:clamp(20px,4vw,44px)}.pg .tit{font:400 clamp(26px,4vw,42px)/1.08 "Archivo Black",Arial}.pg .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:20px}
+.fx{display:grid;grid-template-columns:minmax(80px,120px) 1fr auto;gap:10px;align-items:center;margin-block:7px}.fx i{height:20px;background:var(--blue);border-radius:3px;display:block}
+.zap{background:light-dark(#dff5e6,#123b2c);border-radius:4px 14px 14px 14px;padding:10px 14px;margin-block:4px 14px}
+#dec{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;padding-top:20px;border-top:2px dashed var(--line)}#dec .go{font-size:18px;min-height:56px;padding-inline:28px}
+#aj{flex-basis:100%;display:grid;gap:10px}
+#peca:has(.selo){padding-top:104px}.selo{position:absolute;right:clamp(8px,4vw,44px);top:clamp(6px,2vw,24px);z-index:3;pointer-events:none;color:#cf1d15;border:5px double;border-radius:8px;padding:4px 14px;font:400 clamp(20px,3.6vw,34px)/1.15 "Archivo Black",Arial;transform:rotate(-9deg);background:#fff;text-align:center}.selo small{display:block;font:700 13px Archivo,Arial}
+.selo.cai{animation:cai .42s cubic-bezier(.3,0,.6,1) both}@keyframes cai{0%{transform:rotate(-20deg) scale(3.4);opacity:0}65%{transform:rotate(-9deg) scale(.9);opacity:1}100%{transform:rotate(-9deg) scale(1)}}
+.alerta{border:2px solid var(--red);border-radius:8px;padding:12px 14px;margin-bottom:18px}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="mesa"><h2>Na sua mesa</h2><p style="margin-top:8px;max-width:60ch" id="mesatx"></p><div id="tabs" role="tablist"></div><div id="peca"></div></section>
+
+<style>
+#pronto{background:var(--yel)}.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(22px,4vw,56px);margin-top:22px}
+#conta{font:400 clamp(64px,11vw,120px)/.95 "Archivo Black",Arial;letter-spacing:-.04em}
+#cal{display:grid;margin:0;padding:0;list-style:none}#cal li{display:grid;grid-template-columns:86px 104px minmax(0,1fr);gap:12px;padding-block:11px;border-bottom:2px solid light-dark(#11132e30,#ffffff30)}
+@media(max-width:760px){.pp{grid-template-columns:minmax(0,1fr)}#cal li{grid-template-columns:78px minmax(0,1fr)}#cal li span:last-child{grid-column:2}}
+</style>
+<section id="pronto"><h2>Pronto pra publicar</h2><div class="pp"><div><div id="conta"></div><p id="contatx" style="margin-block:8px 18px"></p><button class="go" id="kit">Baixar o kit aprovado</button><p class="s" id="kitmsg" role="status" style="margin-top:10px"></p></div><div><h3>Calendário da semana</h3><p class="s">Horários para testar. O melhor horário aparece no seu YouTube Studio.</p><ul id="cal"></ul></div></div></section>
+
+<style>
+.metas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px);margin-top:22px}.metas b.g{font:400 clamp(30px,5vw,48px)/1.1 "Archivo Black",Arial;display:block}
+.barra{height:20px;border-radius:4px;background:light-dark(#11132e1c,#ffffff22);margin-block:8px;overflow:hidden}.barra i{display:block;height:100%;background:var(--red);transition:width .6s}
+#cform{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;margin-top:12px}#cform label{font-size:14px;font-weight:650}
+#clista{list-style:none;padding:0;margin:14px 0 0}#clista li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding-block:12px;border-bottom:2px solid var(--line);align-items:center}
+@media(max-width:760px){.metas{grid-template-columns:minmax(0,1fr)}#cform{grid-template-columns:repeat(3,minmax(0,1fr))}#cform>:first-child,#cform .go{grid-column:1/-1}}
+</style>
+<section id="cresce"><h2>Rumo à monetização</h2>
+<p style="max-width:70ch;margin-top:10px">Hoje o YouTube pede mil inscritos e 10 milhões de views de Shorts em 90 dias. Para quem pedir a partir de 01/02/2027, serão 20 milhões. <a href="https://canaltech.com.br/internet-e-redes-sociais/youtube-muda-regras-e-dificulta-monetizacao-de-novos-canais-veja-exigencias" target="_blank" rel="noopener">Fonte: Canaltech</a></p>
+<div class="metas"><div><b class="g" id="gins"></b><div class="barra"><i id="bins"></i></div><p id="tins"></p><label for="cins" class="s">Inscritos agora</label><input id="cins" type="number" min="0" inputmode="numeric"></div>
+<div><b class="g" id="gv"></b><div class="barra"><i id="bv"></i></div><p id="tv"></p><label for="m90" class="s">Views de Shorts nos últimos 90 dias</label><input id="m90" type="number" min="0" inputmode="numeric"></div></div>
+<h3 style="margin-top:34px">Resultados dos seus Shorts</h3><p class="mut">Anote os números do YouTube Studio uns 2 dias depois de postar. O time usa isso nos próximos vídeos.</p>
+<form id="cform"><div><label for="ct">Short</label><input id="ct" list="ctl" required maxlength="160"><datalist id="ctl"></datalist></div><div><label for="cv">Views</label><input id="cv" type="number" min="0" inputmode="numeric" required></div><div><label for="cf">Assistiram (%)</label><input id="cf" type="number" min="0" max="100" step="0.1" inputmode="decimal"></div><div><label for="cn">Inscritos ganhos</label><input id="cn" type="number" inputmode="numeric"></div><button class="go">Anotar</button></form>
+<ul id="clista"></ul>
+<div class="row" style="margin-top:18px"><button id="aprende">Ver o que está funcionando</button><span id="cmsg" role="status" style="font-weight:650"></span></div><div id="licoes"></div></section>
+
+<style>
+.lig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,5vw,70px);margin-top:22px}.lig ul{list-style:none;margin:10px 0 0;padding:0}.lig li{display:flex;gap:14px;justify-content:space-between;align-items:center;padding-block:12px;border-bottom:1px solid var(--line)}.lig li b{display:block}.st{flex:none;font-weight:800;font-size:14px;color:var(--mut)}.st.on{color:var(--ok)}
+@media(max-width:760px){.lig{grid-template-columns:minmax(0,1fr)}}footer{background:var(--blue);color:#fff}
+</style>
+<section id="plug"><h2>O que está ligado</h2><div class="lig"><div><h3>Dentro do painel</h3><ul id="caps"></ul></div><div><h3>Onde você publica</h3><p class="mut s" style="margin-top:6px">O painel não acessa suas contas. Baixe o kit e publique pelo YouTube Studio.</p><ul id="fora"></ul></div></div></section>
+<footer><p style="font:400 22px Archivo Black,Arial">Carimbo</p><p style="margin-top:6px;max-width:62ch">Nada é publicado sozinho. Os textos são feitos por IA: confira os fatos antes de carimbar, principalmente em política e fofoca.</p></footer>
+<dialog id="dlg"></dialog>
+<script src="dados.js"></script><script src="arte.js"></script><script src="cena.js"></script><script src="radar.js"></script><script src="app.js"></script>
+</body></html>
