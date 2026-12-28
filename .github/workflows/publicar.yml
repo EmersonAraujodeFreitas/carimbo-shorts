@@ -1,0 +1,26 @@
+name: Agendar no YouTube
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 11,13,15,17,19 * * *' # 08:23 a 16:23 no horário de Brasília
+permissions:
+  contents: write
+concurrency: publicar
+jobs:
+  agendar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node fabrica/publicar.mjs
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      - run: |
+          git config user.name "carimbo"
+          git config user.email "carimbo@users.noreply.github.com"
+          git add publicados.json
+          git diff --cached --quiet || (git commit -m "Registra o agendamento" && git pull --rebase && git push)

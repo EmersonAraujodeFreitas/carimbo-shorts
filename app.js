@@ -231,6 +231,7 @@ if(C.exemplo&&!calmo)demo();else fimDemo();document.fonts?.load('40px "Archivo B
 window.claude?.hot?.snapshot?.(()=>({}));
 if(dentro)liga()}
 function ligaNuvem(c,g){colec=c;geral=g;cap.nuvem=true;ligs();return Promise.all([c.get().then(r=>{const sinc=ls.g('carimbo:sinc')||0,la=new Set(r.docs.map(d=>d.id));const so=lista.filter(x=>!la.has(x.id)&&(x.at||0)>sinc);if(!soLer)so.forEach(x=>c.doc(x.id).set(cl(x)).catch(naoSalvou));const m=new Map(lista.filter(x=>la.has(x.id)||so.includes(x)).map(x=>[x.id,x]));ls.s('carimbo:sinc',Date.now());for(const d of r.docs){const v=cl(d.data());if(valida(v)&&!((m.get(v.id)?.at||0)>v.at))m.set(v.id,v)}lista=[...m.values()].sort((a,b)=>b.at-a.at);ls.s('carimbo:shorts',lista.slice(0,300));const n=lista.find(x=>x.id==C.id);if(n&&n.at>(C.at||0)){C=n;tudo()}menu();window.pinta?.()}),
+ window.carregaReacts?.(g).catch(()=>{}),
  g.doc('radar').get().then(d=>{if(!d.exists)return;const r=limpaRadar(cl(d.data()));if(r.at>RD.at){RD=r;ls.s('carimbo:radar',RD);radar();window.pinta?.()}}),
  g.doc('crescimento').get().then(d=>{if(!d.exists)return;const r=limpaCR(cl(d.data()));if(r.em>CR.em){CR=r;ls.s('carimbo:cresce',CR);campos();meta();window.pinta?.()}}),
  g.doc('canal').get().then(d=>{if(d.exists&&!ls.g('carimbo:canal')){ls.s('carimbo:canal',cl(d.data()));ficha()}})]).catch(naoSalvou)}

@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wdth,wght@75..125,400..900&display=swap">
-<link rel="stylesheet" href="painel.css?v=202612272250">
+<link rel="stylesheet" href="painel.css?v=202612272257">
 <script>try{document.documentElement.dataset.tema=JSON.parse(localStorage.getItem('carimbo:tema'))||'pitaya'}catch{}</script>
 </head><body>
 <div id="porta" hidden></div>
@@ -22,6 +22,8 @@
 <form id="rform" class="cx"><input id="rtermo" aria-label="Assunto ou tema" placeholder="Assunto, pessoa ou tema seu (opcional)" maxlength="200"><select id="rhoras" aria-label="Período"><option value="24">Últimas 24h</option><option value="72" selected>Últimos 3 dias</option><option value="168">Última semana</option></select><button class="go" id="rbt">Procurar virais</button><button type="button" id="rmeu">Usar meu tema</button></form>
 <div class="row" style="margin-top:10px"><label class="btn s">Carregar radar.json<input id="rarq" type="file" accept=".json,application/json"></label><span id="rmsg" role="status" class="forte"></span></div>
 <div class="rad"><div class="cx"><h2>Shorts em alta</h2><ol id="rv"></ol><button id="rmais" style="margin-top:16px;width:100%" hidden>Ver mais vídeos</button></div><div class="cx"><h2>Assuntos do dia</h2><ul id="rt"></ul></div></div></section>
+
+<section class="v" data-v="reacts"><div id="rea"></div></section>
 
 <section class="v" data-v="conteudos"><div class="row"><input id="cbusca" type="search" placeholder="Buscar por título" aria-label="Buscar conteúdo" style="flex:1 1 220px"><select id="ccat" aria-label="Categoria" style="flex:0 1 190px"></select><button id="cideia">Anotar ideia</button></div><div id="quadro"></div></section>
 
@@ -56,5 +58,5 @@
 <div data-c="dados" class="cx"><h2>Seus dados</h2><p class="mut" style="margin-block:6px 14px">Guarde uma cópia de tudo ou traga de volta: conteúdos, canal, radar e resultados.</p><div class="row"><button id="bkp">Baixar cópia</button><label class="btn">Restaurar cópia<input id="bkr" type="file" accept=".json,application/json"></label></div><p id="bkm" role="status" class="forte" style="margin-top:10px"></p></div></section>
 </main></div></div>
 <dialog id="dlg"></dialog><div id="aviso" role="status"></div>
-<script>window.SITE=1</script><script src="dados.js?v=202612272250"></script><script src="arte.js?v=202612272250"></script><script src="cena.js?v=202612272250"></script><script src="radar.js?v=202612272250"></script><script src="app.js?v=202612272250"></script><script src="youtube.js?v=202612272250"></script><script src="painel.js?v=202612272250"></script><script type="module" src="acesso.js?v=202612272250"></script>
+<script>window.SITE=1</script><script src="dados.js?v=202612272257"></script><script src="arte.js?v=202612272257"></script><script src="cena.js?v=202612272257"></script><script src="radar.js?v=202612272257"></script><script src="app.js?v=202612272257"></script><script src="youtube.js?v=202612272257"></script><script src="reacts.js?v=202612272257"></script><script src="painel.js?v=202612272257"></script><script type="module" src="acesso.js?v=202612272257"></script>
 </body></html>
