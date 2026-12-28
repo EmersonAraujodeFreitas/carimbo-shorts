@@ -1,0 +1,237 @@
+{
+ "titulo": "O maior cajueiro do mundo",
+ "cat": "curiosidades",
+ "voz": "pm_alex",
+ "velocidade": 1.15,
+ "bpm": 118,
+ "tons": [
+  55,
+  55,
+  65.4,
+  49
+ ],
+ "melodia": [
+  4,
+  6,
+  4.76,
+  6,
+  4,
+  7.13,
+  6,
+  4.76
+ ],
+ "semente": 4424,
+ "cores": [
+  "#17b3a3",
+  "#ff5a3c",
+  "#2f7fe0"
+ ],
+ "destaque": "#ffd72e",
+ "capa": 1.3,
+ "falas": [
+  {
+   "cena": "c0",
+   "texto": "Isto parece uma floresta, mas é uma árvore só."
+  },
+  {
+   "cena": "c1",
+   "texto": "É o maior cajueiro do mundo, e ele fica no Brasil."
+  },
+  {
+   "cena": "c2",
+   "texto": "A copa cobre cerca de 8500 metros quadrados no Rio Grande do Norte."
+  },
+  {
+   "cena": "c3",
+   "texto": "Você entra andando e parece que ele nunca acaba."
+  },
+  {
+   "cena": "c4",
+   "texto": "A árvore teria sido plantada lá em 1888."
+  },
+  {
+   "cena": "c5",
+   "texto": "E a safra pode chegar a 80 mil cajus."
+  },
+  {
+   "cena": "c6",
+   "texto": "Só que agora vem a parte que quase ninguém sabe."
+  },
+  {
+   "cena": "c7",
+   "texto": "O caju que você come não é o fruto de verdade."
+  },
+  {
+   "cena": "c8",
+   "texto": "O fruto verdadeiro é a castanha, escondida ali na ponta."
+  },
+  {
+   "cena": "c9",
+   "texto": "E você, já sabia disso ou foi enganado a vida inteira por algo que parecia fruta?"
+  }
+ ],
+ "efeitos": [
+  {
+   "cena": "c1",
+   "som": "pop",
+   "em": 0.35,
+   "vol": 0.4
+  },
+  {
+   "cena": "c2",
+   "som": "baque",
+   "em": 0.35,
+   "vol": 0.4
+  },
+  {
+   "cena": "c3",
+   "som": "pop",
+   "em": 0.35,
+   "vol": 0.4
+  },
+  {
+   "cena": "c4",
+   "som": "baque",
+   "em": 0.35,
+   "vol": 0.4
+  },
+  {
+   "cena": "c5",
+   "som": "baque",
+   "em": 0.35,
+   "vol": 0.4
+  },
+  {
+   "cena": "c6",
+   "som": "pop",
+   "em": 0.35,
+   "vol": 0.4
+  },
+  {
+   "cena": "c7",
+   "som": "baque",
+   "em": 0.35,
+   "vol": 0.4
+  },
+  {
+   "cena": "c8",
+   "som": "sino",
+   "em": 0.35,
+   "vol": 0.4
+  },
+  {
+   "cena": "c9",
+   "som": "sino",
+   "em": 0.35,
+   "vol": 0.4
+  }
+ ],
+ "palco": {
+  "c0": {
+   "tipo": "cineminha",
+   "tom": 0,
+   "fundo": "noite",
+   "emoji": "🥊",
+   "placa": "Que homem é esse?!",
+   "humores": [
+    "susto",
+    "feliz",
+    "bravo",
+    "triste"
+   ],
+   "tag": "Reacher"
+  },
+  "c1": {
+   "tipo": "caminho",
+   "tom": 0,
+   "fundo": "dia",
+   "de": "Você",
+   "para": "Pirangi do Nor",
+   "emoji": "✈️"
+  },
+  "c2": {
+   "tipo": "cineminha",
+   "tom": 0,
+   "fundo": "cidade",
+   "emoji": "🚌",
+   "placa": "Sozinho de novo",
+   "humores": [
+    "susto",
+    "feliz",
+    "bravo",
+    "triste"
+   ],
+   "tag": "Reacher"
+  },
+  "c3": {
+   "tipo": "robo",
+   "tom": 1,
+   "humor": "susto",
+   "placa": "Pausa tudo",
+   "emoji": "🎬"
+  },
+  "c4": {
+   "tipo": "cineminha",
+   "tom": 0,
+   "fundo": "sala",
+   "emoji": "☕",
+   "placa": "Só um café",
+   "humores": [
+    "susto",
+    "feliz",
+    "bravo",
+    "triste"
+   ],
+   "tag": "Reacher"
+  },
+  "c5": {
+   "tipo": "cineminha",
+   "tom": 0,
+   "fundo": "estudio",
+   "emoji": "😱",
+   "placa": "Não faz isso não",
+   "humores": [
+    "susto",
+    "feliz",
+    "bravo",
+    "triste"
+   ],
+   "tag": "Reacher"
+  },
+  "c6": {
+   "tipo": "robo",
+   "tom": 1,
+   "humor": "susto",
+   "placa": "Segura essa",
+   "emoji": "🤫"
+  },
+  "c7": {
+   "tipo": "cineminha",
+   "tom": 0,
+   "fundo": "tarde",
+   "emoji": "💥",
+   "placa": "Eu avisei!",
+   "humores": [
+    "susto",
+    "feliz",
+    "bravo",
+    "triste"
+   ],
+   "tag": "Reacher"
+  },
+  "c8": {
+   "tipo": "lupa",
+   "tom": 5,
+   "emoji": "🥭",
+   "escondido": "🌰",
+   "placa": "Achei!"
+  },
+  "c9": {
+   "tipo": "pergunta",
+   "tom": 4,
+   "texto": "Você já sabia?",
+   "a": "Sabia",
+   "b": "Fui enganado"
+  }
+ }
+}

@@ -1,0 +1,31 @@
+name: teste-fontes
+on:
+  push:
+    branches: [teste-fontes]
+permissions:
+  contents: read
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/kokoro
+            ~/.cache/figuras
+          key: fabrica-1
+      - name: Ligando os robôs
+        run: |
+          pip install -q kokoro-onnx soundfile playwright numpy
+          playwright install --with-deps chromium > /dev/null
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg)
+          [ -d ~/.cache/figuras/node_modules ] || npm i --silent --prefix ~/.cache/figuras @iconify-json/fluent-emoji-flat@1
+      - run: mkdir -p /tmp/short && cp teste/* /tmp/short/
+      - name: Gravando e animando
+        run: python3 fabrica/filmar.py /tmp/short
+      - run: ffprobe -v error -show_entries stream=codec_name,width,height:format=duration,size -of csv /tmp/short/video.mp4

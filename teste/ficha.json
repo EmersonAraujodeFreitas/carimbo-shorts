@@ -1,0 +1,88 @@
+{
+ "tema": {
+  "titulo": "O maior cajueiro do mundo",
+  "cat": "curiosidades",
+  "tipo": "botão Gerar"
+ },
+ "porque": "teste",
+ "pagina": {
+  "titulos": [
+   "Parece floresta, mas é UMA árvore só",
+   "O maior cajueiro do mundo é brasileiro",
+   "O caju enganou você a vida inteira"
+  ],
+  "descricao": "Conheça o maior cajueiro do mundo, no Rio Grande do Norte, e descubra qual é o fruto de verdade.\n\nFontes: A.",
+  "hashtags": [
+   "#curiosidades",
+   "#brasil",
+   "#cajueiro",
+   "#vocesabia",
+   "#natureza",
+   "#shorts"
+  ],
+  "busca": [
+   "maior cajueiro do mundo",
+   "cajueiro de pirangi",
+   "caju",
+   "curiosidades",
+   "natal rn"
+  ]
+ },
+ "comercial": {
+  "fixado": "Você sabia?",
+  "respostas": [
+   {
+    "cliente": "a",
+    "resposta": "b"
+   }
+  ],
+  "autorizacao": "Este vídeo é todo original. Não precisa de autorização."
+ },
+ "espiao": {
+  "fatos": [
+   {
+    "fato": "Isto parece uma floresta, mas é uma árvore só.",
+    "fonte": "A",
+    "url": "https://a.com"
+   },
+   {
+    "fato": "É o maior cajueiro do mundo, e ele fica no Brasil.",
+    "fonte": "A",
+    "url": "https://a.com"
+   },
+   {
+    "fato": "A copa cobre cerca de 8500 metros quadrados no Rio Grande do Norte.",
+    "fonte": "A",
+    "url": "https://a.com"
+   },
+   {
+    "fato": "A árvore teria sido plantada lá em 1888.",
+    "fonte": "A",
+    "url": "https://a.com"
+   },
+   {
+    "fato": "E a safra pode chegar a 80 mil cajus.",
+    "fonte": "A",
+    "url": "https://a.com"
+   },
+   {
+    "fato": "O caju que você come não é o fruto de verdade.",
+    "fonte": "A",
+    "url": "https://a.com"
+   },
+   {
+    "fato": "O fruto verdadeiro é a castanha, escondida ali na ponta.",
+    "fonte": "A",
+    "url": "https://a.com"
+   }
+  ],
+  "ja_fizeram": [],
+  "brecha": "parece floresta, é uma árvore só",
+  "cuidado": "Confira as fontes antes de programar."
+ },
+ "react": {
+  "obra": "Reacher",
+  "streamer": "Fulano",
+  "link": "https://x.com/a"
+ }
+}
