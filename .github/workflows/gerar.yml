@@ -29,6 +29,7 @@ permissions:
   contents: write
 concurrency: gerar
 env:
+  PYTHONUNBUFFERED: '1'
   PEDIDO: ${{ inputs.pedido }}
   TIPO: ${{ inputs.tipo }}
   NOVELA: ${{ inputs.novela }}

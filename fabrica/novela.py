@@ -72,7 +72,9 @@ CÂMERA
 - Alterne planos: {', '.join(PL)}. Efeitos com parcimônia: {', '.join(EF)}. "revelacao" é o zoom triplo de novela, só na virada e no gancho. {'"poder" solta raios e energia azul: use no despertar do dom e nos golpes. Mostre feras, multidão reagindo, objetos mágicos e escala grandiosa em planos gerais.' if epi else 'Não use poder.'} Movimentos: {', '.join(MOV)}.
 JSON: {{"titulo_cap":"até 40 letras","quadros":[{{"quem":"nome ou narrador","fala":"","emocao":"ex.: sussurrando, com raiva","personagens":[""],"lugar":"","plano":"close","mov":"entra","efeito":"nenhum","imagem":""}}],"resumo":"2 frases do que aconteceu","gancho":"a pergunta que ficou","titulos":["","",""],"descricao":"2 frases sem contar o final","hashtags":["#"],"busca":[""],"fixado":"pergunta para o público escolher o que acontece","respostas":[{{"cliente":"","resposta":""}}]}}"""
     ped=base
+    t0=__import__('time').time()
     for v in range(4):
+        diz(None,None,['escrevendo o capítulo' if not v else 'reescrevendo o capítulo'],ja=True)
         j=g.ia(ped,1.0 if not v else .7);er,out=confere(j,nv,lg)
         if not er:
             c=g.ia(f"""Você é o editor-chefe mais exigente de novelinhas curtas. Avalie o capítulo como público que rola o feed.
@@ -83,7 +85,7 @@ Dê nota de 0 a 10 para gancho, clareza de quem é quem, ritmo, diálogo natural
 JSON: {{"nota":0,"problemas":[""]}}""",.2)
             pr=[T(p,260) for p in c.get('problemas') or [] if p] if isinstance(c,dict) else []
             print('  nota do editor:',c.get('nota') if isinstance(c,dict) else '?',pr[:4]);diz(16+v*3,None,[f"editor-chefe deu nota {c.get('nota','?')}/10"]+(['reescrevendo: '+pr[0]] if pr and v<2 else []),ja=True)
-            if not pr or (v>=2):
+            if not pr or v>=2 or time.time()-t0>300:
                 if any(re.search('(?i)menor|sex|viol|sangue|marca|real',p) for p in pr):er=pr
                 else:return n,j,out
             else:er=pr
