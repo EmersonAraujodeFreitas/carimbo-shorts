@@ -13,6 +13,12 @@ Radar de Shorts em alta no Brasil e painel com 12 robôs que preparam o vídeo.
 
 Nunca escreva a chave em um arquivo do repositório.
 
-## Privacidade
+## Colocar no ar
 
-Deixe o repositório **privado** e não ative o GitHub Pages: o endereço do Pages é público, mesmo com o código fechado. Os robôs que escrevem usam o Claude e só funcionam no painel aberto dentro do Claude.
+Em **Settings > Pages**, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)`. O endereço será `https://SEU-USUARIO.github.io/carimbo-shorts/` e abre o radar mais recente sozinho.
+
+## O que é público
+
+O código, o radar e o endereço do Pages. A chave fica só em Secrets. Shorts criados, resultados e metas ficam no navegador de quem usa ou na conta do Claude, nunca aqui.
+
+Os robôs que escrevem usam o Claude e só funcionam no painel aberto dentro do Claude.
