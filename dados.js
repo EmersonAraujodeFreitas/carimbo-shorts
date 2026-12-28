@@ -23,6 +23,16 @@ const PERG = [
  {id:'nao',q:'O que não pode dizer?',ph:'Separe por vírgula. Ex.: palavrão, boato como fato',w:1}];
 const CANAL = {nome:'Meu canal',nicho:'Tudo que viraliza no Brasil',publico:'',formato:'Sem mostrar o rosto: narração, texto na tela e desenhos',jeito:'Rápido, claro e com humor leve',nao:'palavrão, boato como fato'};
 const CATS = {geral:'Tudo',fofoca:'Fofoca',politica:'Política',futebol:'Futebol',humor:'Humor',curiosidades:'Curiosidades',games:'Games e animes',musica:'Música',tv:'TV e reality',noticias:'Notícias',familia:'Família'};
+// Formatos de vídeo: visual, cor e estrutura que o time segue.
+const FORMATOS = [
+ {id:'curiosidade',nome:'Você sabia?',modelo:'cartaz',cor:2,visual:'estudo',ex:'Por que o céu fica laranja?',desc:'Uma pergunta, uma pista e a revelação.',regra:'Abra com a pergunta, dê uma pista falsa ou parcial e revele a resposta perto do fim.'},
+ {id:'resumo',nome:'Notícia em 30 s',modelo:'noticia',cor:8,visual:'computador',ex:'O que mudou hoje, em 30 segundos',desc:'O fato, por que importa e o que falta saber.',regra:'O fato primeiro, com a fonte dita em voz alta. Depois por que importa e o que ainda não se sabe.'},
+ {id:'top',nome:'Top 5',modelo:'ranking',cor:7,visual:'estrela',ex:'5 momentos que pararam o Brasil',desc:'Contagem que segura até o primeiro lugar.',regra:'Contagem do 5 ao 1. Prometa o primeiro lugar no começo. Uma cena por posição.'},
+ {id:'mito',nome:'Mito ou verdade',modelo:'legenda',cor:1,visual:'conversa',ex:'Manga com leite faz mal?',desc:'Três afirmações, três respostas rápidas.',regra:'Três afirmações. Dê um segundo para a pessoa responder antes de cada resposta.'},
+ {id:'fofoca',nome:'Fofoca com fonte',modelo:'conversa',cor:3,visual:'coracao',ex:'Todo mundo comentando isso',desc:'Conta o babado como conversa, citando quem publicou.',regra:'Conte como uma conversa entre amigos. Diga qual veículo publicou e o que os envolvidos responderam.'},
+ {id:'historia',nome:'História com virada',modelo:'quadrinho',cor:5,visual:'pessoa',ex:'Ele só queria comprar pão',desc:'Começo comum e final que ninguém espera.',regra:'Situação comum, problema, virada no terço final e última frase que emenda com a primeira.'},
+ {id:'lados',nome:'Os dois lados',modelo:'noticia',cor:0,visual:'conversa',ex:'Entenda a discussão da semana',desc:'Política explicada com o argumento de cada lado.',regra:'Explique o fato, o argumento mais forte de cada lado com o mesmo tempo, e termine com uma pergunta neutra.'},
+ {id:'futebol',nome:'Resenha do futebol',modelo:'quadrinho',cor:6,visual:'estrela',ex:'O lance que ninguém entendeu',desc:'Lance, reação e pergunta para a torcida.',regra:'Descreva o lance ou a notícia, a reação e feche com uma pergunta que divide a torcida, sem ofender.'}];
 const PECAS = [
  {id:'reels',nome:'Short',ag:'motion',tb:['copywriter','editor']},{id:'capa',nome:'Capa',ag:'social'},{id:'titulo',nome:'Título',ag:'pagina'},
  {id:'serie',nome:'Série',ag:'carrossel'},{id:'comentarios',nome:'Comentários',ag:'comercial'},{id:'metricas',nome:'Métricas',ag:'trafego'}];
