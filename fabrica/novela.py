@@ -5,7 +5,9 @@ from pathlib import Path
 import gerar as g,figuras,imagem,agentes,ilustra;from andamento import diz
 REAL=ilustra.ESTILO
 ESTILOS={'epico':REAL+', high-budget fantasy series, intricate armor and fabrics, magical energy glow','drama':REAL+', high-budget contemporary romance drama series, elegant wardrobe, luxury interiors'}
-UNIV={'epico':'fantasia épica com pessoas adultas realistas: academias, arenas, reinos flutuantes, feras lendárias, cristais e poderes. A jornada é do desprezado que todos chamam de inútil e que desperta um dom raríssimo. Cada capítulo tem uma humilhação, um teste, uma virada de poder e um inimigo que subestima o herói','drama':'drama moderno com pessoas adultas realistas: empresas, mansões, casamento por contrato, herdeiro escondido, identidade secreta, traição e volta por cima','frutas':'frutas, legumes e outros alimentos com corpo e roupa de gente, em uma cidade luxuosa','pets':'gatos, cachorros e outros bichos com roupa de gente, em um bairro brasileiro','monstros':'monstrinhos fofos e coloridos em uma cidade de fantasia','objetos':'objetos da casa que ganham vida quando ninguém está olhando','gente':'pessoas adultas em animação 3D estilizada, em um drama romântico','herois':'heróis originais e desastrados em uma cidade grande'}
+ESTILOS['donghua']='Premium Chinese 3D donghua animation film still, semi-realistic stylized characters with beautiful detailed faces, individually rendered glossy hair, porcelain skin, intricate costumes and weapons, glowing energy ribbons and particles, epic rim light, deep blue and gold palette, ultra detailed, unreal engine cinematic, sharp focus'
+REAIS={'epico','drama'}
+UNIV={'donghua':'fantasia de evolução no estilo donghua: um jovem adulto pobre e desprezado, em um mundo que mede todos por níveis (F, E, D, C, B, A, S, SS, SSS), recebe um Sistema que só ele vê, faz a escolha que ninguém entende e desperta um dom de nível SSS. Provas, duelos, rivais arrogantes, mestres incrédulos, recompensas e evolução de armas ou feras','epico':'fantasia épica com pessoas adultas realistas: academias, arenas, reinos flutuantes, feras lendárias, cristais e poderes. A jornada é do desprezado que todos chamam de inútil e que desperta um dom raríssimo. Cada capítulo tem uma humilhação, um teste, uma virada de poder e um inimigo que subestima o herói','drama':'drama moderno com pessoas adultas realistas: empresas, mansões, casamento por contrato, herdeiro escondido, identidade secreta, traição e volta por cima','frutas':'frutas, legumes e outros alimentos com corpo e roupa de gente, em uma cidade luxuosa','pets':'gatos, cachorros e outros bichos com roupa de gente, em um bairro brasileiro','monstros':'monstrinhos fofos e coloridos em uma cidade de fantasia','objetos':'objetos da casa que ganham vida quando ninguém está olhando','gente':'pessoas adultas em animação 3D estilizada, em um drama romântico','herois':'heróis originais e desastrados em uma cidade grande'}
 TIPOS=['mulher jovem','mulher madura','homem jovem','homem maduro','homem grave']
 EF=['nenhum','poder','tremor','revelacao','raiva','choro','amor','suspense'];MOV=['entra','sai','esq','dir','sobe'];PL=['close','medio','geral','detalhe','cima','baixo']
 REGRA="""- Tudo original. Nada de personagem, nome, bordão ou trama de obra existente, nem dos canais de novela de frutas famosos (proibido Moranguete, Abacatudo e parecidos). Nenhuma pessoa real, marca ou lugar comercial real.
@@ -30,6 +32,7 @@ JSON: {{"titulo":"até 34 letras","sinopse":"1 frase que dá vontade de assistir
     for e,v in zip(el,vozes.distribui([e['tipo'] for e in el])):e['voz']=v
     return {'id':f'{int(time.time()):x}','titulo':T(j['titulo'],40),'universo':uni,'sinopse':T(j.get('sinopse'),200),'segredo':T(j.get('segredo'),400),'elenco':el,'lugares':[{'nome':T(l['nome'],30),'en':T(l['en'],300)} for l in j['lugares'][:4]],'capitulos':[]}
 def confere(j,nv,lg=False):
+    dh=nv['universo']=='donghua'
     A,B,MI,MA,NA=(26,36,270,460,12) if lg else (12,17,85,185,5);er=[];nm={e['nome'] for e in nv['elenco']};lu={l['nome'] for l in nv['lugares']};qs=j.get('quadros') if isinstance(j,dict) and isinstance(j.get('quadros'),list) else [];out=[]
     if not A<=len(qs)<=B:er.append(f'são {len(qs)} quadros; use de {A+1} a {B-1}')
     for i,q in enumerate(qs):
@@ -41,15 +44,16 @@ def confere(j,nv,lg=False):
         ps=[p for p in q.get('personagens') or [] if p in nm][:3]
         if q.get('quem') in nm and q['quem'] not in ps:er.append(f"quadro {n}: quem fala precisa aparecer em personagens")
         if len(T(q.get('imagem'),500).split())<8:er.append(f'quadro {n}: descreva melhor a imagem, em inglês')
-        out.append({'id':f'i{i}','texto':t,'quem':q.get('quem'),'emocao':T(q.get('emocao'),40),'imagem':T(q.get('imagem'),420),'mostra':t,'plano':q.get('plano') if q.get('plano') in PL else 'medio','personagens':ps,'lugar':q.get('lugar') if q.get('lugar') in lu else nv['lugares'][0]['nome'],'mov':q.get('mov') if q.get('mov') in MOV else 'entra','efeito':q.get('efeito') if q.get('efeito') in EF and q.get('efeito')!='nenhum' else ''})
+        out.append({'id':f'i{i}','texto':t,'quem':q.get('quem'),'emocao':T(q.get('emocao'),40),'imagem':T(q.get('imagem'),420),'mostra':t,'sistema':T(q.get('sistema'),46).upper() if dh else '','plano':q.get('plano') if q.get('plano') in PL else 'medio','personagens':ps,'lugar':q.get('lugar') if q.get('lugar') in lu else nv['lugares'][0]['nome'],'mov':q.get('mov') if q.get('mov') in MOV else 'entra','efeito':q.get('efeito') if q.get('efeito') in EF and q.get('efeito')!='nenhum' else ''})
     n=sum(len(o['texto'].split()) for o in out);nar=sum(o['quem']=='narrador' for o in out)
     if out and not MI<=n<=MA:er.append(f'o capítulo tem {n} palavras; use de {MI+30} a {MA-20}')
+    NA=round(len(out)*.7) if dh else NA
     if nar>NA:er.append(f'narrador demais ({nar}); a história anda pelos diálogos, no máximo {NA-1}')
     if sum(o['efeito']=='revelacao' for o in out)>(4 if lg else 2):er.append('poucos efeitos revelacao')
     if len([t for t in j.get('titulos',[]) if 10<=len(str(t))<=70])<3:er.append('dê 3 títulos de 15 a 60 letras')
     return er,out
 def capitulo(nv,pedido,lg=False):
-    epi=nv['universo']=='epico'
+    epi=nv['universo'] in('epico','donghua');dh=nv['universo']=='donghua'
     agentes.agente('pauta','ok',nv['titulo']+': '+nv['sinopse']);n=len(nv['capitulos'])+1;hist='\n'.join(f"Cap. {c['n']}: {c['resumo']} Gancho: {c['gancho']}" for c in nv['capitulos'][-8:]) or 'É o primeiro.'
     base=f"""Você é o autor de uma novelinha vertical que faz o público implorar pelo próximo capítulo. Escreva o CAPÍTULO {n} de "{nv['titulo']}".
 Sinopse: {nv['sinopse']}
@@ -64,13 +68,14 @@ COMO PRENDER
 - {'28 a 34 quadros, 300 a 430 palavras no total, 2 a 3 minutos, com 3 ou 4 cenas em lugares diferentes e uma virada em cada uma' if lg else '13 a 16 quadros, 115 a 170 palavras no total, 45 a 65 segundos'}.
 - Quadro 1: já no meio da briga ou da descoberta, em até 10 palavras. Nada de apresentação.
 - Quadros 2 a 4: quem são, o que cada um quer, mostrado no conflito. Cada quadro muda alguma coisa: informação nova, reação ou virada.
-- Diálogo curto, brasileiro, com subtexto, humor e exagero de novela. Ninguém explica o que sente. Narrador em no máximo {11 if lg else 4} quadros.
+- Diálogo curto, brasileiro, com subtexto, humor e exagero de novela. Ninguém explica o que sente. {'O narrador conduz como quem conta a história para um amigo, com ritmo acelerado e suspense, em cerca de metade dos quadros. Os personagens falam nos momentos de confronto.' if dh else 'Narrador em no máximo '+str(11 if lg else 4)+' quadros.'}
 - Uma virada no meio. Uma revelação maior nos dois últimos quadros, cortada na hora exata. O último quadro é uma fala ou som que abre uma pergunta, sem resposta.
 - Se for do capítulo 2 em diante, o quadro 1 retoma o gancho anterior sem resumo.
 CÂMERA
 - "imagem" em inglês, 20 a 45 palavras: ação, expressão, posição, objeto importante e luz. Chame os personagens pelo nome. Quem fala fica de frente ou três quartos, com a boca visível. No máximo 3 personagens por quadro.
-- Alterne planos: {', '.join(PL)}. Efeitos com parcimônia: {', '.join(EF)}. "revelacao" é o zoom triplo de novela, só na virada e no gancho. {'"poder" solta raios e energia azul: use no despertar do dom e nos golpes. Mostre feras, multidão reagindo, objetos mágicos e escala grandiosa em planos gerais.' if epi else 'Não use poder.'} Movimentos: {', '.join(MOV)}.
-JSON: {{"titulo_cap":"até 40 letras","quadros":[{{"quem":"nome ou narrador","fala":"","emocao":"ex.: sussurrando, com raiva","personagens":[""],"lugar":"","plano":"close","mov":"entra","efeito":"nenhum","imagem":""}}],"resumo":"2 frases do que aconteceu","gancho":"a pergunta que ficou","titulos":["","",""],"descricao":"2 frases sem contar o final","hashtags":["#"],"busca":[""],"fixado":"pergunta para o público escolher o que acontece","respostas":[{{"cliente":"","resposta":""}}]}}"""
+- Alterne planos: {', '.join(PL)}. Efeitos com parcimônia: {', '.join(EF)}. "revelacao" é o zoom triplo de novela, só na virada e no gancho. {'"poder" solta raios e energia azul: use no despertar do dom e nos golpes. Mostre feras, multidão reagindo, objetos mágicos e escala grandiosa em planos gerais.' if epi else 'Não use poder.'}
+{'- "sistema": texto curto da janela do Sistema, até 42 letras, ex.: TALENTO SSS DESPERTADO. Use em 2 a 4 quadros, nos momentos de escolha, recompensa e evolução. Nos outros, vazio.' if dh else ''} Movimentos: {', '.join(MOV)}.
+JSON: {{"titulo_cap":"até 40 letras","quadros":[{{"quem":"nome ou narrador","fala":"","emocao":"ex.: sussurrando, com raiva","personagens":[""],"lugar":"","plano":"close","mov":"entra","efeito":"nenhum","sistema":"","imagem":""}}],"resumo":"2 frases do que aconteceu","gancho":"a pergunta que ficou","titulos":["","",""],"descricao":"2 frases sem contar o final","hashtags":["#"],"busca":[""],"fixado":"pergunta para o público escolher o que acontece","respostas":[{{"cliente":"","resposta":""}}]}}"""
     ped=base
     t0=__import__('time').time()
     for v in range(4):
@@ -108,19 +113,20 @@ def monta(P):
     else:
         u=os.environ.get('UNIVERSO') or 'epico';diz(4,'roteiro',[],ja=True);agentes.agente('pauta','vez','inventando a série, o elenco e o segredo');nv=cria(u if u in UNIV else 'epico',ideia,[s['titulo'] for s in ss])
         diz(10,None,[f"série: {nv['titulo']}",nv['sinopse']]+[f"{e['nome']}: {e['papel']}" for e in nv['elenco']],ja=True,titulo=nv['titulo'],falas=[['',nv['sinopse']]]+[[e['nome'],e['papel']] for e in nv['elenco']])
-    lg=os.environ.get('LONGA')=='sim';n,j,out=capitulo(nv,ideia if sid else '',lg);real=nv['universo'] in ESTILOS;diz(26,None,[f"{o['quem']}: {o['texto']}" for o in out],ja=True,titulo=f"{nv['titulo']} | Cap. {n}",falas=[['' if o['quem']=='narrador' else o['quem'],o['texto']] for o in out])
+    lg=os.environ.get('LONGA')=='sim';n,j,out=capitulo(nv,ideia if sid else '',lg);real=nv['universo'] in REAIS;diz(26,None,[f"{o['quem']}: {o['texto']}" for o in out],ja=True,titulo=f"{nv['titulo']} | Cap. {n}",falas=[['' if o['quem']=='narrador' else o['quem'],o['texto']] for o in out])
     vis=set();ult=len(out)-1;palco={};falas=[]
     el={e['nome']:e for e in nv['elenco']};novos=not nv['capitulos']
     for i,o in enumerate(out):
         p={'tipo':'foto','img':o['id'],'mov':o['mov'],'efeito':o['efeito'],'fala':o['quem']!='narrador','real':real}
+        if o['sistema']:p['sistema']=o['sistema']
         if i==1:p['logo']=nv['titulo']
         if novos and o['quem'] in el and o['quem'] not in vis and i>1:p.update(nome=o['quem'],papel=el[o['quem']]['papel'])
         if i!=1:vis.add(o['quem'])
         if i==ult:p.update(placa='Continua...',fim=True);p['efeito']=p['efeito'] or 'suspense'
         palco[o['id']]=p;falas.append({'cena':o['id'],'texto':o['texto'],'quem':o['quem'],'emocao':o['emocao'],'pausa':1.5 if i==ult else .42 if o['efeito']=='revelacao' else .2})
-    ef=[{'cena':o['id'],'som':'tcham' if o['efeito']=='revelacao' else 'coracao','em':.02 if o['efeito']=='revelacao' else .3,'vol':.75 if o['efeito']=='revelacao' else .6} for o in out if o['efeito'] in('revelacao','suspense')]+[{'cena':o['id'],'som':'baque','em':.1,'vol':.9} for o in out if o['efeito']=='poder']+[{'cena':out[ult]['id'],'som':'tcham','em':.15,'vol':.7}]
+    ef=[{'cena':o['id'],'som':'tcham' if o['efeito']=='revelacao' else 'coracao','em':.02 if o['efeito']=='revelacao' else .3,'vol':.75 if o['efeito']=='revelacao' else .6} for o in out if o['efeito'] in('revelacao','suspense')]+[{'cena':o['id'],'som':'baque','em':.1,'vol':.9} for o in out if o['efeito']=='poder']+[{'cena':o['id'],'som':'sino','em':.35,'vol':.5} for o in out if o['sistema']]+[{'cena':out[ult]['id'],'som':'tcham','em':.15,'vol':.7}]
     (P/'roteiro.json').write_text(json.dumps({'titulo':nv['titulo'],'cat':'tv','corte':True,'selo':f"CAP. {n}",'trilha':'drama',**({'larg':1920,'alt':1080} if lg else {}),'semente':n+7,'velocidade':1.08,'cores':['#ff5a3c','#ffd72e','#17b3a3'],'destaque':'#ffd72e','capa':{'cena':out[1]['id'],'em':1.1},'elenco':{**{e['nome']:{'tipo':e['tipo'],'voz':e['voz'],'jeito':f"como {e['nome']}, {e['papel']}, com voz {e['jeito']}, em uma novela dramática e divertida"} for e in nv['elenco']},'narrador':{'tipo':'narrador','voz':'Sadaltager','jeito':'como narrador de novela, envolvente, com suspense e um toque de humor'}},'falas':falas,'efeitos':ef,'palco':palco},ensure_ascii=False,indent=1))
     (P/'quadros.json').write_text(json.dumps({'sid':nv['id'],'vert':not lg,'estilo':ESTILOS.get(nv['universo'],ilustra.DESENHO),'elenco':el,'lugares':{l['nome']:l['en'] for l in nv['lugares']},'quadros':out},ensure_ascii=False,indent=1))
     nv['capitulos'].append({'n':n,'titulo':T(j.get('titulo_cap'),50),'resumo':T(j.get('resumo'),400),'gancho':T(j.get('gancho'),200)});(P/'novela.json').write_text(json.dumps(nv,ensure_ascii=False,indent=1))
     tit=[f"{T(t,68)} | {nv['titulo']} Cap. {n}"[:98] for t in j['titulos'][:3]]
-    (P/'ficha.json').write_text(json.dumps({'tema':{'titulo':f"{nv['titulo']}, capítulo {n}",'cat':'tv','tipo':'novelinha'},'porque':T(j.get('gancho'),280),'novela':{'id':nv['id'],'titulo':nv['titulo'],'cap':n},'realista':real,'pagina':{'titulos':tit,'descricao':T(j.get('descricao'),700)+f"\n\n{nv['titulo']}, capítulo {n}. História original, com imagens e vozes criadas com inteligência artificial.",'hashtags':g.etiquetas((['#novela','#fantasia'] if nv['universo']=='epico' else ['#novelinha','#novelaia'])+list(j.get('hashtags') or [])),'busca':[T(b,40) for b in (j.get('busca') or [])[:7]]+['novelinha','novela de ia']},'comercial':{'fixado':T(j.get('fixado'),200),'respostas':[{'cliente':T(r.get('cliente'),160),'resposta':T(r.get('resposta'),200)} for r in (j.get('respostas') or [])[:3] if isinstance(r,dict)],'autorizacao':'História original. Não precisa de autorização.'}},ensure_ascii=False,indent=1));print('  pronto:',tit[0])
+    (P/'ficha.json').write_text(json.dumps({'tema':{'titulo':f"{nv['titulo']}, capítulo {n}",'cat':'tv','tipo':'novelinha'},'porque':T(j.get('gancho'),280),'novela':{'id':nv['id'],'titulo':nv['titulo'],'cap':n},'realista':real,'pagina':{'titulos':tit,'descricao':T(j.get('descricao'),700)+f"\n\n{nv['titulo']}, capítulo {n}. História original, com imagens e vozes criadas com inteligência artificial.",'hashtags':g.etiquetas((['#novela','#fantasia'] if nv['universo'] in('epico','donghua') else ['#novelinha','#novelaia'])+list(j.get('hashtags') or [])),'busca':[T(b,40) for b in (j.get('busca') or [])[:7]]+['novelinha','novela de ia']},'comercial':{'fixado':T(j.get('fixado'),200),'respostas':[{'cliente':T(r.get('cliente'),160),'resposta':T(r.get('resposta'),200)} for r in (j.get('respostas') or [])[:3] if isinstance(r,dict)],'autorizacao':'História original. Não precisa de autorização.'}},ensure_ascii=False,indent=1));print('  pronto:',tit[0])
