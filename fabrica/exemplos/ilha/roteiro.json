@@ -1,0 +1,13 @@
+{"titulo":"A ilha do Brasil onde você é proibido de pisar","cat":"curiosidades","voz":"pm_alex","velocidade":1.14,"bpm":108,"tons":[55,55,58.27,49],"cores":["#ff5a3c","#ffd72e","#17b3a3"],"destaque":"#ffd72e","capa":2.2,
+"falas":[
+{"cena":"chegada","texto":"Existe uma ilha no Brasil onde você é proibido de pisar.","tremor":16},
+{"cena":"olhos","texto":"E quem manda lá são elas.","pausa":0.35,"tremor":10},
+{"cena":"distancia","texto":"É a Ilha da Queimada Grande, a uns trinta quilômetros do litoral de São Paulo."},
+{"cena":"campo","texto":"São de duas a quatro mil cobras, espremidas em sessenta campos de futebol."},
+{"cena":"globo","texto":"E a principal, a jararaca-ilhoa, não existe em nenhum outro lugar do planeta."},
+{"cena":"mar","texto":"O mar subiu, o morro virou ilha, e elas ficaram presas lá em cima."},
+{"cena":"bote","texto":"Sem rato no chão, aprenderam a subir em árvore. E a caçar passarinho."},
+{"cena":"virada","texto":"Só que tem uma virada: a proibição também protege as cobras.","tremor":12},
+{"cena":"ladrao","texto":"Elas correm risco de extinção, e cientistas suspeitam que tem gente roubando cobra de lá."},
+{"cena":"final","texto":"E aí, você desceria do barco? Porque..."}],
+"efeitos":[{"cena":"chegada","som":"baque","em":0.9,"vol":0.7},{"cena":"olhos","som":"sibilo","em":0.75,"vol":0.8},{"cena":"distancia","som":"pop","em":1.6},{"cena":"campo","som":"pop","em":0.3},{"cena":"campo","som":"sino","em":2.0,"vol":0.25},{"cena":"globo","som":"baque","em":2.2,"vol":0.5},{"cena":"bote","som":"sibilo","em":2.7,"vol":0.6},{"cena":"virada","som":"baque","em":1.35,"vol":0.8},{"cena":"final","som":"pop","em":0.5}]}

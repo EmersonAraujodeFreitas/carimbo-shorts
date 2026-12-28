@@ -1,5 +1,5 @@
 // Login com Google. A lista de quem entra fica no servidor (regras do Firestore), não neste arquivo.
-import config from './firebase-config.js?v=202612272234';
+import config from './firebase-config.js?v=202612272250';
 const V='13.4.0',B=`https://www.gstatic.com/firebasejs/${V}/`,porta=document.getElementById('porta'),app=document.getElementById('app');
 const el=(t,p={},...k)=>{const e=document.createElement(t);Object.assign(e,p);e.append(...k.filter(Boolean));return e};
 const arte=()=>{const a=el('div',{className:'arte trio'});a.innerHTML=['copywriter','motion','espiao'].map(i=>Cena.retrato(AG.find(x=>x.id==i))).join('');return a};
@@ -28,5 +28,5 @@ else try{
    sair:async()=>{YT.solta();limpaLocal();await A.signOut(auth)}};
   porta.hidden=true;app.hidden=false;aberto=true;verif=false;
   const s=el('button',{textContent:'Sair'});s.onclick=()=>Acesso.sair();document.getElementById('conta').replaceChildren(el('span',{textContent:u.email}),s);
-  comeca();mostra(location.hash.slice(1)||'inicio');ligaNuvem(col('painel/dados/shorts'),col('painel/dados/geral'))});
+  comeca();mostra(location.hash.slice(1)||'inicio');ligaNuvem(col('painel/dados/shorts'),col('painel/dados/geral')).then(buscaFabrica)});
 }catch(e){console.error(e);tela('Não consegui abrir o login','Verifique a internet e recarregue a página.')}
