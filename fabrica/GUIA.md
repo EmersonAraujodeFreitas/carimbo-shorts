@@ -1,5 +1,7 @@
 # Como fazer um Short nesta fábrica
 
+O botão **Gerar Short** do site roda `gerar.yml`: `gerar.py` escolhe o assunto, lê as fontes, escreve e confere; `palcos.js` tem as cenas; `filmar.py` grava; `entregar.py` põe na fila. O passo a passo abaixo é para um vídeo com cenas desenhadas à mão. Os desenhos das cenas prontas são do Fluent Emoji, da Microsoft, licença MIT.
+
 Padrão de qualidade: `exemplos/ilha`. Leia os três arquivos dele antes de começar.
 
 1. **Análise e tema.** Ninguém escolhe o tema por você. Veja `fila.json` na branch `videos` e não repita assunto. Levante de 6 a 10 assuntos em alta no Brasil hoje, com o sinal que mostra isso (views em 24 h, posição em ranking, número de veículos). Compare por força do sinal, surpresa, chance de desenhar, fatos confirmáveis e risco. Escolha o melhor e escreva o motivo em uma frase no campo `porque` da `ficha.json`, citando o sinal real. Uma vez por semana, no máximo, faça um **Robô Reage**: um personagem do canal reage a um filme, série ou trailer em alta, só com desenhos e opinião próprios, sem cena, foto, música, fala ou logotipo da obra. Varie: curiosidade, história, futebol, música, TV, ciência, notícia explicada.
@@ -9,4 +11,4 @@ Padrão de qualidade: `exemplos/ilha`. Leia os três arquivos dele antes de come
 5. **`ficha.json`.** Título de até 100 caracteres, fiel ao vídeo. Descrição com as fontes. Sem os sinais de menor e maior.
 6. **Conferir.** `python3 fabrica/filmar.py PASTA --quadros 1,4,8,...` com um instante de cada cena. Olhe as fotos: texto cortado, sobreposto ou apagado, desenho estranho. Corrija antes de filmar.
 7. **Filmar.** `python3 fabrica/filmar.py PASTA`. Precisa de `pip install kokoro-onnx soundfile playwright numpy` e ffmpeg.
-8. **Entregar.** `python3 fabrica/entregar.py PASTA`. O vídeo aparece no site em Prontos. Se o dono ligou o envio automático, o GitHub agenda no YouTube para as 18:00 do próximo dia livre, com pelo menos 2 horas de folga. Por isso só entregue vídeo que você publicaria: fato confirmado, título fiel, nada de terceiros.
+8. **Entregar.** `python3 fabrica/entregar.py PASTA`. O vídeo aparece no site em Prontos. O dono confere e programa a data pelo site. Por isso só entregue vídeo que você publicaria: fato confirmado, título fiel, nada de terceiros.

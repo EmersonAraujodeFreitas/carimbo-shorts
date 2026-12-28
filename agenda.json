@@ -1,5 +1,5 @@
 {
-  "automatico": true,
+  "automatico": false,
   "horario": "18:00",
-  "leia": "Troque automatico para false para parar os envios. O horario e de Brasilia."
+  "leia": "O dono programa cada Short pelo site. Com automatico true, o fluxo Agendar no YouTube agenda o que estiver na fila."
 }

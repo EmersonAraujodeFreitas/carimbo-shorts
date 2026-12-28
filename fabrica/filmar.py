@@ -57,11 +57,17 @@ mus=m[:N]*duck*.30;mus[-int(.25*SR):]*=np.linspace(1,.4,int(.25*SR));mixd=v*1.15
 with wave.open(str(P/'som.wav'),'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((mixd*32000).astype('<i2').tobytes())
 # ---- imagem ----
 fonte=lambda n,fam,p:f"@font-face{{font-family:'{fam}';font-weight:{p};src:url(data:font/woff2;base64,{base64.b64encode((AQUI/'fontes'/n).read_bytes()).decode()})}}"
-html=f"<meta charset=utf-8><style>{fonte('archivo-black.woff2','Archivo Black',400)}{fonte('archivo.woff2','Archivo','100 900')}</style><canvas id=c width=1080 height=1920></canvas><script>{(AQUI/'motor.js').read_text()}\n{(P/'cenas.js').read_text()}\nD={json.dumps(D,ensure_ascii=False)}</script>"
+# Roteiro com "palco": as cenas vêm prontas do palcos.js e os desenhos, do acervo livre Fluent Emoji (MIT).
+extra=''
+if 'palco' in R:
+    from figuras import figuras
+    fs=figuras(json.dumps(R['palco'],ensure_ascii=False));extra=(AQUI/'palcos.js').read_text()+f"\nligaCenas({json.dumps(R['palco'],ensure_ascii=False)});window.pronto=carregaFig({json.dumps(fs,ensure_ascii=False)})"
+extra=extra.replace('</','<\\/')
+html=f"<meta charset=utf-8><style>{fonte('archivo-black.woff2','Archivo Black',400)}{fonte('archivo.woff2','Archivo','100 900')}</style><canvas id=c width=1080 height=1920></canvas><script>{(AQUI/'motor.js').read_text()}\n{extra or (P/'cenas.js').read_text()}\nD={json.dumps(D,ensure_ascii=False)}</script>"
 (P/'palco.html').write_text(html)
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
-    nav=p.chromium.launch();g=nav.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)));g.goto('file://'+str((P/'palco.html').resolve()));g.evaluate("Promise.all([document.fonts.load('96px \"Archivo Black\"'),document.fonts.load('700 40px Archivo')])")
+    nav=p.chromium.launch();g=nav.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)));g.goto('file://'+str((P/'palco.html').resolve()));g.evaluate("Promise.all([window.pronto,document.fonts.load('96px \"Archivo Black\"'),document.fonts.load('700 40px Archivo')])")
     foto=lambda s,q=.9:base64.b64decode(g.evaluate("([s,q])=>{desenha(s);return document.getElementById('c').toDataURL('image/jpeg',q).split(',')[1]}",[s,q]))
     if '--quadros' in sys.argv:
         for s in sys.argv[sys.argv.index('--quadros')+1].split(','):(P/f'q_{float(s):05.1f}.jpg').write_bytes(foto(float(s)))

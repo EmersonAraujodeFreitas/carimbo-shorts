@@ -1,0 +1,56 @@
+name: Gerar Short
+run-name: Gerar Short ${{ inputs.pedido }}
+on:
+  workflow_dispatch:
+    inputs:
+      pedido:
+        description: Código do pedido (o site preenche)
+        required: false
+      link:
+        description: Link de um react para comentar (opcional)
+        required: false
+      ajuda:
+        description: Quem é o streamer e o que ele assiste (opcional)
+        required: false
+permissions:
+  contents: write
+concurrency: gerar
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/kokoro
+            ~/.cache/figuras
+          key: fabrica-1
+      - name: Ligando os robôs
+        run: |
+          pip install -q kokoro-onnx soundfile playwright numpy
+          playwright install --with-deps chromium > /dev/null
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg)
+          [ -d ~/.cache/figuras/node_modules ] || npm i --silent --prefix ~/.cache/figuras @iconify-json/fluent-emoji-flat@1
+      - name: Analisando o assunto
+        run: python3 fabrica/gerar.py assunto /tmp/short
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LINK: ${{ inputs.link }}
+          AJUDA: ${{ inputs.ajuda }}
+      - name: Escrevendo o roteiro
+        run: python3 fabrica/gerar.py roteiro /tmp/short
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Gravando e animando
+        run: python3 fabrica/filmar.py /tmp/short
+      - name: Entregando no site
+        run: |
+          git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
+          python3 fabrica/entregar.py /tmp/short botao
+        env:
+          TOKEN: ${{ github.token }}

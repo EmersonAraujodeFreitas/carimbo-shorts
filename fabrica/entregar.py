@@ -7,7 +7,7 @@ g=lambda *a,cwd=RAIZ,ok=True:subprocess.run(['git',*a],cwd=cwd,check=ok,capture_
 f=json.loads((P/'ficha.json').read_text());t=json.loads((P/'tempo.json').read_text())
 for k in('titulos','descricao','hashtags','busca'):assert f['pagina'][k],k
 assert len(f['pagina']['titulos'][0])<=100 and not re.search('[<>]',json.dumps(f['pagina'],ensure_ascii=False))
-nome=re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFD',f['tema']['titulo']).encode('ascii','ignore').decode().lower()).strip('-')[:50];id=time.strftime('%Y%m%d-')+nome
+nome=re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFD',f['tema']['titulo']).encode('ascii','ignore').decode().lower()).strip('-')[:50];id=time.strftime('%Y%m%d-%H%M-' if len(sys.argv)>2 else '%Y%m%d-')+nome
 D=Path(tempfile.mkdtemp());url=g('remote','get-url','origin')
 tem=subprocess.run(['git','clone','-q','--depth','1','-b','videos',url,str(D)],capture_output=True).returncode==0
 fila=json.loads((D/'fila.json').read_text()) if tem else []
@@ -15,5 +15,5 @@ fila=[{'id':id,'em':int(time.time()*1000),'dur':t['dur'],'video':id+'.mp4','capa
 fila=fila[:8];shutil.copy(P/'video.mp4',D/(id+'.mp4'));shutil.copy(P/'capa.jpg',D/(id+'.jpg'));usa={x[k] for x in fila for k in('video','capa')}
 for a in D.iterdir():
     if a.suffix in('.mp4','.jpg') and a.name not in usa:a.unlink()
-(D/'fila.json').write_text(json.dumps(fila,ensure_ascii=False,indent=1));shutil.rmtree(D/'.git',ignore_errors=True)
+(D/'fila.json').write_text(json.dumps(fila,ensure_ascii=False,indent=1));H=D/'historico.json';hist=json.loads(H.read_text()) if H.exists() else [x['tema']['titulo'] for x in fila[1:]];H.write_text(json.dumps(([f['tema']['titulo']]+hist)[:200],ensure_ascii=False));shutil.rmtree(D/'.git',ignore_errors=True)
 g('init','-q','-b','videos',cwd=D);g('add','-A',cwd=D);g('-c','user.name=Fabrica','-c','user.email=EmersonAraujodeFreitas@users.noreply.github.com','commit','-qm','Fila de vídeos',cwd=D);print(g('push','-f',url,'videos',cwd=D,ok=True) or 'Entregue: '+id)
