@@ -104,6 +104,8 @@ JSON: {{"nota":0 a 10,"problemas":["quadro 3: erro e correção"]}}""",.1);retur
     raise g.Erro('O capítulo não ficou bom o bastante. Toque em Gerar de novo.')
 def monta(P):
     if not imagem.tem():raise g.Erro('Faltam as chaves da Cloudflare para criar as imagens da novelinha.')
+    try:imagem.cota()
+    except imagem.ErroImagem as e:raise g.Erro(str(e))
     try:ct=cena_viva.conta()
     except ValueError as e:raise g.Erro(str(e))
     if not ct:raise g.Erro('Falta a chave dos atores (HF_TOKEN). Sem ela a novelinha sairia com fotos paradas. O passo a passo está em Ajustes.')

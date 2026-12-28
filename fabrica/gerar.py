@@ -367,6 +367,10 @@ if __name__=='__main__':
     try:
         if sys.argv[1]=='assunto':
             if os.environ.get('TIPO')=='novela':import novela;novela.monta(P);sys.exit()
+            import imagem
+            if imagem.tem():
+                try:imagem.cota()
+                except imagem.ErroImagem as e:raise Erro(str(e))
             agentes.agente('pauta','vez');diz(3,'assunto',['abrindo as fontes de notícias' if not os.environ.get('LINK') else 'abrindo o link do react'],ja=True)
             if os.environ.get('TIPO')=='video':
                 import imagem

@@ -22,6 +22,12 @@ def gera(prompt,refs=(),w=768,h=1344,seed=1,melhor=False):
         try:return _gera(prompt,refs,w,h,seed,MODELO.replace('4b','9b'),2)
         except ErroImagem as e:print('  modelo maior indisponível:',str(e)[:90])
     return _gera(prompt,refs,w,h,seed,MODELO,4)
+def cota():
+    """Imagem minúscula, só para saber já no começo se ainda há cota ou se a chave falhou. Outros erros não param nada."""
+    try:_gera('a plain grey stone on a table',(),256,256,1,MODELO,1)
+    except ErroImagem as e:
+        if 'acabaram' in str(e) or 'Confira' in str(e):raise
+        print('  teste de imagem:',e)
 def _gera(prompt,refs,w,h,seed,modelo,vezes):
     ac,tk=chaves()
     if not(ac and tk):raise ErroImagem('Faltam os segredos CLOUDFLARE_ACCOUNT_ID e CLOUDFLARE_API_TOKEN no GitHub. Eles ligam as imagens de IA.')
