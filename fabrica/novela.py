@@ -101,8 +101,8 @@ def monta(P):
         diz(6,'roteiro',[f"série: {nv['titulo']}",'relendo os capítulos anteriores'],ja=True)
     else:
         u=os.environ.get('UNIVERSO') or 'epico';diz(4,'roteiro',['inventando a série, o elenco e o segredo'],ja=True);nv=cria(u if u in UNIV else 'epico',ideia,[s['titulo'] for s in ss])
-        diz(10,None,[f"série: {nv['titulo']}",nv['sinopse']]+[f"{e['nome']}: {e['papel']}" for e in nv['elenco']],ja=True)
-    lg=os.environ.get('LONGA')=='sim';n,j,out=capitulo(nv,ideia if sid else '',lg);real=nv['universo'] in ESTILOS;diz(26,None,[f"{o['quem']}: {o['texto']}" for o in out],ja=True,titulo=f"{nv['titulo']} | Cap. {n}")
+        diz(10,None,[f"série: {nv['titulo']}",nv['sinopse']]+[f"{e['nome']}: {e['papel']}" for e in nv['elenco']],ja=True,titulo=nv['titulo'],falas=[['',nv['sinopse']]]+[[e['nome'],e['papel']] for e in nv['elenco']])
+    lg=os.environ.get('LONGA')=='sim';n,j,out=capitulo(nv,ideia if sid else '',lg);real=nv['universo'] in ESTILOS;diz(26,None,[f"{o['quem']}: {o['texto']}" for o in out],ja=True,titulo=f"{nv['titulo']} | Cap. {n}",falas=[['' if o['quem']=='narrador' else o['quem'],o['texto']] for o in out])
     vis=set();ult=len(out)-1;palco={};falas=[]
     el={e['nome']:e for e in nv['elenco']};novos=not nv['capitulos']
     for i,o in enumerate(out):

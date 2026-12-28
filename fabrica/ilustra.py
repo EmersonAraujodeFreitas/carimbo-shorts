@@ -17,7 +17,7 @@ def elenca(P,elenco,sid):
     for i,(n,c) in enumerate(elenco.items()):
         a=P/f'novela-{sid}-{i}.jpg'
         if a.exists():refs[n]=Image.open(a).convert('RGB');continue
-        im=imagem.gera(f"{ESTILO}. Character portrait of {n}: {c['visual']}. Standing, facing the camera, waist up, neutral confident expression, mouth closed, plain soft grey studio background. {LIMPO}",(),768,1024,seed=11+i*7);im.thumbnail((500,500));im.save(a,quality=92);refs[n]=im;diz(None,None,[f'elenco: {n} ganhou rosto'],im,ja=True)
+        im=imagem.gera(f"{ESTILO}. Character portrait of {n}: {c['visual']}. Standing, facing the camera, waist up, neutral confident expression, mouth closed, plain soft grey studio background. {LIMPO}",(),768,1024,seed=11+i*7);im.thumbnail((500,500));im.save(a,quality=92);refs[n]=im;diz(None,None,[f'elenco: {n} ganhou rosto'],im,ja=True,fala=c.get('papel','entrou para o elenco'),quem=n)
     return refs
 def _ve(ia,lote):
     ped='Você revisa quadros de uma animação. Para cada imagem, na ordem, responda se serve. Reprove só por defeito grave: rosto deformado, membros a mais, personagem trocado ou ausente, texto ou marca visível, nudez, sangue, ou cena que não mostra o pedido.\n'+'\n'.join(f"Imagem {i+1}: deveria mostrar: {q['imagem']}. Quem fala: {q.get('quem') or 'ninguém'}." for i,(q,_) in enumerate(lote))+'\nJSON: {"quadros":[{"ok":true,"motivo":"","boca":[ymin,xmin,ymax,xmax]}]}. "boca" é a caixa apertada da boca de quem fala, de 0 a 1000; null se ninguém fala ou se a boca não aparece de frente.'
@@ -34,7 +34,7 @@ def desenha(P,quadros,elenco,lugares,refs,ia,vert=True):
     ims={}
     with ThreadPoolExecutor(4) as ex:
         fs={ex.submit(faz,q,101+i):q for i,q in enumerate(quadros)}
-        for f in as_completed(fs):q=fs[f];ims[q['id']]=f.result();feito[0]+=1;diz(30+feito[0]/N*24,None,[f"imagem {feito[0]}/{N}: {q.get('mostra') or q['imagem'][:90]}"],ims[q['id']])
+        for f in as_completed(fs):q=fs[f];ims[q['id']]=f.result();feito[0]+=1;diz(30+feito[0]/N*24,None,[f"imagem {feito[0]}/{N}: {q.get('mostra') or q['imagem'][:90]}"],ims[q['id']],fala=q.get('mostra',''),quem='' if q.get('quem')=='narrador' else q.get('quem',''))
     bocas={}
     def revisa(qs):
         ruins=[]

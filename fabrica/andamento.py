@@ -1,11 +1,11 @@
 """Conta ao site o que está acontecendo, ao vivo: grava status.json na branch "andamento" (sem histórico)."""
-import os,json,time,subprocess,base64,io
+import os,json,time,subprocess
 from pathlib import Path
 D=Path('/tmp/andamento');E=D/'status.json';_u=0
 def _le():
     try:return json.loads(E.read_text())
     except Exception:return {'pedido':os.environ.get('PEDIDO',''),'tipo':os.environ.get('TIPO','short'),'pct':0,'etapa':'','linhas':[],'imgs':[]}
-def diz(pct=None,etapa=None,linhas=(),img=None,ja=False,**k):
+def diz(pct=None,etapa=None,linhas=(),img=None,ja=False,fala='',quem='',clipe=None,**k):
     """Nunca derruba a fábrica: se não der para avisar, segue em frente."""
     global _u
     try:
@@ -15,7 +15,8 @@ def diz(pct=None,etapa=None,linhas=(),img=None,ja=False,**k):
         for l in linhas:s['linhas'].append([int(time.time()),str(l)[:240]])
         s['linhas']=s['linhas'][-60:]
         if img is not None:
-            t=img.convert('RGB').copy();t.thumbnail((200,200));b=io.BytesIO();t.save(b,'JPEG',quality=62);s['imgs'].append('data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode())
+            t=img.convert('RGB').copy();t.thumbnail((640,640));D.mkdir(exist_ok=True);a=f"c{len(s['imgs'])}.jpg";t.save(D/a,'JPEG',quality=74);s['imgs'].append({'a':a,'t':str(fala)[:200],'q':str(quem)[:30]})
+        if clipe:D.mkdir(exist_ok=True);(D/'trailer.mp4').write_bytes(Path(clipe).read_bytes());s['clipe']='trailer.mp4'
         s.update(k);s['em']=int(time.time());D.mkdir(exist_ok=True);E.write_text(json.dumps(s,ensure_ascii=False))
         if not os.environ.get('GITHUB_ACTIONS') or (not ja and time.time()-_u<7):return
         _u=time.time();g=lambda *a:subprocess.run(['git',*a],cwd=D,check=True,capture_output=True,timeout=40)

@@ -349,7 +349,7 @@ if __name__=='__main__':
             l=os.environ.get('LINK','').strip();aj=limpo(os.environ.get('AJUDA',''))[:600];b=acha_react(l[:600],aj) if l else acha_pedido(aj) if len(aj)>3 else acha_assunto();(P/'assunto.json').write_text(json.dumps(b,ensure_ascii=False,indent=1));print('Assunto:',b['tema']['titulo']);diz(14,None,['escolhido: '+b['tema']['titulo'],b['porque']]+[f"fonte: {p['fonte']}" for p in b['provas']],ja=True,titulo=b['tema']['titulo'])
         elif sys.argv[1]=='roteiro':
             if os.environ.get('TIPO')=='novela':sys.exit()
-            diz(15,'roteiro',['escrevendo o gancho e as falas'],ja=True);roteiro(P);R=json.loads((P/'roteiro.json').read_text());diz(26,None,[f['texto'] for f in R['falas']],ja=True)
+            diz(15,'roteiro',['escrevendo o gancho e as falas'],ja=True);roteiro(P);R=json.loads((P/'roteiro.json').read_text());diz(26,None,[f['texto'] for f in R['falas']],ja=True,falas=[['',f['texto']] for f in R['falas']])
             import imagem
             if imagem.tem():direcao(P)
         elif sys.argv[1]=='imagens':diz(28,'imagens',['criando os personagens e as cenas'] if (P/'quadros.json').exists() else ['preparando os desenhos'],ja=True);imagens(P);diz(58,None,[],ja=True)

@@ -100,6 +100,15 @@ with sync_playwright() as p:
         print('dur',dur,[(c['id'],round(c['ini'],1)) for c in cenas],er);sys.exit()
     ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-i',str(P/'som.wav'),'-af','loudnorm=I=-14:TP=-1.5:LRA=9','-ar','48000','-c:v','libx264','-preset','medium','-crf','22','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart','-shortest',str(P/'video.mp4')],stdin=subprocess.PIPE)
     z=time.time()
+# trailer: um pedacinho de cada uma das primeiras cenas, pequeno e com som, para o site mostrar antes do fim
+    try:
+        TR=[(c['ini']+.15,min(2.2,c['fim']-c['ini']-.2)) for c in cenas[:3]+cenas[-1:]];sm=wave.open(str(P/'som.wav'));raw=np.frombuffer(sm.readframes(sm.getnframes()),'<i2');wt=wave.open(str(P/'t.wav'),'wb');wt.setnchannels(1);wt.setsampwidth(2);wt.setframerate(SR);wt.writeframes(b''.join(raw[int(a*SR):int((a+d)*SR)].tobytes() for a,d in TR));wt.close()
+        g.evaluate("window.mini=document.createElement('canvas');mini.width=W/3;mini.height=H/3")
+        tf=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-framerate','15','-c:v','mjpeg','-i','-','-i',str(P/'t.wav'),'-c:v','libx264','-preset','veryfast','-crf','26','-pix_fmt','yuv420p','-c:a','aac','-b:a','96k','-movflags','+faststart','-shortest',str(P/'trailer.mp4')],stdin=subprocess.PIPE)
+        for a,d in TR:
+            for i in range(int(d*15)):tf.stdin.write(base64.b64decode(g.evaluate("s=>{desenha(s);mini.getContext('2d').drawImage(document.getElementById('c'),0,0,mini.width,mini.height);return mini.toDataURL('image/jpeg',.85).split(',')[1]}",a+i/15)))
+        tf.stdin.close();tf.wait();diz(66,None,['trailer pronto: dê uma olhada na prévia'],ja=True,clipe=P/'trailer.mp4')
+    except Exception as e:print('  sem trailer:',type(e).__name__,e)
     TQ=int(dur*FPS);diz(66,None,['animando quadro a quadro'],ja=True)
     for i in range(TQ):
         ff.stdin.write(foto(i/FPS,.93))
