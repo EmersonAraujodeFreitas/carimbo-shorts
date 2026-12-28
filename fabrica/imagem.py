@@ -17,13 +17,18 @@ def jpg(im,lado=None,q=90):
     im=im.convert('RGB')
     if lado:im=im.copy();im.thumbnail((lado,lado),Image.LANCZOS)
     b=io.BytesIO();im.save(b,'JPEG',quality=q);return b.getvalue()
-def gera(prompt,refs=(),w=768,h=1344,seed=1):
+def gera(prompt,refs=(),w=768,h=1344,seed=1,melhor=False):
+    if melhor:
+        try:return _gera(prompt,refs,w,h,seed,MODELO.replace('4b','9b'),2)
+        except ErroImagem as e:print('  modelo maior indisponível:',str(e)[:90])
+    return _gera(prompt,refs,w,h,seed,MODELO,4)
+def _gera(prompt,refs,w,h,seed,modelo,vezes):
     ac,tk=chaves()
     if not(ac and tk):raise ErroImagem('Faltam os segredos CLOUDFLARE_ACCOUNT_ID e CLOUDFLARE_API_TOKEN no GitHub. Eles ligam as imagens de IA.')
     corpo,ct=_multi({'prompt':prompt[:2000],'width':w,'height':h,'seed':seed},{f'input_image_{i}':jpg(r,500) for i,r in enumerate(refs[:4])});ult=''
-    for v in range(4):
+    for v in range(vezes):
         try:
-            with urllib.request.urlopen(urllib.request.Request(C+ac+'/ai/run/'+MODELO,data=corpo,headers={'Authorization':'Bearer '+tk,'Content-Type':ct}),timeout=120) as r:b=r.read();tipo=r.headers.get_content_type()
+            with urllib.request.urlopen(urllib.request.Request(C+ac+'/ai/run/'+modelo,data=corpo,headers={'Authorization':'Bearer '+tk,'Content-Type':ct}),timeout=120) as r:b=r.read();tipo=r.headers.get_content_type()
             if tipo.startswith('image/'):return Image.open(io.BytesIO(b)).convert('RGB')
             j=json.loads(b);return Image.open(io.BytesIO(base64.b64decode((j.get('result') or j)['image']))).convert('RGB')
         except urllib.error.HTTPError as e:
@@ -52,7 +57,9 @@ def camadas(im,P,nome):
     except Exception as e:print('  sem recorte:',type(e).__name__);m=None
     im.save(P/f'{nome}.jpg',quality=90)
     if m is None:return False
-    k=np.asarray(m,np.float32)/255;ar=float((k>.5).mean());bo=max(float((k[:,:4]>.5).mean()),float((k[:,-4:]>.5).mean()),float((k[:6]>.5).mean()))
+    k=np.asarray(m,np.float32)/255;meio=float(((k>.2)&(k<.8)).sum())/max(1.,float((k>.5).sum()))
+    if meio>.16:return False
+    m=Image.fromarray((np.clip((k-.35)/.3,0,1)*255).astype('uint8'));k=np.asarray(m,np.float32)/255;ar=float((k>.5).mean());bo=max(float((k[:,:4]>.5).mean()),float((k[:,-4:]>.5).mean()),float((k[:6]>.5).mean()))
     if not .06<ar<.72 or bo>.75:return False
     # fundo: espalha as cores de volta para dentro do buraco
     k2=np.asarray(m.filter(ImageFilter.MaxFilter(21)).filter(ImageFilter.GaussianBlur(6)),np.float32)[...,None]/255;a=np.asarray(im,np.float32);w,h=im.size;p=1-k2;fu=np.zeros_like(a);so=np.zeros(p.shape,np.float32)

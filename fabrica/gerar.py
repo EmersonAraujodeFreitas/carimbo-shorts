@@ -4,7 +4,7 @@ Segredo: GEMINI_API_KEY. Opcionais: LINK (react a comentar) e AJUDA (o que o don
 import os,sys,json,re,html,time,base64,unicodedata,urllib.request,urllib.parse,urllib.error,datetime,xml.etree.ElementTree as ET
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
-sys.path.insert(0,str(Path(__file__).parent));import figuras;from andamento import diz
+sys.path.insert(0,str(Path(__file__).parent));import figuras,agentes;from andamento import diz
 RAIZ=Path(__file__).resolve().parent.parent
 CATS=['geral','fofoca','politica','futebol','humor','curiosidades','games','musica','tv','noticias','familia']
 UA={'User-Agent':'Mozilla/5.0 (compatible; CarimboShorts/1.0)','Accept-Language':'pt-BR,pt;q=0.9'}
@@ -19,15 +19,24 @@ limpo=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s or ''))).
 # ---------- IA ----------
 PREF=['gemini-4-hydrogen','gemini-3.8-flash','gemini-3.6-flash','gemini-flash-latest','gemini-3-flash-preview','gemini-3.5-flash-lite','gemini-flash-lite-latest','gemini-2.5-flash-lite']
 G='https://generativelanguage.googleapis.com/v1beta/';_mod=None;_cheio=set()
+def _ordem(m,p):
+    """0: funcionou, vai para a frente. 1: falhou, vai para o fim. None: não serve."""
+    if m in _mod:_mod.remove(m)
+    if p==0 and 'lite' not in m:_mod.insert(0,m)
+    elif p is not None:_mod.append(m) if p else _mod.insert(len(_mod)//2,m)
+    try:Path('/tmp/modelos.json').write_text(json.dumps(_mod))
+    except OSError:pass
 def ia(pedido,calor=.8,imgs=()):
-    global _mod;ini=time.time();partes=[{'text':pedido}]+[{'inlineData':{'mimeType':'image/jpeg','data':base64.b64encode(b).decode()}} for b in imgs]
+    global _mod;ini=time.time();partes=[{'text':pedido}]+[{'inlineData':{'mimeType':b[0] if isinstance(b,tuple) else 'image/jpeg','data':base64.b64encode(b[1] if isinstance(b,tuple) else b).decode()}} for b in imgs]
     k=os.environ.get('GEMINI_API_KEY','').strip().strip('"\'')
     if not k:raise Erro('Falta o segredo GEMINI_API_KEY no GitHub.')
     H={'x-goog-api-key':k,'Content-Type':'application/json'}
     if _mod is None:
         try:tem={m['name'].split('/')[-1] for m in json.loads(baixa(G+'models?pageSize=1000',cab=H))['models'] if 'generateContent' in m.get('supportedGenerationMethods',[])}
         except urllib.error.HTTPError as e:raise Erro('O Google recusou a GEMINI_API_KEY. Copie a chave de novo no AI Studio.' if e.code in(400,401,403) else f'A IA do Google não respondeu ({e.code}). Tente de novo em alguns minutos.')
-        _mod=[m for m in PREF if m in tem] or sorted(m for m in tem if 'flash' in m and not re.search('image|tts|live|audio',m))[-3:]
+        try:ant=json.loads(Path('/tmp/modelos.json').read_text())
+        except Exception:ant=[]
+        _mod=[m for m in ant if m in tem] or [m for m in PREF if m in tem] or sorted(m for m in tem if 'flash' in m and not re.search('image|tts|live|audio',m))[-3:]
         if not _mod:raise Erro('A sua chave do Google não tem nenhum modelo de texto liberado.')
     ult='';leve=[m for m in _mod if 'lite' in m] if imgs else []
     for volta in range(3):
@@ -38,13 +47,12 @@ def ia(pedido,calor=.8,imgs=()):
                 gc={'temperature':calor,'responseMimeType':'application/json',**({'thinkingConfig':{'thinkingLevel':'low'}} if magro else {})}
                 try:
                     r=json.loads(baixa(G+f'models/{m}:generateContent',json.dumps({'contents':[{'role':'user','parts':partes}],'generationConfig':gc}).encode(),H,t=110))
-                    t=''.join(p.get('text','') for p in r['candidates'][0]['content']['parts'] if not p.get('thought'));t=re.sub(r'^```\w*|```$','',t.strip()).strip();j=json.loads(t);print(f'  IA: {m} {time.time()-t0:.0f}s',flush=True);_mod.remove(m);_mod.insert(0,m);return j
+                    t=''.join(p.get('text','') for p in r['candidates'][0]['content']['parts'] if not p.get('thought'));t=re.sub(r'^```\w*|```$','',t.strip()).strip();j=json.loads(t);print(f'  IA: {m} {time.time()-t0:.0f}s',flush=True);_ordem(m,0);return j
                 except urllib.error.HTTPError as e:
                     ult=str(e.code);print(f'  IA: {m} erro {e.code}',flush=True)
                     if e.code==400 and magro:_cheio.add(m);continue
-                    if e.code in(400,403,404):_mod.remove(m)
-                    else:_mod.remove(m);_mod.append(m)
-                except (KeyError,IndexError,ValueError,OSError) as e:ult=type(e).__name__;print(f'  IA: {m} {ult} {time.time()-t0:.0f}s',flush=True);_mod.remove(m);_mod.append(m)
+                    _ordem(m,None if e.code in(400,403,404) else 1)
+                except (KeyError,IndexError,ValueError,OSError) as e:ult=type(e).__name__;print(f'  IA: {m} {ult} {time.time()-t0:.0f}s',flush=True);_ordem(m,1)
                 break
         if not _mod or time.time()-ini>280:break
         diz(None,None,['a IA está ocupada, tentando outro modelo']);time.sleep(12)
@@ -124,7 +132,7 @@ Só use o que os dados mostram ou o que é fato conhecido. Deixe vazio o que nã
     ev=[{'fonte':v['plataforma'],'url':link,'titulo':v['titulo'] or 'Vídeo indicado','texto':f"{r['streamer']} fez um react de {r['obra']}. Título do vídeo: {v['titulo']}. Descrição: {v['descricao']}. {('O dono do canal contou: '+ajuda) if ajuda else ''}"}];w=wiki(T('busca') or r['obra'])
     if w:ev.append(w)
     tr,nt,_=coleta();ks=pal(r['obra']);ev+=[p for p in(pagina(n) for n in [n for n in nt if ks and len(ks&pal(n['titulo']))>=max(1,len(ks)*.6)][:2]) if p]
-    return {'tema':{'titulo':f"Robô Reage: {r['obra']}"[:150],'cat':'tv','tipo':'react próprio, sem trecho de terceiros','credito':f"Comentário sobre o react de {r['streamer']} ({link}). Nenhum trecho do vídeo foi usado."},'angulo':f"O mascote do canal comenta o react de {r['streamer']} a {r['obra']}, com opinião própria e curiosidades da obra",'porque':f"Pedido pelo link do react de {r['streamer']}.",'provas':ev,'react':r}
+    return {'tema':{'titulo':f"Reagindo a {r['obra']}"[:150],'cat':'tv','tipo':'react próprio, sem trecho de terceiros','credito':f"Comentário sobre o react de {r['streamer']} ({link}). Nenhum trecho do vídeo foi usado."},'angulo':f"O canal comenta o react de {r['streamer']} a {r['obra']}, com opinião própria e curiosidades da obra",'porque':f"Pedido pelo link do react de {r['streamer']}.",'provas':ev,'react':r}
 # ---------- assunto pedido pelo dono ----------
 def acha_pedido(t):
     j=ia(f"""O dono de um canal brasileiro pediu um vídeo sobre: {dados(t)}
@@ -261,35 +269,39 @@ def etiquetas(hs):
 def direcao(P):
     """Com a Cloudflare ligada, troca as cenas prontas por imagens de IA dirigidas fala a fala."""
     R=json.loads((P/'roteiro.json').read_text());b=json.loads((P/'assunto.json').read_text());ob=(b.get('react') or {}).get('obra','');vid=os.environ.get('TIPO')=='video'
-    j=ia(f"""Você é diretor de animação 3D. Crie uma imagem impactante para cada fala deste {'vídeo' if vid else 'Short'}, na mesma ordem.
+    j=ia(f"""Você é diretor de fotografia de cinema. Crie uma cena filmada, realista e impactante para cada fala deste {'vídeo' if vid else 'Short'}, na mesma ordem.
 Tema: {b['tema']['titulo']}
 {dados([{'n':i+1,'fala':f['texto']} for i,f in enumerate(R['falas'])])}
 - "imagem" em inglês, 20 a 45 palavras: um assunto claro, ação no auge, emoção, objeto importante, lugar e luz. Surpreenda: escala exagerada, perigo, humor, contraste.
-- Crie de 1 a 2 personagens originais que conduzem a história, sempre adultos, e mantenha os mesmos em várias cenas.
+- Tudo parece filmado com câmera de cinema, com gente de verdade. Nada de desenho, robô, mascote ou bicho falante.
+- Crie de 1 a 2 pessoas fictícias, de 25 anos ou mais, que conduzem a história e aparecem em várias cenas. "visual": idade aproximada, origem, tom de pele, cabelo, olhos, um traço marcante e a roupa. Rostos comuns e expressivos, que não lembrem ninguém famoso.
+- Quando a fala é sobre pessoa real, mostre o contexto: lugar, objeto, mãos, silhueta de costas, multidão ou as pessoas fictícias reagindo.
 - Nunca mostre pessoa real, político, artista, atleta reconhecível, marca, logotipo, bandeira de clube, personagem conhecido, texto ou número escrito.
-{f'- É um react de {ob}. O elenco é uma turma de 3 ou 4 bichos 3D originais no sofá, assistindo a uma TV e reagindo de forma exagerada. A TV nunca mostra a obra, só luz colorida. Mostre a turma em pelo menos metade das cenas.' if ob else ''}
-- "placa": 1 a 3 palavras fortes na tela, ou vazio. Use em no máximo metade.
+{f'- É um react de {ob}. O elenco é uma turma de 3 amigos fictícios, adultos e bem diferentes entre si, na sala de casa à noite, assistindo a uma TV e reagindo de verdade: susto, riso, mão na boca, braços para cima. A TV nunca mostra a obra, só luz colorida. Mostre a turma em pelo menos metade das cenas.' if ob else ''}
+- "placa": 1 a 3 palavras que fazem sentido sozinhas, até 20 letras, ou vazio. Use em no máximo um terço.
+- "efeito": quase sempre nenhum. amor só em cena romântica, choro só em tristeza, tremor só em impacto.
+- Cada personagem é de um tipo só: nunca misture corpo de robô com cabeça de bicho. Nada de calendário, tela, papel ou placa com letras.
 JSON: {{"elenco":[{{"nome":"","visual":"em inglês, 25 a 45 palavras, muito específico"}}],"quadros":[{{"imagem":"","personagens":[""],"plano":"close|medio|geral|detalhe|cima|baixo","mov":"entra|sai|esq|dir|sobe","efeito":"nenhum|tremor|revelacao|suspense|raiva|choro|amor","placa":""}}]}}""",.9)
     qs=j.get('quadros') or [];n=len(R['falas'])
     if len(qs)<n:raise Erro('As cenas não saíram completas. Toque em Gerar de novo.')
     el={limpo(e['nome'])[:18]:{'visual':limpo(e['visual'])[:420]} for e in (j.get('elenco') or [])[:4] if e.get('nome') and e.get('visual')};out=[];palco={};velho=R.get('palco',{})
     for i,f in enumerate(R['falas']):
-        q=qs[i];v=velho.get(f['cena'],{});id=f'i{i}';pl=limpo(str(q.get('placa') or ''))[:22];p={'tipo':'foto','img':id,'mov':q.get('mov') if q.get('mov') in('entra','sai','esq','dir','sobe') else 'entra','efeito':q.get('efeito') if q.get('efeito') in('tremor','revelacao','suspense','raiva','choro','amor') else ''}
+        q=qs[i];v=velho.get(f['cena'],{});id=f'i{i}';pl=limpo(str(q.get('placa') or ''));pl=pl if len(pl)<=24 else '';p={'tipo':'foto','img':id,'mov':q.get('mov') if q.get('mov') in('entra','sai','esq','dir','sobe') else 'entra','efeito':q.get('efeito') if q.get('efeito') in('tremor','revelacao','suspense','raiva','choro','amor') else ''}
         if v.get('tipo')=='numero':p['num']={k:v[k] for k in('valor','prefixo','unidade')}
-        elif v.get('tipo') in('cineminha','pergunta'):p['placa']=v.get('placa') or v.get('texto')
+        elif v.get('tipo')=='pergunta':p['placa']=v.get('texto')
         elif pl:p['placa']=pl
         if ob and 'cineminha'==v.get('tipo'):p['tag']=ob[:22]
         palco[id]=p;f['cena']=id;out.append({'id':id,'imagem':limpo(str(q.get('imagem')))[:420],'mostra':f['texto'],'personagens':[x for x in q.get('personagens') or [] if x in el][:3],'plano':q.get('plano'),'quem':''})
     ant={c:f'i{i}' for i,c in enumerate(velho)};R['efeitos']=[{**e,'cena':ant.get(e['cena'],e['cena'])} for e in R.get('efeitos',[])];R['efeitos']=[e for e in R['efeitos'] if e['cena'] in palco];R['palco']=palco;R['corte']=True;R['elenco']={'narrador':{'tipo':'homem jovem','voz':'Puck'}}
     if vid:R['larg'],R['alt']=1920,1080
-    (P/'roteiro.json').write_text(json.dumps(R,ensure_ascii=False,indent=1));(P/'quadros.json').write_text(json.dumps({'sid':'','vert':not vid,'elenco':el,'lugares':{},'quadros':out},ensure_ascii=False,indent=1))
+    [p.update(real=True) for p in palco.values()];f=json.loads((P/'ficha.json').read_text());f['realista']=True;(P/'ficha.json').write_text(json.dumps(f,ensure_ascii=False,indent=1));(P/'roteiro.json').write_text(json.dumps(R,ensure_ascii=False,indent=1));(P/'quadros.json').write_text(json.dumps({'sid':'','vert':not vid,'elenco':el,'lugares':{},'quadros':out},ensure_ascii=False,indent=1))
 def imagens(P):
     import imagem,ilustra
     e_=json.loads((P/'quadros.json').read_text()).get('estilo') if (P/'quadros.json').exists() else ''
     if e_:ilustra.ESTILO=e_
     if not (P/'quadros.json').exists():print('  cenas desenhadas, sem imagem de IA');return
     q=json.loads((P/'quadros.json').read_text())
-    try:refs=ilustra.elenca(P,q['elenco'],q['sid'] or 'x');bo=ilustra.desenha(P,q['quadros'],q['elenco'],q['lugares'],refs,ia,q['vert'])
+    try:refs=ilustra.elenca(P,q['elenco'],q['sid'] or 'x',ia);bo=ilustra.desenha(P,q['quadros'],q['elenco'],q['lugares'],refs,ia,q['vert'])
     except imagem.ErroImagem as e:raise Erro(str(e))
     R=json.loads((P/'roteiro.json').read_text())
     for i,b in bo.items():R['palco'][i]['boca']=b
@@ -311,7 +323,7 @@ REGRAS DO TEXTO
 - Todo fato vem das provas. Em cada fala com fato, "prova" é o número da prova e "trecho" é uma cópia exata de 4 a 15 palavras dela que sustenta a fala. Em fala só de opinião, pergunta ou ligação, use "prova":"opiniao".
 - Conte com as suas palavras: não copie frases das provas no "texto". O que ainda não é certo, trate como possibilidade. Atribua o que for declaração de alguém.
 - Sem acusação, ofensa, conselho de saúde ou de dinheiro, sem tomar lado em política e sem promessa falsa.
-{'- É um react do mascote: ele comenta, brinca com respeito e dá opinião. Cite o streamer pelo nome uma vez. Não invente a reação dele nem o que ele disse. Sem contar o final da obra.\n- O formato é o cineminha: uma turma de robôs assistindo pela primeira vez. Use a cena cineminha em 5 ou 6 falas, com emoji e placa diferentes em cada uma, inclusive na primeira. A placa é a reação da turma, como "Que homem é esse?!". As outras falas usam pelo menos 3 outros tipos.' if re_ else ''}
+{'- É um comentário em primeira pessoa do narrador do canal, com opinião própria e humor respeitoso. Nunca fale em robô ou mascote. Cite o streamer pelo nome uma vez. Não invente a reação dele nem o que ele disse. Sem contar o final da obra.\n- O formato é o cineminha: uma turma de amigos assistindo pela primeira vez. Use a cena cineminha em 5 ou 6 falas, com emoji e placa diferentes em cada uma, inclusive na primeira. A placa é a reação da turma, como "Que homem é esse?!". As outras falas usam pelo menos 3 outros tipos.' if re_ else ''}
 {'CENAS: ignore, deixe cena vazia.' if vid else 'CENAS'+chr(10)+CENAS}
 - Uma cena por fala, que mostre a ideia da fala. Use pelo menos 6 tipos diferentes e nunca o mesmo tipo em seguida. A primeira é {'cineminha' if re_ else 'impacto, numero ou palco'}. A última é pergunta.
 - Pessoa real nunca aparece desenhada nem com fala inventada. Sem marca ou personagem conhecido.
@@ -322,15 +334,20 @@ PÁGINA
 JSON: {{"falas":[{{"texto":"","prova":0,"trecho":"","cena":{{"tipo":"impacto","emoji":"","placa":"","tom":0}}}}],"titulos":["","",""],"descricao":"","hashtags":["#"],"busca":[""],"fixado":"","respostas":[{{"cliente":"","resposta":""}}],"energia":"calma, normal ou alta"}}"""
     ped=base;bom=None
     for volta in range(5):
-        diz(None,None,['escrevendo o roteiro' if not volta else 'corrigindo o roteiro'],ja=True)
+        agentes.agente('roteiro','vez','escrevendo o roteiro' if not volta else f'reescrevendo, versão {volta+1}')
         j=ia(ped,.85 if not volta else .5);er,out,ts=confere(j,pv,re_['obra'] if re_ else '') if isinstance(j,dict) else (['responda com um objeto JSON'],[],[])
         if not er:
-            diz(20,None,['checador conferindo cada fato'],ja=True)
-            c=ia(f"""Você é o checador de fatos, rigoroso e independente. Compare cada fala, cada título e a descrição com as provas. {AVISO}
+            agentes.agente('roteiro','ok',f'versão {volta+1} entregue: '+out[0][0])
+            def _ck():
+                c=ia(f"""Você é o checador de fatos, rigoroso e independente. Compare cada fala, cada título e a descrição com as provas. {AVISO}
 {dados({'provas':num,'falas':[{'fala':i+1,'texto':t,'na_tela':c} for i,(t,c) in enumerate(out)],'titulos':ts,'descricao':j['descricao'],'respostas':j.get('respostas')})}
 Aponte só problema real: fato sem apoio nas provas, exagero, número trocado, possibilidade dita como certeza, título que promete o que o vídeo não entrega, acusação, ofensa, frase copiada inteira da prova. Opinião clara e pergunta são permitidas.
-JSON: {{"problemas":["fala 3: o que está errado e como corrigir"]}}. Se estiver tudo certo, lista vazia.""",.1)
-            er=[limpo(str(e))[:300] for e in (c.get('problemas') if isinstance(c,dict) else ['confira os fatos'])or []]
+JSON: {{"nota":0 a 10,"problemas":["fala 3: o que está errado e como corrigir"]}}. Se estiver tudo certo, lista vazia.""",.1);return agentes.nota(c),agentes.lista(c)
+            def _ch():
+                c=ia(f"""Você é o editor-chefe mais exigente dos Shorts brasileiros. {dados({'falas':[t for t,_ in out],'titulos':ts})}
+Julgue gancho nos 2 primeiros segundos, clareza para quem não conhece o tema, ritmo, virada e final. Aponte no máximo 3 mudanças que fariam as pessoas ficarem até o fim, sem inventar fato. Se já está forte, lista vazia.
+JSON: {{"nota":0 a 10,"problemas":["fala 1: o que mudar e como"]}}""",.3);n=agentes.nota(c);return n,([] if (n or 0)>=8 or volta>=2 else agentes.lista(c)[:3])
+            er=agentes.junto({'checa':_ck,'chefe':_ch,'guarda':lambda:agentes.guardiao(ia,dados,{'falas':[t for t,_ in out],'titulos':ts,'descricao':j['descricao']})})
             if not er:bom=(j,out,ts);break
         print('  volta',volta+1,'ajustes:',er[:6]);ped=base+'\n\nA versão anterior foi esta:\n'+dados(j)+'\nCorrija e devolva o JSON completo. Problemas:\n- '+'\n- '.join(er[:14])
     if not bom:raise Erro('O roteiro não passou na conferência dos fatos. Toque em Gerar de novo para tentar outro assunto.')
@@ -350,17 +367,17 @@ if __name__=='__main__':
     try:
         if sys.argv[1]=='assunto':
             if os.environ.get('TIPO')=='novela':import novela;novela.monta(P);sys.exit()
-            diz(3,'assunto',['abrindo as fontes de notícias' if not os.environ.get('LINK') else 'abrindo o link do react'],ja=True)
+            agentes.agente('pauta','vez');diz(3,'assunto',['abrindo as fontes de notícias' if not os.environ.get('LINK') else 'abrindo o link do react'],ja=True)
             if os.environ.get('TIPO')=='video':
                 import imagem
                 if not imagem.tem():raise Erro('Faltam as chaves da Cloudflare para criar as imagens do vídeo.')
-            l=os.environ.get('LINK','').strip();aj=limpo(os.environ.get('AJUDA',''))[:600];b=acha_react(l[:600],aj) if l else acha_pedido(aj) if len(aj)>3 else acha_assunto();(P/'assunto.json').write_text(json.dumps(b,ensure_ascii=False,indent=1));print('Assunto:',b['tema']['titulo']);diz(14,None,['escolhido: '+b['tema']['titulo'],b['porque']]+[f"fonte: {p['fonte']}" for p in b['provas']],ja=True,titulo=b['tema']['titulo'])
+            l=os.environ.get('LINK','').strip();aj=limpo(os.environ.get('AJUDA',''))[:600];b=acha_react(l[:600],aj) if l else acha_pedido(aj) if len(aj)>3 else acha_assunto();(P/'assunto.json').write_text(json.dumps(b,ensure_ascii=False,indent=1));print('Assunto:',b['tema']['titulo']);agentes.agente('pauta','ok',b['tema']['titulo']);diz(14,None,['escolhido: '+b['tema']['titulo'],b['porque']]+[f"fonte: {p['fonte']}" for p in b['provas']],ja=True,titulo=b['tema']['titulo'])
         elif sys.argv[1]=='roteiro':
             if os.environ.get('TIPO')=='novela':sys.exit()
             diz(15,'roteiro',['escrevendo o gancho e as falas'],ja=True);roteiro(P);R=json.loads((P/'roteiro.json').read_text());diz(26,None,[f['texto'] for f in R['falas']],ja=True,falas=[['',f['texto']] for f in R['falas']])
             import imagem
             if imagem.tem():direcao(P)
-        elif sys.argv[1]=='imagens':diz(28,'imagens',['criando os personagens e as cenas'] if (P/'quadros.json').exists() else ['preparando os desenhos'],ja=True);imagens(P);diz(58,None,[],ja=True)
+        elif sys.argv[1]=='imagens':diz(28,'imagens',['criando os personagens e as cenas'] if (P/'quadros.json').exists() else ['preparando os desenhos'],ja=True);imagens(P);diz(57,None,[],ja=True)
         elif sys.argv[1]=='fontes':
             tr,nt,_=coleta();print([t['assunto'] for t in tr[:8]]);[print(p and (p['fonte'],len(p['texto']))) for p in map(pagina,[n for t in tr[:3] for n in t['noticias'][:2]])];print(bool(wiki('Pelé')),len(historico()))
             for l in sys.argv[3:]:print(identifica(l))

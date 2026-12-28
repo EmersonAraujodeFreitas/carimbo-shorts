@@ -72,6 +72,8 @@ jobs:
         run: python3 fabrica/gerar.py roteiro /tmp/short
       - name: Criando as imagens
         run: python3 fabrica/gerar.py imagens /tmp/short
+      - name: Revisando com a equipe
+        run: python3 fabrica/agentes.py /tmp/short
       - name: Gravando e animando
         run: python3 fabrica/filmar.py /tmp/short
       - name: Entregando no site

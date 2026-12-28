@@ -2,8 +2,8 @@
 """Novelinha: cria a série (elenco, cenários, trama) e escreve cada capítulo com gancho. Uso: novela.py PASTA"""
 import os,sys,json,re,time,urllib.request
 from pathlib import Path
-import gerar as g,figuras,imagem;from andamento import diz
-REAL="Photorealistic live-action cinematic film still, real human actors, natural skin texture with pores, real hair, 35mm anamorphic lens, dramatic volumetric light, epic color grading, shallow depth of field, ultra detailed"
+import gerar as g,figuras,imagem,agentes,ilustra;from andamento import diz
+REAL=ilustra.ESTILO
 ESTILOS={'epico':REAL+', high-budget fantasy series, intricate armor and fabrics, magical energy glow','drama':REAL+', high-budget contemporary romance drama series, elegant wardrobe, luxury interiors'}
 UNIV={'epico':'fantasia épica com pessoas adultas realistas: academias, arenas, reinos flutuantes, feras lendárias, cristais e poderes. A jornada é do desprezado que todos chamam de inútil e que desperta um dom raríssimo. Cada capítulo tem uma humilhação, um teste, uma virada de poder e um inimigo que subestima o herói','drama':'drama moderno com pessoas adultas realistas: empresas, mansões, casamento por contrato, herdeiro escondido, identidade secreta, traição e volta por cima','frutas':'frutas, legumes e outros alimentos com corpo e roupa de gente, em uma cidade luxuosa','pets':'gatos, cachorros e outros bichos com roupa de gente, em um bairro brasileiro','monstros':'monstrinhos fofos e coloridos em uma cidade de fantasia','objetos':'objetos da casa que ganham vida quando ninguém está olhando','gente':'pessoas adultas em animação 3D estilizada, em um drama romântico','herois':'heróis originais e desastrados em uma cidade grande'}
 TIPOS=['mulher jovem','mulher madura','homem jovem','homem maduro','homem grave']
@@ -50,7 +50,7 @@ def confere(j,nv,lg=False):
     return er,out
 def capitulo(nv,pedido,lg=False):
     epi=nv['universo']=='epico'
-    n=len(nv['capitulos'])+1;hist='\n'.join(f"Cap. {c['n']}: {c['resumo']} Gancho: {c['gancho']}" for c in nv['capitulos'][-8:]) or 'É o primeiro.'
+    agentes.agente('pauta','ok',nv['titulo']+': '+nv['sinopse']);n=len(nv['capitulos'])+1;hist='\n'.join(f"Cap. {c['n']}: {c['resumo']} Gancho: {c['gancho']}" for c in nv['capitulos'][-8:]) or 'É o primeiro.'
     base=f"""Você é o autor de uma novelinha vertical que faz o público implorar pelo próximo capítulo. Escreva o CAPÍTULO {n} de "{nv['titulo']}".
 Sinopse: {nv['sinopse']}
 Segredo (só você sabe; vá dando pistas): {nv['segredo']}
@@ -74,19 +74,23 @@ JSON: {{"titulo_cap":"até 40 letras","quadros":[{{"quem":"nome ou narrador","fa
     ped=base
     t0=__import__('time').time()
     for v in range(4):
-        diz(None,None,['escrevendo o capítulo' if not v else 'reescrevendo o capítulo'],ja=True)
+        agentes.agente('roteiro','vez','escrevendo o capítulo' if not v else f'reescrevendo, versão {v+1}')
         j=g.ia(ped,1.0 if not v else .7);er,out=confere(j,nv,lg)
         if not er:
-            c=g.ia(f"""Você é o editor-chefe mais exigente de novelinhas curtas. Avalie o capítulo como público que rola o feed.
+            agentes.agente('roteiro','ok',f'versão {v+1} entregue: '+out[0]['texto']);leve=lambda:{'elenco':nv['elenco'],'capitulos_anteriores':hist,'segredo':nv['segredo'],'capitulo':[{'n':i+1,'quem':o['quem'],'fala':o['texto'],'lugar':o['lugar'],'personagens':o['personagens'],'imagem':o['imagem']} for i,o in enumerate(out)]}
+            def _ch():c=g.ia(f"""Você é o editor-chefe mais exigente de novelinhas curtas. Avalie o capítulo como público que rola o feed.
 {g.dados({'elenco':nv['elenco'],'capitulos_anteriores':hist,'capitulo':[{'n':i+1,'quem':o['quem'],'fala':o['texto'],'imagem':o['imagem']} for i,o in enumerate(out)],'titulos':j['titulos']})}
 Regras obrigatórias:
 {REGRA}
 Dê nota de 0 a 10 para gancho, clareza de quem é quem, ritmo, diálogo natural e final. Liste em "problemas" só o que precisa mudar: quebra de regra, fala artificial ou que explica demais, quadro que não muda nada, história confusa, erro de continuidade, final fraco. Diga como corrigir.
-JSON: {{"nota":0,"problemas":[""]}}""",.2)
-            pr=[T(p,260) for p in c.get('problemas') or [] if p] if isinstance(c,dict) else []
-            print('  nota do editor:',c.get('nota') if isinstance(c,dict) else '?',pr[:4]);diz(16+v*3,None,[f"editor-chefe deu nota {c.get('nota','?')}/10"]+(['reescrevendo: '+pr[0]] if pr and v<2 else []),ja=True)
+JSON: {{"nota":0,"problemas":[""]}}""",.2);return agentes.nota(c),agentes.lista(c)
+            def _ck():
+                c=g.ia(f"""Você é o continuísta da novelinha. {g.dados(leve())}
+Procure erro real de continuidade: personagem que sabe o que não podia saber, objeto ou lugar que muda sem motivo, contradição com capítulos anteriores, segredo entregue cedo demais, imagem que não mostra o que a fala diz, quem fala ausente do quadro.
+JSON: {{"nota":0 a 10,"problemas":["quadro 3: erro e correção"]}}""",.1);return agentes.nota(c),agentes.lista(c)
+            pr=agentes.junto({'chefe':_ch,'checa':_ck,'guarda':lambda:agentes.guardiao(g.ia,g.dados,{**leve(),'titulos':j['titulos']})})
             if not pr or v>=2 or time.time()-t0>300:
-                if any(re.search('(?i)menor|sex|viol|sangue|marca|real',p) for p in pr):er=pr
+                if v<3 and any(p.startswith('(Guardião)') for p in pr):er=pr
                 else:return n,j,out
             else:er=pr
         print('  volta',v+1,er[:5]);ped=base+'\n\nVersão anterior:\n'+g.dados(j)+'\nReescreva melhor e devolva o JSON completo. Corrija:\n- '+'\n- '.join(er[:12])
@@ -102,7 +106,7 @@ def monta(P):
             except Exception as e:print('  sem referência',i,e)
         diz(6,'roteiro',[f"série: {nv['titulo']}",'relendo os capítulos anteriores'],ja=True)
     else:
-        u=os.environ.get('UNIVERSO') or 'epico';diz(4,'roteiro',['inventando a série, o elenco e o segredo'],ja=True);nv=cria(u if u in UNIV else 'epico',ideia,[s['titulo'] for s in ss])
+        u=os.environ.get('UNIVERSO') or 'epico';diz(4,'roteiro',[],ja=True);agentes.agente('pauta','vez','inventando a série, o elenco e o segredo');nv=cria(u if u in UNIV else 'epico',ideia,[s['titulo'] for s in ss])
         diz(10,None,[f"série: {nv['titulo']}",nv['sinopse']]+[f"{e['nome']}: {e['papel']}" for e in nv['elenco']],ja=True,titulo=nv['titulo'],falas=[['',nv['sinopse']]]+[[e['nome'],e['papel']] for e in nv['elenco']])
     lg=os.environ.get('LONGA')=='sim';n,j,out=capitulo(nv,ideia if sid else '',lg);real=nv['universo'] in ESTILOS;diz(26,None,[f"{o['quem']}: {o['texto']}" for o in out],ja=True,titulo=f"{nv['titulo']} | Cap. {n}",falas=[['' if o['quem']=='narrador' else o['quem'],o['texto']] for o in out])
     vis=set();ult=len(out)-1;palco={};falas=[]
@@ -116,7 +120,7 @@ def monta(P):
         palco[o['id']]=p;falas.append({'cena':o['id'],'texto':o['texto'],'quem':o['quem'],'emocao':o['emocao'],'pausa':1.5 if i==ult else .42 if o['efeito']=='revelacao' else .2})
     ef=[{'cena':o['id'],'som':'tcham' if o['efeito']=='revelacao' else 'coracao','em':.02 if o['efeito']=='revelacao' else .3,'vol':.75 if o['efeito']=='revelacao' else .6} for o in out if o['efeito'] in('revelacao','suspense')]+[{'cena':o['id'],'som':'baque','em':.1,'vol':.9} for o in out if o['efeito']=='poder']+[{'cena':out[ult]['id'],'som':'tcham','em':.15,'vol':.7}]
     (P/'roteiro.json').write_text(json.dumps({'titulo':nv['titulo'],'cat':'tv','corte':True,'selo':f"CAP. {n}",'trilha':'drama',**({'larg':1920,'alt':1080} if lg else {}),'semente':n+7,'velocidade':1.08,'cores':['#ff5a3c','#ffd72e','#17b3a3'],'destaque':'#ffd72e','capa':{'cena':out[1]['id'],'em':1.1},'elenco':{**{e['nome']:{'tipo':e['tipo'],'voz':e['voz'],'jeito':f"como {e['nome']}, {e['papel']}, com voz {e['jeito']}, em uma novela dramática e divertida"} for e in nv['elenco']},'narrador':{'tipo':'narrador','voz':'Sadaltager','jeito':'como narrador de novela, envolvente, com suspense e um toque de humor'}},'falas':falas,'efeitos':ef,'palco':palco},ensure_ascii=False,indent=1))
-    (P/'quadros.json').write_text(json.dumps({'sid':nv['id'],'vert':not lg,'estilo':ESTILOS.get(nv['universo'],''),'elenco':el,'lugares':{l['nome']:l['en'] for l in nv['lugares']},'quadros':out},ensure_ascii=False,indent=1))
+    (P/'quadros.json').write_text(json.dumps({'sid':nv['id'],'vert':not lg,'estilo':ESTILOS.get(nv['universo'],ilustra.DESENHO),'elenco':el,'lugares':{l['nome']:l['en'] for l in nv['lugares']},'quadros':out},ensure_ascii=False,indent=1))
     nv['capitulos'].append({'n':n,'titulo':T(j.get('titulo_cap'),50),'resumo':T(j.get('resumo'),400),'gancho':T(j.get('gancho'),200)});(P/'novela.json').write_text(json.dumps(nv,ensure_ascii=False,indent=1))
     tit=[f"{T(t,68)} | {nv['titulo']} Cap. {n}"[:98] for t in j['titulos'][:3]]
     (P/'ficha.json').write_text(json.dumps({'tema':{'titulo':f"{nv['titulo']}, capítulo {n}",'cat':'tv','tipo':'novelinha'},'porque':T(j.get('gancho'),280),'novela':{'id':nv['id'],'titulo':nv['titulo'],'cap':n},'realista':real,'pagina':{'titulos':tit,'descricao':T(j.get('descricao'),700)+f"\n\n{nv['titulo']}, capítulo {n}. História original, com imagens e vozes criadas com inteligência artificial.",'hashtags':g.etiquetas((['#novela','#fantasia'] if nv['universo']=='epico' else ['#novelinha','#novelaia'])+list(j.get('hashtags') or [])),'busca':[T(b,40) for b in (j.get('busca') or [])[:7]]+['novelinha','novela de ia']},'comercial':{'fixado':T(j.get('fixado'),200),'respostas':[{'cliente':T(r.get('cliente'),160),'resposta':T(r.get('resposta'),200)} for r in (j.get('respostas') or [])[:3] if isinstance(r,dict)],'autorizacao':'História original. Não precisa de autorização.'}},ensure_ascii=False,indent=1));print('  pronto:',tit[0])

@@ -11,10 +11,11 @@ for f in('kokoro-v1.0.onnx','voices-v1.0.bin'):
 # ---- voz ----
 import vozes
 from andamento import diz
-diz(60,'video',['gravando as vozes'],ja='--quadros' not in sys.argv)
+ENS='--ensaio' in sys.argv
+if '--quadros' not in sys.argv:diz(58 if ENS else 67,'revisao' if ENS else 'video',['gravando as vozes'] if ENS and not (P/'vozes.npz').exists() else [],ja=True)
 if R.get('elenco'):
     if (P/'vozes.npz').exists():GR=list(np.load(P/'vozes.npz').values())
-    else:GR=vozes.grava(R['falas'],R['elenco'],R.get('velocidade',1.12));np.savez(P/'vozes.npz',*GR)
+    else:GR=vozes.grava(R['falas'],R['elenco'],R.get('velocidade',1.12),R.get('vozreserva',False));np.savez(P/'vozes.npz',*GR)
 else:
     from kokoro_onnx import Kokoro
     k=Kokoro(str(MOD/'kokoro-v1.0.onnx'),str(MOD/'voices-v1.0.bin'))
@@ -35,7 +36,9 @@ LA,AL=R.get('larg',1080),R.get('alt',1920)
 # ---- som: tudo sintetizado, sem direito de ninguém ----
 N=int(dur*SR);v=np.zeros(N+SR)
 for a0,a in voz:i=int(a0*SR);v[i:i+len(a)]+=a
-v=v[:N];D['env']=[round(float(x),2) for x in np.clip(np.sqrt((v[:N//800*800].reshape(-1,800)**2).mean(1))/.2,0,1)];rng=np.random.default_rng(R.get('semente',7));m=np.zeros(N+SR*2);fx=np.zeros(N+SR*2)
+v=v[:N];
+with wave.open(str(P/'voz.wav'),'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(v,-1,1)*32000).astype('<i2').tobytes())
+D['env']=[round(float(x),2) for x in np.clip(np.sqrt((v[:N//800*800].reshape(-1,800)**2).mean(1))/.2,0,1)];rng=np.random.default_rng(R.get('semente',7));m=np.zeros(N+SR*2);fx=np.zeros(N+SR*2)
 def poe(b,s,em,vol):
     i=int(em*SR)
     if 0<=i<N:s=s[:len(b)-i];b[i:i+len(s)]+=s*vol
@@ -98,6 +101,9 @@ with sync_playwright() as p:
     if '--quadros' in sys.argv:
         for s in sys.argv[sys.argv.index('--quadros')+1].split(','):(P/f'q_{float(s):05.1f}.jpg').write_bytes(foto(float(s)))
         print('dur',dur,[(c['id'],round(c['ini'],1)) for c in cenas],er);sys.exit()
+    if ENS:
+        for c in cenas:(P/f"e_{c['id']}.jpg").write_bytes(foto(c['ini']+(c['fim']-c['ini'])*.62,.85))
+        print('ensaio',len(cenas),er);nav.close();sys.exit()
     ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-i',str(P/'som.wav'),'-af','loudnorm=I=-14:TP=-1.5:LRA=9','-ar','48000','-c:v','libx264','-preset','medium','-crf','22','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart','-shortest',str(P/'video.mp4')],stdin=subprocess.PIPE)
     z=time.time()
 # trailer: um pedacinho de cada uma das primeiras cenas, pequeno e com som, para o site mostrar antes do fim
@@ -107,11 +113,11 @@ with sync_playwright() as p:
         tf=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-framerate','15','-c:v','mjpeg','-i','-','-i',str(P/'t.wav'),'-c:v','libx264','-preset','veryfast','-crf','26','-pix_fmt','yuv420p','-c:a','aac','-b:a','96k','-movflags','+faststart','-shortest',str(P/'trailer.mp4')],stdin=subprocess.PIPE)
         for a,d in TR:
             for i in range(int(d*15)):tf.stdin.write(base64.b64decode(g.evaluate("s=>{desenha(s);mini.getContext('2d').drawImage(document.getElementById('c'),0,0,mini.width,mini.height);return mini.toDataURL('image/jpeg',.85).split(',')[1]}",a+i/15)))
-        tf.stdin.close();tf.wait();diz(66,None,['trailer pronto: dê uma olhada na prévia'],ja=True,clipe=P/'trailer.mp4')
+        tf.stdin.close();tf.wait();diz(69,None,['trailer pronto: dê uma olhada na prévia'],ja=True,clipe=P/'trailer.mp4')
     except Exception as e:print('  sem trailer:',type(e).__name__,e)
-    TQ=int(dur*FPS);diz(66,None,['animando quadro a quadro'],ja=True)
+    TQ=int(dur*FPS);diz(70,None,['animando quadro a quadro'],ja=True)
     for i in range(TQ):
         ff.stdin.write(foto(i/FPS,.93))
-        if i%90==89:diz(66+i/TQ*28,None,[f'quadro {i+1} de {TQ}'])
+        if i%90==89:diz(70+i/TQ*24,None,[f'quadro {i+1} de {TQ}'])
     ff.stdin.close();ff.wait();(P/'capa.jpg').write_bytes(foto(next((c['ini'] for c in cenas if c['id']==R['capa']['cena']),0)+R['capa']['em'] if isinstance(R.get('capa'),dict) else R.get('capa',1.6)));print(f'{dur}s de vídeo em {time.time()-z:.0f}s',er)
     nav.close()
