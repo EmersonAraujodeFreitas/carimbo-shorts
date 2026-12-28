@@ -291,7 +291,7 @@ JSON: {{"elenco":[{{"nome":"","visual":"em inglês, 25 a 45 palavras, muito espe
         elif v.get('tipo')=='pergunta':p['placa']=v.get('texto')
         elif pl:p['placa']=pl
         if ob and 'cineminha'==v.get('tipo'):p['tag']=ob[:22]
-        palco[id]=p;f['cena']=id;out.append({'id':id,'imagem':limpo(str(q.get('imagem')))[:420],'mostra':f['texto'],'personagens':[x for x in q.get('personagens') or [] if x in el][:3],'plano':q.get('plano'),'quem':''})
+        palco[id]=p;f['cena']=id;f.pop('tremor',None);out.append({'id':id,'imagem':limpo(str(q.get('imagem')))[:420],'mostra':f['texto'],'personagens':[x for x in q.get('personagens') or [] if x in el][:3],'plano':q.get('plano'),'quem':''})
     ant={c:f'i{i}' for i,c in enumerate(velho)};R['efeitos']=[{**e,'cena':ant.get(e['cena'],e['cena'])} for e in R.get('efeitos',[])];R['efeitos']=[e for e in R['efeitos'] if e['cena'] in palco];R['palco']=palco;R['corte']=True;R['elenco']={'narrador':{'tipo':'homem jovem','voz':'Puck'}}
     if vid:R['larg'],R['alt']=1920,1080
     [p.update(real=True) for p in palco.values()];f=json.loads((P/'ficha.json').read_text());f['realista']=True;(P/'ficha.json').write_text(json.dumps(f,ensure_ascii=False,indent=1));(P/'roteiro.json').write_text(json.dumps(R,ensure_ascii=False,indent=1));(P/'quadros.json').write_text(json.dumps({'sid':'','vert':not vid,'elenco':el,'lugares':{},'quadros':out},ensure_ascii=False,indent=1))

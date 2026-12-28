@@ -2,7 +2,7 @@
 """Novelinha: cria a série (elenco, cenários, trama) e escreve cada capítulo com gancho. Uso: novela.py PASTA"""
 import os,sys,json,re,time,urllib.request
 from pathlib import Path
-import gerar as g,figuras,imagem,agentes,ilustra;from andamento import diz
+import gerar as g,figuras,imagem,agentes,ilustra,cena_viva;from andamento import diz
 REAL=ilustra.ESTILO
 ESTILOS={'epico':REAL+', high-budget fantasy series, intricate armor and fabrics, magical energy glow','drama':REAL+', high-budget contemporary romance drama series, elegant wardrobe, luxury interiors'}
 ESTILOS['donghua']='Premium Chinese 3D donghua animation film still, semi-realistic stylized characters with beautiful detailed faces, individually rendered glossy hair, porcelain skin, intricate costumes and weapons, glowing energy ribbons and particles, epic rim light, deep blue and gold palette, ultra detailed, unreal engine cinematic, sharp focus'
@@ -31,14 +31,16 @@ JSON: {{"titulo":"até 34 letras","sinopse":"1 frase que dá vontade de assistir
     import vozes
     for e,v in zip(el,vozes.distribui([e['tipo'] for e in el])):e['voz']=v
     return {'id':f'{int(time.time()):x}','titulo':T(j['titulo'],40),'universo':uni,'sinopse':T(j.get('sinopse'),200),'segredo':T(j.get('segredo'),400),'elenco':el,'lugares':[{'nome':T(l['nome'],30),'en':T(l['en'],300)} for l in j['lugares'][:4]],'capitulos':[]}
-def confere(j,nv,lg=False):
+def confere(j,nv,lg=False,tres=False):
     dh=nv['universo']=='donghua'
-    A,B,MI,MA,NA=(26,36,270,460,12) if lg else (12,17,85,185,5);er=[];nm={e['nome'] for e in nv['elenco']};lu={l['nome'] for l in nv['lugares']};qs=j.get('quadros') if isinstance(j,dict) and isinstance(j.get('quadros'),list) else [];out=[]
-    if not A<=len(qs)<=B:er.append(f'são {len(qs)} quadros; use de {A+1} a {B-1}')
+    A,B,MI,MA,NA=(26,36,270,460,12) if lg else (3,3,55,100,1) if tres else (8,12,75,140,4);er=[];nm={e['nome'] for e in nv['elenco']};lu={l['nome'] for l in nv['lugares']};qs=j.get('quadros') if isinstance(j,dict) and isinstance(j.get('quadros'),list) else [];out=[]
+    if not A<=len(qs)<=B:er.append('são exatamente 3 quadros' if tres else f'são {len(qs)} quadros; use de {A+1} a {B-1}')
     for i,q in enumerate(qs):
-        t=T(q.get('fala'),170);n=i+1
+        t=T(q.get('fala'),260 if tres else 170);n=i+1
         if not t:er.append(f'quadro {n}: sem fala');continue
-        if len(t.split())>17:er.append(f'quadro {n}: fala com {len(t.split())} palavras; máximo 16')
+        mx=33 if tres else 19
+        if len(t.split())>mx:er.append(f'quadro {n}: fala com {len(t.split())} palavras; máximo {mx-1}')
+        if tres and len(t.split())<15:er.append(f'quadro {n}: fala curta; use de 20 a 30 palavras')
         if figuras.RE.search(t) or re.search(r'[*_#(\[]',t):er.append(f'quadro {n}: tire símbolos e indicações da fala')
         if q.get('quem')!='narrador' and q.get('quem') not in nm:er.append(f'quadro {n}: "quem" precisa ser do elenco ou narrador')
         ps=[p for p in q.get('personagens') or [] if p in nm][:3]
@@ -46,13 +48,13 @@ def confere(j,nv,lg=False):
         if len(T(q.get('imagem'),500).split())<8:er.append(f'quadro {n}: descreva melhor a imagem, em inglês')
         out.append({'id':f'i{i}','texto':t,'quem':q.get('quem'),'emocao':T(q.get('emocao'),40),'imagem':T(q.get('imagem'),420),'mostra':t,'sistema':T(q.get('sistema'),46).upper() if dh else '','plano':q.get('plano') if q.get('plano') in PL else 'medio','personagens':ps,'lugar':q.get('lugar') if q.get('lugar') in lu else nv['lugares'][0]['nome'],'mov':q.get('mov') if q.get('mov') in MOV else 'entra','efeito':q.get('efeito') if q.get('efeito') in EF and q.get('efeito')!='nenhum' else ''})
     n=sum(len(o['texto'].split()) for o in out);nar=sum(o['quem']=='narrador' for o in out)
-    if out and not MI<=n<=MA:er.append(f'o capítulo tem {n} palavras; use de {MI+30} a {MA-20}')
-    NA=round(len(out)*.7) if dh else NA
+    if out and not MI<=n<=MA:er.append(f'o capítulo tem {n} palavras; use de {MI+10} a {MA-10}')
+    NA=round(len(out)*.7) if dh and not tres else NA
     if nar>NA:er.append(f'narrador demais ({nar}); a história anda pelos diálogos, no máximo {NA-1}')
     if sum(o['efeito']=='revelacao' for o in out)>(4 if lg else 2):er.append('poucos efeitos revelacao')
     if len([t for t in j.get('titulos',[]) if 10<=len(str(t))<=70])<3:er.append('dê 3 títulos de 15 a 60 letras')
     return er,out
-def capitulo(nv,pedido,lg=False):
+def capitulo(nv,pedido,lg=False,tres=False):
     epi=nv['universo'] in('epico','donghua');dh=nv['universo']=='donghua'
     agentes.agente('pauta','ok',nv['titulo']+': '+nv['sinopse']);n=len(nv['capitulos'])+1;hist='\n'.join(f"Cap. {c['n']}: {c['resumo']} Gancho: {c['gancho']}" for c in nv['capitulos'][-8:]) or 'É o primeiro.'
     base=f"""Você é o autor de uma novelinha vertical que faz o público implorar pelo próximo capítulo. Escreva o CAPÍTULO {n} de "{nv['titulo']}".
@@ -65,14 +67,14 @@ Capítulos anteriores:
 {('O dono do canal pediu para este capítulo: '+pedido) if pedido else ''}
 {REGRA}
 COMO PRENDER
-- {'28 a 34 quadros, 300 a 430 palavras no total, 2 a 3 minutos, com 3 ou 4 cenas em lugares diferentes e uma virada em cada uma' if lg else '13 a 16 quadros, 115 a 170 palavras no total, 45 a 65 segundos'}.
+- {'28 a 34 quadros, 300 a 430 palavras no total, 2 a 3 minutos, com 3 ou 4 cenas em lugares diferentes e uma virada em cada uma' if lg else 'Exatamente 3 quadros. Cada quadro é uma tomada contínua, sem corte, de 8 a 12 segundos, com 20 a 30 palavras de UMA pessoa falando com intensidade para alguém ali perto. Os três quadros têm lugares ou enquadramentos diferentes e, juntos, contam começo, virada e gancho. A primeira frase de cada quadro prende na hora' if tres else '9 a 11 quadros, 90 a 130 palavras no total, 35 a 50 segundos. Cada quadro é uma tomada filmada de 3 a 6 segundos, com ator de verdade se mexendo e falando'}.
 - Quadro 1: já no meio da briga ou da descoberta, em até 10 palavras. Nada de apresentação.
-- Quadros 2 a 4: quem são, o que cada um quer, mostrado no conflito. Cada quadro muda alguma coisa: informação nova, reação ou virada.
-- Diálogo curto, brasileiro, com subtexto, humor e exagero de novela. Ninguém explica o que sente. {'O narrador conduz como quem conta a história para um amigo, com ritmo acelerado e suspense, em cerca de metade dos quadros. Os personagens falam nos momentos de confronto.' if dh else 'Narrador em no máximo '+str(11 if lg else 4)+' quadros.'}
+- Logo depois: quem são, o que cada um quer, mostrado no conflito. Cada quadro muda alguma coisa: informação nova, reação ou virada.
+- Diálogo curto, brasileiro, com subtexto, humor e exagero de novela. Ninguém explica o que sente. {'O narrador conduz como quem conta a história para um amigo, com ritmo acelerado e suspense, em cerca de metade dos quadros. Os personagens falam nos momentos de confronto.' if dh and not tres else 'Sem narrador: só personagens falando.' if tres else 'Narrador em no máximo '+str(11 if lg else 3)+' quadros, sempre com ação física forte na tela.'}
 - Uma virada no meio. Uma revelação maior nos dois últimos quadros, cortada na hora exata. O último quadro é uma fala ou som que abre uma pergunta, sem resposta.
 - Se for do capítulo 2 em diante, o quadro 1 retoma o gancho anterior sem resumo.
 CÂMERA
-- "imagem" em inglês, 20 a 45 palavras: ação, expressão, posição, objeto importante e luz. Chame os personagens pelo nome. Quem fala fica de frente ou três quartos, com a boca visível. No máximo 3 personagens por quadro.
+- "imagem" em inglês, 20 a 45 palavras: ação, expressão, posição, objeto importante e luz. Chame os personagens pelo nome. Quem fala fica de frente ou três quartos, com a boca visível. Rosto grande no quadro: a câmera grava a boca se mexendo. No máximo 2 personagens por quadro.
 - Alterne planos: {', '.join(PL)}. Efeitos com parcimônia: {', '.join(EF)}. "revelacao" é o zoom triplo de novela, só na virada e no gancho. {'"poder" solta raios e energia azul: use no despertar do dom e nos golpes. Mostre feras, multidão reagindo, objetos mágicos e escala grandiosa em planos gerais.' if epi else 'Não use poder.'}
 {'- "sistema": texto curto da janela do Sistema, até 42 letras, ex.: TALENTO SSS DESPERTADO. Use em 2 a 4 quadros, nos momentos de escolha, recompensa e evolução. Nos outros, vazio.' if dh else ''} Movimentos: {', '.join(MOV)}.
 JSON: {{"titulo_cap":"até 40 letras","quadros":[{{"quem":"nome ou narrador","fala":"","emocao":"ex.: sussurrando, com raiva","personagens":[""],"lugar":"","plano":"close","mov":"entra","efeito":"nenhum","sistema":"","imagem":""}}],"resumo":"2 frases do que aconteceu","gancho":"a pergunta que ficou","titulos":["","",""],"descricao":"2 frases sem contar o final","hashtags":["#"],"busca":[""],"fixado":"pergunta para o público escolher o que acontece","respostas":[{{"cliente":"","resposta":""}}]}}"""
@@ -80,7 +82,7 @@ JSON: {{"titulo_cap":"até 40 letras","quadros":[{{"quem":"nome ou narrador","fa
     t0=__import__('time').time()
     for v in range(4):
         agentes.agente('roteiro','vez','escrevendo o capítulo' if not v else f'reescrevendo, versão {v+1}')
-        j=g.ia(ped,1.0 if not v else .7);er,out=confere(j,nv,lg)
+        j=g.ia(ped,1.0 if not v else .7);er,out=confere(j,nv,lg,tres)
         if not er:
             agentes.agente('roteiro','ok',f'versão {v+1} entregue: '+out[0]['texto']);leve=lambda:{'elenco':nv['elenco'],'capitulos_anteriores':hist,'segredo':nv['segredo'],'capitulo':[{'n':i+1,'quem':o['quem'],'fala':o['texto'],'lugar':o['lugar'],'personagens':o['personagens'],'imagem':o['imagem']} for i,o in enumerate(out)]}
             def _ch():c=g.ia(f"""Você é o editor-chefe mais exigente de novelinhas curtas. Avalie o capítulo como público que rola o feed.
@@ -102,6 +104,9 @@ JSON: {{"nota":0 a 10,"problemas":["quadro 3: erro e correção"]}}""",.1);retur
     raise g.Erro('O capítulo não ficou bom o bastante. Toque em Gerar de novo.')
 def monta(P):
     if not imagem.tem():raise g.Erro('Faltam as chaves da Cloudflare para criar as imagens da novelinha.')
+    try:ct=cena_viva.conta()
+    except ValueError as e:raise g.Erro(str(e))
+    if not ct:raise g.Erro('Falta a chave dos atores (HF_TOKEN). Sem ela a novelinha sairia com fotos paradas. O passo a passo está em Ajustes.')
     ss=series();sid=os.environ.get('NOVELA','').strip();ideia=g.limpo(os.environ.get('AJUDA',''))[:600];nv=next((s for s in ss if s['id']==sid),None)
     if sid and not nv:raise g.Erro('Não achei esta novelinha. Crie uma nova.')
     if nv:
@@ -113,14 +118,16 @@ def monta(P):
     else:
         u=os.environ.get('UNIVERSO') or 'epico';diz(4,'roteiro',[],ja=True);agentes.agente('pauta','vez','inventando a série, o elenco e o segredo');nv=cria(u if u in UNIV else 'epico',ideia,[s['titulo'] for s in ss])
         diz(10,None,[f"série: {nv['titulo']}",nv['sinopse']]+[f"{e['nome']}: {e['papel']}" for e in nv['elenco']],ja=True,titulo=nv['titulo'],falas=[['',nv['sinopse']]]+[[e['nome'],e['papel']] for e in nv['elenco']])
-    lg=os.environ.get('LONGA')=='sim';n,j,out=capitulo(nv,ideia if sid else '',lg);real=nv['universo'] in REAIS;diz(26,None,[f"{o['quem']}: {o['texto']}" for o in out],ja=True,titulo=f"{nv['titulo']} | Cap. {n}",falas=[['' if o['quem']=='narrador' else o['quem'],o['texto']] for o in out])
+    lg=os.environ.get('LONGA')=='sim'
+    if lg and ct!='pro':raise g.Erro('O episódio longo em vídeo falado precisa da conta PRO da Hugging Face. Na conta grátis, escolha o capítulo de 1 minuto.')
+    tres=ct!='pro';diz(None,None,['modo grátis: 3 tomadas longas' if tres else 'modo PRO: todas as cenas filmadas'],ja=True);n,j,out=capitulo(nv,ideia if sid else '',lg,tres);real=nv['universo'] in REAIS;diz(26,None,[f"{o['quem']}: {o['texto']}" for o in out],ja=True,titulo=f"{nv['titulo']} | Cap. {n}",falas=[['' if o['quem']=='narrador' else o['quem'],o['texto']] for o in out])
     vis=set();ult=len(out)-1;palco={};falas=[]
     el={e['nome']:e for e in nv['elenco']};novos=not nv['capitulos']
     for i,o in enumerate(out):
         p={'tipo':'foto','img':o['id'],'mov':o['mov'],'efeito':o['efeito'],'fala':o['quem']!='narrador','real':real}
         if o['sistema']:p['sistema']=o['sistema']
         if i==1:p['logo']=nv['titulo']
-        if novos and o['quem'] in el and o['quem'] not in vis and i>1:p.update(nome=o['quem'],papel=el[o['quem']]['papel'])
+        if novos and o['quem'] in el and o['quem'] not in vis and i!=1:p.update(nome=o['quem'],papel=el[o['quem']]['papel'])
         if i!=1:vis.add(o['quem'])
         if i==ult:p.update(placa='Continua...',fim=True);p['efeito']=p['efeito'] or 'suspense'
         palco[o['id']]=p;falas.append({'cena':o['id'],'texto':o['texto'],'quem':o['quem'],'emocao':o['emocao'],'pausa':1.5 if i==ult else .42 if o['efeito']=='revelacao' else .2})

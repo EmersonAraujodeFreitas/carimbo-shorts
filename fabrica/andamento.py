@@ -16,7 +16,7 @@ def diz(pct=None,etapa=None,linhas=(),img=None,ja=False,fala='',quem='',clipe=No
         s['linhas']=s['linhas'][-60:]
         if img is not None:
             t=img.convert('RGB').copy();t.thumbnail((640,640));D.mkdir(exist_ok=True);a=f"c{len(s['imgs'])}.jpg";t.save(D/a,'JPEG',quality=74);s['imgs'].append({'a':a,'t':str(fala)[:200],'q':str(quem)[:30]})
-        if clipe:D.mkdir(exist_ok=True);(D/'trailer.mp4').write_bytes(Path(clipe).read_bytes());s['clipe']='trailer.mp4'
+        if clipe:D.mkdir(exist_ok=True);s['nc']=s.get('nc',0)+1;s['clipe']=f"t{s['nc']}.mp4";(D/s['clipe']).write_bytes(Path(clipe).read_bytes())
         s.update(k);s['em']=int(time.time());D.mkdir(exist_ok=True);E.write_text(json.dumps(s,ensure_ascii=False))
         if not os.environ.get('GITHUB_ACTIONS') or (not ja and time.time()-_u<7):return
         _u=time.time();g=lambda *a:subprocess.run(['git',*a],cwd=D,check=True,capture_output=True,timeout=40)

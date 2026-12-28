@@ -4,7 +4,7 @@ import sys,json,re,subprocess,difflib,time
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from andamento import diz,_le
-EQ={'pauta':('Pauteiro','escolhe o assunto ou a trama'),'checa':('Checador','confere fatos e continuidade'),'roteiro':('Roteirista','escreve'),'chefe':('Editor-chefe','julga gancho, ritmo e final'),'guarda':('Guardião','direitos autorais e regras do YouTube'),'elenco':('Elenco','confere o rosto de cada personagem'),'arte':('Diretor de arte','confere cada cena'),'real':('Fiscal de realismo','anatomia, luz e mesmo personagem'),'voz':('Diretor de voz','escuta a gravação'),'monta':('Montador','texto, efeitos e parte técnica'),'rh':('RH','nota final e aprovação')}
+EQ={'pauta':('Pauteiro','escolhe o assunto ou a trama'),'checa':('Checador','confere fatos e continuidade'),'roteiro':('Roteirista','escreve'),'chefe':('Editor-chefe','julga gancho, ritmo e final'),'guarda':('Guardião','direitos autorais e regras do YouTube'),'elenco':('Elenco','confere o rosto de cada personagem'),'arte':('Diretor de arte','confere cada cena'),'real':('Fiscal de realismo','anatomia, luz e mesmo personagem'),'voz':('Diretor de voz','escuta a gravação'),'monta':('Montador','texto, efeitos e parte técnica'),'cena':('Diretor de cena','movimento e fala sincronizada'),'rh':('RH','nota final e aprovação')}
 def agente(i,estado,txt='',nota=None):
     """estado: vez, ok ou volta (mandou refazer)."""
     e=_le().get('equipe',{});o=e.get(i,{});e[i]={'e':estado,'t':str(txt)[:170] or o.get('t',''),'n':nota if nota is not None else o.get('n'),'v':o.get('v',0)+(estado=='volta')}
@@ -80,31 +80,62 @@ JSON: {{"nota":0 a 10,"quadros":[{{"n":1,"defeito":"ok","motivo":""}}]}}""",.1,f
         grava()
     if ruins:refaz(ruins)
     if ruins or mexe:ens()
-    # RH
-    eq=_le().get('equipe',{});laudo=None
+def cena(P):
+    """Assiste às tomadas e devolve {id: motivo} das que precisam repetir."""
+    import gerar as g
+    V=P/'vivo';A=json.loads((V/'clipes.json').read_text());T=json.loads((P/'tempo.json').read_text());ids=[c['id'] for c in T['cenas'] if c['id'] in A];fala={c['id']:' '.join(f['texto'] for f in T['falas'] if c['ini']-.1<=f['ini']<c['fim']) for c in T['cenas']};mal={};ns=[]
+    for k in range(0,len(ids),5):
+        lo=[i for i in ids[k:k+5] if (V/f'{i}-p.mp4').exists()]
+        if not lo:continue
+        try:j=g.ia(f"""Você é diretor de cena de cinema. Cada vídeo é uma tomada gerada por IA, na ordem: {json.dumps([{'n':n+1,'personagem_fala':A[i]['fala'],'fala':fala[i]} for n,i in enumerate(lo)],ensure_ascii=False)}
+Reprove só com defeito que o público percebe: boca parada ou fora de sincronia quando o personagem fala, pessoa errada falando, imagem congelada, rosto ou mãos derretendo, corte ou troca de pessoa no meio.
+JSON: {{"nota":0 a 10,"repetir":[{{"n":1,"motivo":"in English, how to fix"}}]}}""",.1,[('video/mp4',(V/f'{i}-p.mp4').read_bytes()) for i in lo])
+        except Exception as e:print('  cena:',e);continue
+        ns.append(nota(j) or 7)
+        for q in j.get('repetir') or []:
+            try:mal[lo[int(q['n'])-1]]=str(q.get('motivo'))[:180]
+            except Exception:pass
+    agente('cena','ok',f"{len(ids)} de {len(T['cenas'])} cenas em vídeo de verdade",round(sum(ns)/len(ns),1) if ns else None);return dict(list(mal.items())[:3])
+def rh(P):
+    """Palavra final. Com tomadas gravadas, assiste ao vídeo inteiro com som. Foto parada reprova."""
+    import gerar as g,imagem,cena_viva
+    from PIL import Image
+    R=json.loads((P/'roteiro.json').read_text());F=json.loads((P/'ficha.json').read_text());T=json.loads((P/'tempo.json').read_text());ids=[c['id'] for c in T['cenas']];fala={c['id']:' '.join(f['texto'] for f in T['falas'] if c['ini']-.1<=f['ini']<c['fim']) for c in T['cenas']};V=P/'vivo/clipes.json';A=json.loads(V.read_text()) if V.exists() else {};ft=[i for i in ids if R.get('palco',{}).get(i,{}).get('tipo')=='foto'];par=len([i for i in ft if i not in A]);seg=sum(c['fim']-c['ini'] for c in T['cenas']);viv=sum(c['fim']-c['ini'] for c in T['cenas'] if c['id'] in A);laudo=None
     for v in range(2):
-        agente('rh','vez','avaliando qualidade, produção, conteúdo e realismo' if not v else 'reavaliando depois das correções');am=ids if len(ids)<=16 else [ids[round(n*(len(ids)-1)/15)] for n in range(16)]
+        agente('rh','vez','assistindo ao vídeo inteiro' if A else 'avaliando qualidade, produção, conteúdo e realismo');mat=None
+        if A:
+            try:c=cena_viva.copiao(P);mat=[('video/mp4',c.read_bytes())] if c else None
+            except Exception as e:print('  copião:',type(e).__name__,e)
+        am=ids if len(ids)<=16 else [ids[round(n*(len(ids)-1)/15)] for n in range(16)]
+        if not mat:mat=[imagem.jpg(Image.open(P/f'e_{i}.jpg'),560,78) for i in am if (P/f'e_{i}.jpg').exists()]
         try:j=g.ia(f"""Você é o RH e controle de qualidade de um estúdio que compete com os melhores canais de séries e Shorts feitos com IA de hoje. Seja severo: nota 10 é nível de cinema, 7 é publicável, 5 é amador. Não elogie por educação.
-Veja os quadros finais, na ordem, e o roteiro.
-{g.dados({'titulos':F['pagina']['titulos'],'falas':[{'n':n+1,'fala':fala[i]} for n,i in enumerate(am)],'pareceres':{EQ[k][0]:x.get('t') for k,x in eq.items() if k in EQ}})}
-Avalie: "qualidade" (nitidez, luz, acabamento), "producao" (montagem, texto na tela, variedade de planos), "conteudo" (gancho, clareza, curiosidade, final), "realismo" ({'pessoas e lugares convincentes, mesma pessoa em todas as cenas' if F.get('realista') else 'personagens consistentes, anatomia e materiais convincentes no estilo escolhido'}).
-Em "refazer", no máximo 4 quadros que derrubam o vídeo, com o motivo visual exato em inglês para o desenhista corrigir.
-JSON: {{"qualidade":0,"producao":0,"conteudo":0,"realismo":0,"decisao":"aprovado ou refazer","laudo":"2 frases francas: o que está forte e o que está fraco","refazer":[{{"n":1,"motivo":""}}]}}""",.2,folhas(am))
+{'Assista ao vídeo inteiro com som. Ele ainda não tem legenda nem trilha.' if A else 'Veja os quadros finais, na ordem.'}
+{g.dados({'titulos':F['pagina']['titulos'],'cenas':[{'n':n+1,'fala':fala[i],'filmada':i in A} for n,i in enumerate(am)],'pareceres':{EQ[k][0]:x.get('t') for k,x in _le().get('equipe',{}).items() if k in EQ}})}
+Avalie: "qualidade" (nitidez, luz, acabamento), "producao" (ritmo, planos, movimento de câmera), "conteudo" (gancho, clareza, curiosidade, final), "realismo" (atuação, movimento do corpo, boca sincronizada com a voz, mesma pessoa em todas as cenas).
+JSON: {{"qualidade":0,"producao":0,"conteudo":0,"realismo":0,"laudo":"2 frases francas: o que está forte e o que está fraco","refazer":[{{"n":1,"motivo":"in English, how to fix"}}]}}""",.2,mat)
         except Exception as e:print('  RH:',e);break
         ns={}
         for k in('qualidade','producao','conteudo','realismo'):
             try:ns[k]=max(0,min(10,round(float(j.get(k)),1)))
             except Exception:pass
         if not ns:break
-        md=round(sum(ns.values())/len(ns),1);laudo={'notas':ns,'media':md,'laudo':g.limpo(str(j.get('laudo','')))[:360],'aprovado':md>=7,'voltas':v};ru={}
-        for q in (j.get('refazer') or [])[:4]:
-            try:ru[am[int(q['n'])-1]]=str(q.get('motivo'))[:200]
+        if par:
+            for k in('producao','realismo'):ns[k]=min(ns.get(k,5),5 if not A else 6 if viv<seg*.7 else 7)
+        md=round(sum(ns.values())/len(ns),1);tx=g.limpo(str(j.get('laudo','')))[:300]
+        if par:tx=(f'{par} de {len(ft)} cenas são foto parada, sem ator se mexendo. ' if A else 'O vídeo é feito só de fotos paradas. ')+tx
+        ap=md>=7 and (not ft or viv>=seg*.7);laudo={'notas':ns,'media':md,'laudo':tx,'aprovado':ap,'voltas':v,'vivas':len(A),'cenas':len(ft)};ru={}
+        for q in (j.get('refazer') or [])[:3]:
+            try:
+                i=am[int(q['n'])-1]
+                if i in A:ru[i]=str(q.get('motivo'))[:180]
             except Exception:pass
-        if v or not Q or not ru or (md>=8.5 and j.get('decisao')!='refazer'):break
-        agente('rh','volta',f'nota {md}: mandei refazer {len(ru)} cena(s)',md);refaz(ru);ens()
+        if v or md>=8 or not ru or (P/'vivo/cota.txt').exists():break
+        agente('rh','volta',f'nota {md}: mandei repetir {len(ru)} tomada(s)',md)
+        try:cena_viva.filma(P,set(ru),ru);A=json.loads(V.read_text())
+        except Exception as e:print('  repetir:',type(e).__name__,e);break
     if laudo:F['rh']=laudo;(P/'ficha.json').write_text(json.dumps(F,ensure_ascii=False,indent=1));agente('rh','ok' if laudo['aprovado'] else 'volta',('aprovado. ' if laudo['aprovado'] else 'abaixo do padrão. ')+laudo['laudo'],laudo['media']);diz(66,None,[],ja=True,rh=laudo)
     else:agente('rh','ok','não consegui avaliar desta vez')
 if __name__=='__main__':
-    sys.modules['agentes']=sys.modules['__main__'];diz(58,'revisao',['a equipe entrou na sala de edição'],ja=True)
+    sys.modules['agentes']=sys.modules['__main__'];diz(57,'revisao',['a equipe entrou na sala de edição'],ja=True)
     try:banca(Path(sys.argv[1]))
-    except Exception as e:print('  banca:',type(e).__name__,e);diz(66,None,['a revisão final não terminou, seguindo com o vídeo'],ja=True)
+    except Exception as e:print('  banca:',type(e).__name__,e);diz(57,None,['a revisão das imagens não terminou, seguindo com o vídeo'],ja=True)

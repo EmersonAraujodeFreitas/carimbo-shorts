@@ -31,6 +31,10 @@ for nf,f in enumerate(R['falas']):
     falas.append({'ini':t,'fim':t+d,'palavras':pal,'texto':f['texto'],**({'quem':f['quem']} if f.get('quem') else {})});voz.append((t,a));t+=d+f.get('pausa',.14)
 dur=round(t+.15,2);cenas[-1]['fim']=dur
 D={'falas':falas,'cenas':cenas,'dur':dur,'cores':R['cores'],'destaque':R.get('destaque'),'legendaY':R.get('legendaY'),'corte':R.get('corte',False),'selo':R.get('selo','')}
+VJ=P/'vivo/clipes.json';VI=json.loads(VJ.read_text()) if VJ.exists() and not ENS else {}
+for c in cenas:
+    if c['id'] in VI:c['vivo']=VI[c['id']]['n'];R['palco'][c['id']]['vivo']=True
+if VI:FPS=24
 LA,AL=R.get('larg',1080),R.get('alt',1920)
 (P/'tempo.json').write_text(json.dumps(D,ensure_ascii=False,indent=1))
 # ---- som: tudo sintetizado, sem direito de ninguém ----
@@ -96,15 +100,18 @@ html=f"<meta charset=utf-8><style>{fonte('archivo-black.woff2','Archivo Black',4
 (P/'palco.html').write_text(html)
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
-    nav=p.chromium.launch();g=nav.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)));g.goto('file://'+str((P/'palco.html').resolve()));g.evaluate("Promise.all([window.pronto,document.fonts.load('96px \"Archivo Black\"'),document.fonts.load('700 40px Archivo')])")
-    foto=lambda s,q=.9:base64.b64decode(g.evaluate("([s,q])=>{desenha(s);return document.getElementById('c').toDataURL('image/jpeg',q).split(',')[1]}",[s,q]))
+    nav=p.chromium.launch();g=nav.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)));
+    if VI:g.route('http://tomada.local/**',lambda r:r.fulfill(body=(P/'vivo'/r.request.url.split('.local/')[1]).read_bytes(),content_type='image/jpeg',headers={'Access-Control-Allow-Origin':'*'}))
+    g.goto('file://'+str((P/'palco.html').resolve()));g.evaluate("Promise.all([window.pronto,document.fonts.load('96px \"Archivo Black\"'),document.fonts.load('700 40px Archivo')])")
+    g.evaluate("window.VIVO=null;let _u='';window.poe=async s=>{const c=[...D.cenas].reverse().find(c=>s>=c.ini-1e-4)||D.cenas[0];if(!c.vivo){VIVO=null;_u='';return}const u='http://tomada.local/'+c.id+'/'+String(Math.min(c.vivo,Math.floor((s-c.ini)*24+.01)+1)).padStart(4,'0')+'.jpg';if(u==_u)return;const b=await(await fetch(u)).blob();VIVO?.close?.();VIVO=await createImageBitmap(b);_u=u}")
+    foto=lambda s,q=.9:base64.b64decode(g.evaluate("async([s,q])=>{await poe(s);desenha(s);return document.getElementById('c').toDataURL('image/jpeg',q).split(',')[1]}",[s,q]))
     if '--quadros' in sys.argv:
         for s in sys.argv[sys.argv.index('--quadros')+1].split(','):(P/f'q_{float(s):05.1f}.jpg').write_bytes(foto(float(s)))
         print('dur',dur,[(c['id'],round(c['ini'],1)) for c in cenas],er);sys.exit()
     if ENS:
         for c in cenas:(P/f"e_{c['id']}.jpg").write_bytes(foto(c['ini']+(c['fim']-c['ini'])*.62,.85))
         print('ensaio',len(cenas),er);nav.close();sys.exit()
-    ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-i',str(P/'som.wav'),'-af','loudnorm=I=-14:TP=-1.5:LRA=9','-ar','48000','-c:v','libx264','-preset','medium','-crf','22','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart','-shortest',str(P/'video.mp4')],stdin=subprocess.PIPE)
+    ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-i',str(P/'som.wav'),'-af','loudnorm=I=-14:TP=-1.5:LRA=9','-ar','48000','-c:v','libx264','-preset','medium','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart','-shortest',str(P/'video.mp4')],stdin=subprocess.PIPE)
     z=time.time()
 # trailer: um pedacinho de cada uma das primeiras cenas, pequeno e com som, para o site mostrar antes do fim
     try:
@@ -112,7 +119,7 @@ with sync_playwright() as p:
         g.evaluate("window.mini=document.createElement('canvas');mini.width=W/3;mini.height=H/3")
         tf=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-framerate','15','-c:v','mjpeg','-i','-','-i',str(P/'t.wav'),'-c:v','libx264','-preset','veryfast','-crf','26','-pix_fmt','yuv420p','-c:a','aac','-b:a','96k','-movflags','+faststart','-shortest',str(P/'trailer.mp4')],stdin=subprocess.PIPE)
         for a,d in TR:
-            for i in range(int(d*15)):tf.stdin.write(base64.b64decode(g.evaluate("s=>{desenha(s);mini.getContext('2d').drawImage(document.getElementById('c'),0,0,mini.width,mini.height);return mini.toDataURL('image/jpeg',.85).split(',')[1]}",a+i/15)))
+            for i in range(int(d*15)):tf.stdin.write(base64.b64decode(g.evaluate("async s=>{await poe(s);desenha(s);mini.getContext('2d').drawImage(document.getElementById('c'),0,0,mini.width,mini.height);return mini.toDataURL('image/jpeg',.85).split(',')[1]}",a+i/15)))
         tf.stdin.close();tf.wait();diz(69,None,['trailer pronto: dê uma olhada na prévia'],ja=True,clipe=P/'trailer.mp4')
     except Exception as e:print('  sem trailer:',type(e).__name__,e)
     TQ=int(dur*FPS);diz(70,None,['animando quadro a quadro'],ja=True)
