@@ -1,7 +1,7 @@
 """Reserva sem cota: cada imagem é criada em uma máquina do GitHub, várias ao mesmo tempo. Usa só o token da própria tarefa."""
 import os,json,base64,time,uuid,subprocess,tempfile,urllib.request,threading
 from pathlib import Path
-SINAL=Path('/tmp/maquinas.txt');JUNTAS=18;PASSOS=4;_v=threading.Semaphore(JUNTAS)
+SINAL=Path('/tmp/maquinas.txt');JUNTAS=18;PASSOS=3;_v=threading.Semaphore(JUNTAS)
 def ligadas():return SINAL.exists()
 def pode():return bool(os.environ.get('MAQUINAS_TOKEN') and os.environ.get('GITHUB_REPOSITORY'))
 def liga():
