@@ -1,0 +1,43 @@
+Tue Dec 29 22:44:29 UTC 2026
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  IA: gemini-4-hydrogen 12s
+  IA: gemini-4-hydrogen 9s
+  IA: gemini-4-hydrogen erro 429 0s
+  IA: gemini-3.6-flash erro 503 1s
+  IA: gemini-flash-latest erro 429 0s
+  IA: gemini-3.8-flash 65s
+  andamento: CalledProcessError
+  jogo: Quiz 1: Comidas 12 falas
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+Tue Dec 29 22:45:57 UTC 2026
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+[0;93m2026-12-29 22:45:57.793199423 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+ensaio 7 []
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+Tue Dec 29 22:46:14 UTC 2026
+  andamento: CalledProcessError
+  IA: gemini-3.5-flash-lite 3s
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+53.27s de vídeo em 93s []
+Tue Dec 29 22:47:52 UTC 2026
+-rw-r--r-- 1 runner runner 15690197 Dec 29 22:47 /tmp/w/video.mp4

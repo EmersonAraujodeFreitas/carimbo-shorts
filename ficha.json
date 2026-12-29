@@ -1,0 +1,91 @@
+{
+ "tema": {
+  "titulo": "Quiz 1: Comidas",
+  "cat": "curiosidades",
+  "tipo": "quiz"
+ },
+ "porque": "Quiz prende até o fim e gera comentário. Tema: Comidas.",
+ "pagina": {
+  "titulos": [
+   "Teste rápido: a última pergunta é difícil",
+   "5 perguntas de comidas: quantas você ACERTA?",
+   "Quiz: Comidas. Você acerta as 5?"
+  ],
+  "descricao": "Quiz de comidas com 5 perguntas, 4 alternativas e 3 segundos para responder cada uma. Conte nos comentários quantas você acertou e marque um amigo para tentar também.",
+  "hashtags": [
+   "#quiz",
+   "#desafio",
+   "#comidas",
+   "#curiosidades",
+   "#shorts"
+  ],
+  "busca": [
+   "quiz",
+   "quiz de comidas",
+   "teste rápido",
+   "perguntas e respostas",
+   "conhecimentos gerais",
+   "quiz brasil",
+   "teste de conhecimento"
+  ]
+ },
+ "comercial": {
+  "fixado": "Quantas você acertou de 5? Seja sincero.",
+  "respostas": [
+   {
+    "cliente": "Acertei todas",
+    "resposta": "Muito bom! Qual tema você quer no próximo quiz?"
+   },
+   {
+    "cliente": "Errei a última",
+    "resposta": "Ela era a mais difícil mesmo. Qual sopa amazônica famosa leva tucupi, jambu e camarão seco? Tacacá. Caldo quente servido na cuia."
+   }
+  ],
+  "autorizacao": "Este vídeo é todo original. Não precisa de autorização."
+ },
+ "espiao": {
+  "fatos": [
+   {
+    "fato": "Qual prato típico leva feijão preto e carnes de porco? Feijoada. Prato famoso em todo Brasil.",
+    "fonte": "conferida por 2 robôs",
+    "url": ""
+   },
+   {
+    "fato": "Qual doce brasileiro é feito com leite condensado e chocolate? Brigadeiro. Docinho clássico de festas infantis.",
+    "fonte": "conferida por 2 robôs",
+    "url": ""
+   },
+   {
+    "fato": "Qual salgado assado de Minas Gerais leva polvilho e queijo? Pão de queijo. Receita tradicional de Minas Gerais.",
+    "fonte": "conferida por 2 robôs",
+    "url": ""
+   },
+   {
+    "fato": "Qual prato baiano é um bolinho de feijão-fradinho frito no dendê? Acarajé. Bolinho frito no azeite de dendê.",
+    "fonte": "conferida por 2 robôs",
+    "url": ""
+   },
+   {
+    "fato": "Qual sopa amazônica famosa leva tucupi, jambu e camarão seco? Tacacá. Caldo quente servido na cuia.",
+    "fonte": "conferida por 2 robôs",
+    "url": ""
+   }
+  ],
+  "ja_fizeram": [],
+  "brecha": "Quiz prende até o fim e gera comentário. Tema: Comidas.",
+  "cuidado": "Assista antes de programar."
+ },
+ "rh": {
+  "notas": {
+   "qualidade": 8.0,
+   "producao": 8.0,
+   "conteudo": 9.0
+  },
+  "media": 8.3,
+  "laudo": "O design gráfico e a legibilidade estão limpos e profissionais, mas falta dinamismo nas transições das perguntas. O conteúdo engaja bem com o tema cultural brasileiro, porém o ritmo geral pode ser mais acelerado.",
+  "aprovado": true,
+  "voltas": 0,
+  "vivas": 0,
+  "cenas": 0
+ }
+}

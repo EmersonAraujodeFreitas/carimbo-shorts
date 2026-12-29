@@ -1,0 +1,535 @@
+{
+ "falas": [
+  {
+   "ini": 0.12,
+   "fim": 2.5810833333333334,
+   "palavras": [
+    {
+     "t": "Duvido",
+     "ini": 0.12
+    },
+    {
+     "t": "você",
+     "ini": 0.508
+    },
+    {
+     "t": "acertar",
+     "ini": 0.794
+    },
+    {
+     "t": "estas",
+     "ini": 1.233
+    },
+    {
+     "t": "cinco",
+     "ini": 1.57
+    },
+    {
+     "t": "perguntas",
+     "ini": 1.907
+    }
+   ],
+   "texto": "Duvido você acertar estas cinco perguntas."
+  },
+  {
+   "ini": 2.8310833333333334,
+   "fim": 5.856291666666667,
+   "palavras": [
+    {
+     "t": "Qual",
+     "ini": 2.831
+    },
+    {
+     "t": "prato",
+     "ini": 3.102
+    },
+    {
+     "t": "típico",
+     "ini": 3.421
+    },
+    {
+     "t": "leva",
+     "ini": 3.788
+    },
+    {
+     "t": "feijão",
+     "ini": 4.059
+    },
+    {
+     "t": "preto",
+     "ini": 4.426
+    },
+    {
+     "t": "e",
+     "ini": 4.745
+    },
+    {
+     "t": "carnes",
+     "ini": 4.87
+    },
+    {
+     "t": "de",
+     "ini": 5.238
+    },
+    {
+     "t": "porco?",
+     "ini": 5.412
+    }
+   ],
+   "texto": "Qual prato típico leva feijão preto e carnes de porco?"
+  },
+  {
+   "ini": 9.006291666666668,
+   "fim": 11.188875000000001,
+   "palavras": [
+    {
+     "t": "Feijoada",
+     "ini": 9.006
+    },
+    {
+     "t": "Prato",
+     "ini": 9.588
+    },
+    {
+     "t": "famoso",
+     "ini": 9.902
+    },
+    {
+     "t": "em",
+     "ini": 10.264
+    },
+    {
+     "t": "todo",
+     "ini": 10.436
+    },
+    {
+     "t": "Brasil",
+     "ini": 10.703
+    }
+   ],
+   "texto": "Feijoada. Prato famoso em todo Brasil."
+  },
+  {
+   "ini": 11.738875,
+   "fim": 15.433583333333333,
+   "palavras": [
+    {
+     "t": "Qual",
+     "ini": 11.739
+    },
+    {
+     "t": "doce",
+     "ini": 12.032
+    },
+    {
+     "t": "brasileiro",
+     "ini": 12.325
+    },
+    {
+     "t": "é",
+     "ini": 12.932
+    },
+    {
+     "t": "feito",
+     "ini": 13.068
+    },
+    {
+     "t": "com",
+     "ini": 13.414
+    },
+    {
+     "t": "leite",
+     "ini": 13.654
+    },
+    {
+     "t": "condensado",
+     "ini": 14.0
+    },
+    {
+     "t": "e",
+     "ini": 14.607
+    },
+    {
+     "t": "chocolate?",
+     "ini": 14.743
+    }
+   ],
+   "texto": "Qual doce brasileiro é feito com leite condensado e chocolate?"
+  },
+  {
+   "ini": 18.583583333333333,
+   "fim": 21.38325,
+   "palavras": [
+    {
+     "t": "Brigadeiro",
+     "ini": 18.584
+    },
+    {
+     "t": "Docinho",
+     "ini": 19.296
+    },
+    {
+     "t": "clássico",
+     "ini": 19.728
+    },
+    {
+     "t": "de",
+     "ini": 20.209
+    },
+    {
+     "t": "festas",
+     "ini": 20.39
+    },
+    {
+     "t": "infantis",
+     "ini": 20.771
+    }
+   ],
+   "texto": "Brigadeiro. Docinho clássico de festas infantis."
+  },
+  {
+   "ini": 21.93325,
+   "fim": 25.02375,
+   "palavras": [
+    {
+     "t": "Qual",
+     "ini": 21.933
+    },
+    {
+     "t": "salgado",
+     "ini": 22.189
+    },
+    {
+     "t": "assado",
+     "ini": 22.582
+    },
+    {
+     "t": "de",
+     "ini": 22.93
+    },
+    {
+     "t": "Minas",
+     "ini": 23.094
+    },
+    {
+     "t": "Gerais",
+     "ini": 23.396
+    },
+    {
+     "t": "leva",
+     "ini": 23.744
+    },
+    {
+     "t": "polvilho",
+     "ini": 24.0
+    },
+    {
+     "t": "e",
+     "ini": 24.439
+    },
+    {
+     "t": "queijo?",
+     "ini": 24.557
+    }
+   ],
+   "texto": "Qual salgado assado de Minas Gerais leva polvilho e queijo?"
+  },
+  {
+   "ini": 28.173750000000002,
+   "fim": 31.18854166666667,
+   "palavras": [
+    {
+     "t": "Pão",
+     "ini": 28.174
+    },
+    {
+     "t": "de",
+     "ini": 28.405
+    },
+    {
+     "t": "queijo",
+     "ini": 28.586
+    },
+    {
+     "t": "Receita",
+     "ini": 29.098
+    },
+    {
+     "t": "tradicional",
+     "ini": 29.53
+    },
+    {
+     "t": "de",
+     "ini": 30.164
+    },
+    {
+     "t": "Minas",
+     "ini": 30.344
+    },
+    {
+     "t": "Gerais",
+     "ini": 30.676
+    }
+   ],
+   "texto": "Pão de queijo. Receita tradicional de Minas Gerais."
+  },
+  {
+   "ini": 31.73854166666667,
+   "fim": 35.12554166666667,
+   "palavras": [
+    {
+     "t": "Qual",
+     "ini": 31.739
+    },
+    {
+     "t": "prato",
+     "ini": 31.998
+    },
+    {
+     "t": "baiano",
+     "ini": 32.303
+    },
+    {
+     "t": "é",
+     "ini": 32.655
+    },
+    {
+     "t": "um",
+     "ini": 32.775
+    },
+    {
+     "t": "bolinho",
+     "ini": 32.942
+    },
+    {
+     "t": "de",
+     "ini": 33.34
+    },
+    {
+     "t": "feijão-fradinho",
+     "ini": 33.506
+    },
+    {
+     "t": "frito",
+     "ini": 34.228
+    },
+    {
+     "t": "no",
+     "ini": 34.533
+    },
+    {
+     "t": "dendê?",
+     "ini": 34.7
+    }
+   ],
+   "texto": "Qual prato baiano é um bolinho de feijão-fradinho frito no dendê?"
+  },
+  {
+   "ini": 38.27554166666667,
+   "fim": 40.661833333333334,
+   "palavras": [
+    {
+     "t": "Acarajé",
+     "ini": 38.276
+    },
+    {
+     "t": "Bolinho",
+     "ini": 38.806
+    },
+    {
+     "t": "frito",
+     "ini": 39.213
+    },
+    {
+     "t": "no",
+     "ini": 39.526
+    },
+    {
+     "t": "azeite",
+     "ini": 39.696
+    },
+    {
+     "t": "de",
+     "ini": 40.056
+    },
+    {
+     "t": "dendê",
+     "ini": 40.226
+    }
+   ],
+   "texto": "Acarajé. Bolinho frito no azeite de dendê."
+  },
+  {
+   "ini": 41.21183333333334,
+   "fim": 44.61766666666667,
+   "palavras": [
+    {
+     "t": "Qual",
+     "ini": 41.212
+    },
+    {
+     "t": "sopa",
+     "ini": 41.484
+    },
+    {
+     "t": "amazônica",
+     "ini": 41.755
+    },
+    {
+     "t": "famosa",
+     "ini": 42.269
+    },
+    {
+     "t": "leva",
+     "ini": 42.638
+    },
+    {
+     "t": "tucupi",
+     "ini": 42.91
+    },
+    {
+     "t": "jambu",
+     "ini": 43.356
+    },
+    {
+     "t": "e",
+     "ini": 43.676
+    },
+    {
+     "t": "camarão",
+     "ini": 43.803
+    },
+    {
+     "t": "seco?",
+     "ini": 44.22
+    }
+   ],
+   "texto": "Qual sopa amazônica famosa leva tucupi, jambu e camarão seco?"
+  },
+  {
+   "ini": 47.76766666666667,
+   "fim": 49.975833333333334,
+   "palavras": [
+    {
+     "t": "Tacacá",
+     "ini": 47.768
+    },
+    {
+     "t": "Caldo",
+     "ini": 48.27
+    },
+    {
+     "t": "quente",
+     "ini": 48.596
+    },
+    {
+     "t": "servido",
+     "ini": 48.97
+    },
+    {
+     "t": "na",
+     "ini": 49.394
+    },
+    {
+     "t": "cuia",
+     "ini": 49.572
+    }
+   ],
+   "texto": "Tacacá. Caldo quente servido na cuia."
+  },
+  {
+   "ini": 50.52583333333334,
+   "fim": 52.976916666666675,
+   "palavras": [
+    {
+     "t": "Quantas",
+     "ini": 50.526
+    },
+    {
+     "t": "você",
+     "ini": 50.933
+    },
+    {
+     "t": "acertou?",
+     "ini": 51.198
+    },
+    {
+     "t": "Conta",
+     "ini": 51.728
+    },
+    {
+     "t": "nos",
+     "ini": 52.04
+    },
+    {
+     "t": "comentários",
+     "ini": 52.258
+    }
+   ],
+   "texto": "Quantas você acertou? Conta nos comentários."
+  }
+ ],
+ "cenas": [
+  {
+   "id": "abre",
+   "ini": 0,
+   "tremor": 0,
+   "fim": 2.7710833333333333
+  },
+  {
+   "id": "q0",
+   "ini": 2.7710833333333333,
+   "tremor": 0,
+   "fim": 11.678875
+  },
+  {
+   "id": "q1",
+   "ini": 11.678875,
+   "tremor": 0,
+   "fim": 21.873250000000002
+  },
+  {
+   "id": "q2",
+   "ini": 21.873250000000002,
+   "tremor": 0,
+   "fim": 31.67854166666667
+  },
+  {
+   "id": "q3",
+   "ini": 31.67854166666667,
+   "tremor": 0,
+   "fim": 41.151833333333336
+  },
+  {
+   "id": "q4",
+   "ini": 41.151833333333336,
+   "tremor": 0,
+   "fim": 50.465833333333336
+  },
+  {
+   "id": "fim",
+   "ini": 50.465833333333336,
+   "tremor": 0,
+   "fim": 53.27
+  }
+ ],
+ "dur": 53.27,
+ "cores": [
+  "#0b8a6f",
+  "#ffd72e",
+  "#ff7a45"
+ ],
+ "destaque": "#ffd72e",
+ "legendaY": 1560,
+ "corte": false,
+ "selo": "",
+ "semLegenda": [
+  "abre",
+  "fim",
+  "q0",
+  "q1",
+  "q2",
+  "q3",
+  "q4"
+ ]
+}
