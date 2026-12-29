@@ -25,6 +25,9 @@ on:
       desenho:
         description: sim para um Short com desenhos, sem imagens de IA
         required: false
+      retoma:
+        description: Número do trabalho que parou, para continuar dele
+        required: false
       ajuda:
         description: Quem é o streamer e o que ele assiste (opcional)
         required: false
@@ -73,17 +76,37 @@ jobs:
           playwright install --with-deps chromium > /dev/null
           which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg)
           [ -d ~/.cache/figuras/node_modules ] || npm i --silent --prefix ~/.cache/figuras @iconify-json/fluent-emoji-flat@1
+      - name: Buscando o trabalho guardado
+        if: inputs.retoma != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: trabalho
+          path: /tmp/short
+          run-id: ${{ inputs.retoma }}
+          github-token: ${{ github.token }}
       - name: Analisando o assunto
+        if: inputs.retoma == ''
         run: python3 fabrica/gerar.py assunto /tmp/short
       - name: Escrevendo o roteiro
+        if: inputs.retoma == ''
         run: python3 fabrica/gerar.py roteiro /tmp/short
       - name: Criando as imagens
+        if: inputs.retoma == ''
         run: python3 fabrica/gerar.py imagens /tmp/short
       - name: Revisando com a equipe
+        if: inputs.retoma == ''
         run: python3 fabrica/agentes.py /tmp/short
       - name: Filmando com os atores
+        id: atores
         run: python3 fabrica/cena_viva.py /tmp/short
       - name: Gravando e animando
         run: python3 fabrica/filmar.py /tmp/short
       - name: Entregando no site
         run: python3 fabrica/entregar.py /tmp/short botao
+      - name: Guardando o trabalho
+        if: failure() && steps.atores.conclusion != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: trabalho
+          path: /tmp/short
+          retention-days: 5

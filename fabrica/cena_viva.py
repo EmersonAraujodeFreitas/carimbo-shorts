@@ -27,19 +27,21 @@ def estudio(nome):
         from gradio_client import Client
         _c[nome]=Client(nome,token=chave(),verbose=False)
     return _c[nome]
-RESERVA='techfreakworm/LTX2.3-Studio';_uso=[ESTUDIO,RESERVA]
+RESERVA='techfreakworm/LTX2.3-Studio';_uso=[ESTUDIO,RESERVA];_tipo={}
 def tomada(img,som,prompt,dur,w,h,seed):
     """Uma gravação. Tenta o estúdio principal e, se ele falhar sem ser por cota, o reserva. Devolve o caminho do mp4."""
     from gradio_client import handle_file
     ult=None
     for nome in list(_uso):
+        if nome==RESERVA and _tipo.get('c')!='pro' and ult:continue # nesse estúdio, gravar com fala pede conta PRO
         try:
             I,S=handle_file(str(img)),handle_file(str(som))
             if nome==ESTUDIO:j=estudio(nome).submit(input_image=I,input_video=None,prompt=prompt[:1500],duration=float(dur),conditioning_strength=.85,enhance_prompt=False,use_video_audio=False,seed=int(seed),randomize_seed=False,height=h,width=w,input_audio=S,api_name='/generate_video')
             else:j=estudio(nome).submit(prompt[:1500],'Fast',w,h,float(dur),24,int(seed),False,I,S,'blurry, static, frozen, text, watermark, extra limbs','none',.8,False,.5,'none',.5,False,api_name='/handler_3')
             r=j.result(timeout=420);r=r if isinstance(r,(list,tuple)) else [r];v=next((x for x in r if isinstance(x,dict) or str(x).endswith('.mp4')),None)
             if isinstance(v,dict):v=v.get('video') or v.get('path')
-            if not v or not Path(str(v)).exists():raise RuntimeError('o estúdio devolveu vazio')
+            if not v or not Path(str(v)).exists():
+                av=re.sub(r'<[^>]+>|\s+',' ',next((x for x in r if isinstance(x,str)),'')).strip()[:200];raise RuntimeError('o estúdio devolveu vazio'+(': '+av if av else ''))
             if _uso[0]!=nome:_uso.remove(nome);_uso.insert(0,nome)
             return Path(str(v))
         except Exception as e:
@@ -79,7 +81,7 @@ def ordem(cenas,qs):
 def filma(P,so=None,motivo=None):
     """Cria as tomadas que faltam. Devolve (prontas, total, acabou_a_cota)."""
     import gerar as g
-    R=json.loads((P/'roteiro.json').read_text());T=json.loads((P/'tempo.json').read_text());Q=json.loads((P/'quadros.json').read_text());qs={q['id']:q for q in Q['quadros']};W,H=R.get('larg',1080),R.get('alt',1920);pro=conta()=='pro';V=P/'vivo';V.mkdir(exist_ok=True)
+    R=json.loads((P/'roteiro.json').read_text());T=json.loads((P/'tempo.json').read_text());Q=json.loads((P/'quadros.json').read_text());qs={q['id']:q for q in Q['quadros']};W,H=R.get('larg',1080),R.get('alt',1920);_tipo['c']=conta();pro=_tipo['c']=='pro';V=P/'vivo';V.mkdir(exist_ok=True)
     A=json.loads((V/'clipes.json').read_text()) if (V/'clipes.json').exists() else {}
     cs=[c for c in T['cenas'] if c['id'] in qs and R['palco'].get(c['id'],{}).get('tipo')=='foto'];fala={c['id']:' '.join(f['texto'] for f in T['falas'] if c['ini']-.1<=f['ini']<c['fim']) for c in cs};faz=[c for c in ordem(cs,qs) if (c['id'] in so if so else c['id'] not in A)]
     if not faz:return len(A),len(cs),False
@@ -92,7 +94,8 @@ def filma(P,so=None,motivo=None):
         if fl:a[:len(s)]=s[:len(a)]
         else:a[:]=(np.random.default_rng(3).standard_normal(len(a))*6).astype('<i2')
         som=V/f'{i}.wav'
-        with wave.open(str(som),'wb') as f:f.setnchannels(1);f.setsampwidth(2);f.setframerate(SR);f.writeframes(a.tobytes())
+        # o modelo só aceita som em dois canais; com um canal ele falha calado e devolve vazio
+        with wave.open(str(som),'wb') as f:f.setnchannels(2);f.setsampwidth(2);f.setframerate(SR);f.writeframes(np.repeat(a[:,None],2,1).tobytes())
         for v in range(2):
             if time.time()-t0>(2400 if pro else 1300):fim=True;break
             diz(None,None,[f"{'gravando' if not v else 'repetindo'} a tomada {n+1} de {len(faz)}: {(qs[i].get('quem') or 'narrador') if fl else 'ação'}"],ja=True)
@@ -136,7 +139,7 @@ def principal(P):
         except Exception as e:print('  tomadas:',type(e).__name__,e);agentes.agente('cena','volta','o estúdio de vídeo não respondeu')
     if nov and not n:
         c=P/'vivo/cota.txt';h=re.search(r'in (\d+):(\d\d):\d\d',c.read_text()) if c.exists() else None
-        raise SemCota('A cota de vídeo de hoje acabou na Hugging Face. '+(f'Ela volta em {int(h[1])} h {h[2]} min.' if h else 'Ela volta em até 24 horas.')+' Parei para não entregar fotos paradas.' if c.exists() else 'O estúdio de vídeo da Hugging Face não respondeu agora. Parei para não entregar fotos paradas. Tente de novo mais tarde.')
+        raise SemCota('A cota de vídeo de hoje acabou na Hugging Face. '+(f'Ela volta em {int(h[1])} h {h[2]} min.' if h else 'Ela volta em até 24 horas.')+' As imagens estão guardadas: depois é só continuar de onde parou.' if c.exists() else 'O estúdio de vídeo da Hugging Face falhou agora. As imagens estão guardadas: você pode continuar de onde parou.')
     agentes.rh(P)
 if __name__=='__main__':
     try:principal(Path(sys.argv[1]))
