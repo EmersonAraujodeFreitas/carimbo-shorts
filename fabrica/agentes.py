@@ -81,6 +81,9 @@ JSON: {{"nota":0 a 10,"quadros":[{{"n":1,"defeito":"ok","motivo":""}}]}}""",.1,f
         grava()
     if ruins:refaz(ruins)
     if ruins or mexe:ens()
+def jogo(P):
+    """Formatos animados: grava as vozes, tira uma foto de cada cena e deixa pronto para o RH."""
+    agente('monta','vez','montando as animações');subprocess.run([sys.executable,str(Path(__file__).parent/'filmar.py'),str(P),'--ensaio'],check=True);agente('voz','ok','narração gravada e sincronizada');agente('monta','ok','todas as cenas animadas quadro a quadro')
 def cena(P):
     """Assiste às tomadas e devolve {id: motivo} das que precisam repetir."""
     import gerar as g
@@ -110,6 +113,7 @@ def rh(P):
         am=ids if len(ids)<=16 else [ids[round(n*(len(ids)-1)/15)] for n in range(16)]
         if not mat:mat=[imagem.jpg(Image.open(P/f'e_{i}.jpg'),560,78) for i in am if (P/f'e_{i}.jpg').exists()]
         try:j=g.ia(f"""Você é o RH e controle de qualidade de um estúdio que compete com os melhores canais de séries e Shorts feitos com IA de hoje. Seja severo: nota 10 é nível de cinema, 7 é publicável, 5 é amador. Não elogie por educação.
+{'Este vídeo é uma animação gráfica (quiz, corrida de dados ou dilema), sem atores: em realismo, julgue o acabamento e a legibilidade da animação.' if R.get('jogo') else ''}
 {'Assista ao vídeo inteiro com som. Ele ainda não tem legenda nem trilha.' if A else 'Veja os quadros finais, na ordem.'}
 {g.dados({'titulos':F['pagina']['titulos'],'cenas':[{'n':n+1,'fala':fala[i],'filmada':i in A} for n,i in enumerate(am)],'pareceres':{EQ[k][0]:x.get('t') for k,x in _le().get('equipe',{}).items() if k in EQ}})}
 Avalie: "qualidade" (nitidez, luz, acabamento), "producao" (ritmo, planos, movimento de câmera), "conteudo" (gancho, clareza, curiosidade, final), "realismo" (atuação, movimento do corpo, boca sincronizada com a voz, mesma pessoa em todas as cenas).
@@ -119,6 +123,7 @@ JSON: {{"qualidade":0,"producao":0,"conteudo":0,"realismo":0,"laudo":"2 frases f
         for k in('qualidade','producao','conteudo','realismo'):
             try:ns[k]=max(0,min(10,round(float(j.get(k)),1)))
             except Exception:pass
+        if R.get('jogo'):ns.pop('realismo',None)
         if not ns:break
         if par:
             for k in('producao','realismo'):ns[k]=min(ns.get(k,5),5 if not A else 6 if viv<seg*.7 else 7)
@@ -138,5 +143,7 @@ JSON: {{"qualidade":0,"producao":0,"conteudo":0,"realismo":0,"laudo":"2 frases f
     else:agente('rh','ok','não consegui avaliar desta vez')
 if __name__=='__main__':
     sys.modules['agentes']=sys.modules['__main__'];diz(57,'revisao',['a equipe entrou na sala de edição'],ja=True)
-    try:banca(Path(sys.argv[1]))
+    try:
+        if (Path(sys.argv[1])/'jogo.json').exists():jogo(Path(sys.argv[1]))
+        else:banca(Path(sys.argv[1]))
     except Exception as e:print('  banca:',type(e).__name__,e);diz(57,None,['a revisão das imagens não terminou, seguindo com o vídeo'],ja=True)

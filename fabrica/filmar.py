@@ -30,7 +30,7 @@ for nf,f in enumerate(R['falas']):
         cenas.append({'id':f['cena'],'ini':0 if not cenas else t-.06,'tremor':f.get('tremor',0)})
     falas.append({'ini':t,'fim':t+d,'palavras':pal,'texto':f['texto'],**({'quem':f['quem']} if f.get('quem') else {})});voz.append((t,a));t+=d+f.get('pausa',.14)
 dur=round(t+.15,2);cenas[-1]['fim']=dur
-D={'falas':falas,'cenas':cenas,'dur':dur,'cores':R['cores'],'destaque':R.get('destaque'),'legendaY':R.get('legendaY'),'corte':R.get('corte',False),'selo':R.get('selo','')}
+D={'falas':falas,'cenas':cenas,'dur':dur,'cores':R['cores'],'destaque':R.get('destaque'),'legendaY':R.get('legendaY'),'corte':R.get('corte',False),'selo':R.get('selo',''),'semLegenda':R.get('semLegenda',[])}
 VJ=P/'vivo/clipes.json';VI=json.loads(VJ.read_text()) if VJ.exists() and not ENS else {}
 for c in cenas:
     if c['id'] in VI:c['vivo']=VI[c['id']]['n'];R['palco'][c['id']]['vivo']=True
@@ -76,11 +76,16 @@ def sino():return nota(1320,.7,(1,.4,.3))
 def tcham():q=T(1.5);return sum(np.sign(np.sin(2*np.pi*f*q))*.16+np.sin(2*np.pi*f*q)*.4 for f in(110,130.8,164.8,220,329.6))*np.minimum(1,q*160)*np.exp(-q*3)+baque_(1.5)
 def baque_(d):q=T(d);return np.sin(2*np.pi*(38*q+120*.06*(1-np.exp(-q/.06))))*np.exp(-q*4.5)
 def coracao():return np.concatenate([bumbo()[:4800],bumbo()])
-SONS={'tcham':tcham,'coracao':coracao,'sopro':sopro,'baque':baque,'pop':pop,'sibilo':sibilo,'sino':sino}
+def tique():q=T(.07);return np.sin(2*np.pi*1500*q)*np.exp(-q*70)+.5*np.sin(2*np.pi*750*q)*np.exp(-q*50)
+def acerto():
+    o=np.zeros(int(.9*SR))
+    for n,f in enumerate((784,988,1319)):a=nota(f,.6,(1,.4,.2));i=int(n*.075*SR);o[i:i+len(a)]+=a[:len(o)-i]*.7
+    return o
+SONS={'tique':tique,'acerto':acerto,'tcham':tcham,'coracao':coracao,'sopro':sopro,'baque':baque,'pop':pop,'sibilo':sibilo,'sino':sino}
 poe(fx,baque(),0,.75)
 for c in cenas[1:]:poe(fx,sopro(),c['ini']-.1,.16 if R.get('corte') else .42)
 for e in R.get('efeitos',[]):
-    c=next(c for c in cenas if c['id']==e['cena']);poe(fx,SONS[e['som']](),c['ini']+e['em'],e.get('vol',.5))
+    c=next(c for c in cenas if c['id']==e['cena']);fs=[f for f in falas if c['ini']-.01<=f['ini']<c['fim']];b0=fs[e['fala']]['ini'] if 'fala' in e and e['fala']<len(fs) else fs[e['fim']]['fim'] if 'fim' in e and e['fim']<len(fs) else c['ini'];poe(fx,SONS[e['som']](),b0+e['em'],e.get('vol',.5))
 env=np.convolve(np.abs(v),np.ones(2400)/2400,'same');duck=1-.62*np.clip(env/.05,0,1);duck=np.convolve(duck,np.ones(3000)/3000,'same')
 mus=m[:N]*duck*(.62 if R.get('trilha')=='drama' else .30);mus[-int(.25*SR):]*=np.linspace(1,.4,int(.25*SR));mixd=v*1.15+mus+fx[:N]*.55;mixd=np.tanh(mixd*1.1)*.9
 with wave.open(str(P/'som.wav'),'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((mixd*32000).astype('<i2').tobytes())

@@ -10,6 +10,7 @@ RAIZ=Path(__file__).resolve().parent.parent
 CATS=['geral','fofoca','politica','futebol','humor','curiosidades','games','musica','tv','noticias','familia']
 UA={'User-Agent':'Mozilla/5.0 (compatible; CarimboShorts/1.0)','Accept-Language':'pt-BR,pt;q=0.9'}
 class Erro(Exception):pass
+JOGOS=('quiz','corrida','escolha')
 longo=lambda:os.environ.get('TIPO')=='video' or (os.environ.get('TIPO')=='dia' and os.environ.get('LONGA')=='sim')
 def baixa(u,dados=None,cab=None,t=20,lim=3_000_000):
     r=urllib.request.Request(u,data=dados,headers={**UA,**(cab or {})});
@@ -430,6 +431,7 @@ if __name__=='__main__':
     try:
         if sys.argv[1]=='assunto':
             if os.environ.get('TIPO')=='novela':import novela;novela.monta(P);sys.exit()
+            if os.environ.get('TIPO') in JOGOS:import jogo;agentes.agente('pauta','vez');jogo.monta(P);sys.exit()
             import imagem
             if imagem.tem():
                 try:imagem.cota()
@@ -440,10 +442,11 @@ if __name__=='__main__':
                 if not imagem.tem():raise Erro('Faltam as chaves da Cloudflare para criar as imagens do vídeo.')
             l=os.environ.get('LINK','').strip();aj=limpo(os.environ.get('AJUDA',''))[:600];b=acha_react(l[:600],aj) if l else acha_dia() if os.environ.get('TIPO')=='dia' else acha_pedido(aj) if len(aj)>3 else acha_assunto();(P/'assunto.json').write_text(json.dumps(b,ensure_ascii=False,indent=1));print('Assunto:',b['tema']['titulo']);agentes.agente('pauta','ok',b['tema']['titulo']);diz(14,None,['escolhido: '+b['tema']['titulo'],b['porque']]+[f"fonte: {p['fonte']}" for p in b['provas']],ja=True,titulo=b['tema']['titulo'])
         elif sys.argv[1]=='roteiro':
-            if os.environ.get('TIPO')=='novela':sys.exit()
+            if os.environ.get('TIPO')=='novela' or os.environ.get('TIPO') in JOGOS:sys.exit()
             diz(15,'roteiro',['escrevendo o gancho e as falas'],ja=True);roteiro(P);R=json.loads((P/'roteiro.json').read_text());diz(26,None,[f['texto'] for f in R['falas']],ja=True,falas=[['',f['texto']] for f in R['falas']])
             import imagem
             if imagem.tem():direcao(P)
+        elif sys.argv[1]=='imagens' and os.environ.get('TIPO') in JOGOS:diz(57,'imagens',['formato animado por código: não precisa de imagem de IA'],ja=True)
         elif sys.argv[1]=='imagens':diz(28,'imagens',['criando os personagens e as cenas'] if (P/'quadros.json').exists() else ['preparando os desenhos'],ja=True);imagens(P);diz(57,None,[],ja=True)
         elif sys.argv[1]=='fontes':
             tr,nt,_=coleta();print([t['assunto'] for t in tr[:8]]);[print(p and (p['fonte'],len(p['texto']))) for p in map(pagina,[n for t in tr[:3] for n in t['noticias'][:2]])];print(bool(wiki('Pelé')),len(historico()))

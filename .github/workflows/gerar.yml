@@ -7,14 +7,14 @@ on:
         description: Código do pedido (o site preenche)
         required: false
       tipo:
-        description: dia, short, novela, video ou react
+        description: quiz, corrida, escolha, dia, short, novela, video ou react
         required: false
         default: short
       novela:
         description: Código da novelinha para continuar
         required: false
       universo:
-        description: estilo da novelinha ou foco dos assuntos do dia
+        description: estilo da novelinha, foco do dia ou tema do quiz e da corrida
         required: false
       longa:
         description: sim para um episódio longo e deitado
@@ -64,7 +64,7 @@ jobs:
           path: |
             ~/.cache/kokoro
             ~/.cache/figuras
-          key: fabrica-2
+          key: fabrica-3
       - name: Ligando os robôs
         timeout-minutes: 14
         env:
@@ -75,11 +75,11 @@ jobs:
           tenta() { for i in 1 2 3; do timeout -k 10 "$1" bash -c "$2" && return 0; echo "tentativa $i não terminou: $2"; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; sleep 5; done; return 1; }
           tenta 60 "pip install -q pillow"
           python3 -c "import sys;sys.path.insert(0,'fabrica');from andamento import diz;diz(1,'ligando',['ligando os robôs'],ja=True)"
-          tenta 150 "pip install -q kokoro-onnx soundfile playwright numpy gradio_client"
+          tenta 150 "pip install -q kokoro-onnx soundfile playwright numpy gradio_client babel"
           tenta 150 "playwright install chromium > /dev/null"
           tenta 150 "sudo env PATH=$PATH playwright install-deps chromium > /dev/null"
           which ffmpeg || tenta 150 "sudo apt-get update -qq; sudo apt-get install -yqq ffmpeg"
-          [ -d ~/.cache/figuras/node_modules ] || tenta 90 "npm i --silent --prefix ~/.cache/figuras @iconify-json/fluent-emoji-flat@1"
+          [ -d ~/.cache/figuras/node_modules ] || tenta 90 "npm i --silent --prefix ~/.cache/figuras @iconify-json/fluent-emoji-flat@1 flag-icons@7"
       - name: Buscando o trabalho guardado
         if: inputs.retoma != ''
         uses: actions/download-artifact@v4
