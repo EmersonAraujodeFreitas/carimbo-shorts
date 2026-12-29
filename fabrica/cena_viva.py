@@ -27,7 +27,13 @@ def estudio(nome):
         from gradio_client import Client
         _c[nome]=Client(nome,token=chave(),verbose=False)
     return _c[nome]
-RESERVA='techfreakworm/LTX2.3-Studio';_uso=[ESTUDIO,RESERVA];_tipo={}
+RESERVA='techfreakworm/LTX2.3-Studio';ACAO='Lightricks/LTX-2-3';_uso=[ESTUDIO,RESERVA];_tipo={}
+def acao(img,prompt,dur,w,h,seed):
+    """Cena sem fala: o estúdio oficial reserva menos cota (75 s, contra 100 s do estúdio com som)."""
+    from gradio_client import handle_file
+    r=estudio(ACAO).submit(input_image=handle_file(str(img)),prompt=prompt[:1500],duration=float(min(10,dur)),enhance_prompt=False,seed=int(seed),randomize_seed=False,height=h,width=w,api_name='/generate_video').result(timeout=420);v=r[0] if isinstance(r,(list,tuple)) else r;v=(v.get('video') or v.get('path')) if isinstance(v,dict) else v
+    if not v or not Path(str(v)).exists():raise RuntimeError('o estúdio de ação devolveu vazio')
+    return Path(str(v))
 def tomada(img,som,prompt,dur,w,h,seed):
     """Uma gravação. Tenta o estúdio principal e, se ele falhar sem ser por cota, o reserva. Devolve o caminho do mp4."""
     from gradio_client import handle_file
@@ -81,18 +87,19 @@ def ordem(cenas,qs):
 def filma(P,so=None,motivo=None):
     """Cria as tomadas que faltam. Devolve (prontas, total, acabou_a_cota)."""
     import gerar as g
-    R=json.loads((P/'roteiro.json').read_text());T=json.loads((P/'tempo.json').read_text());Q=json.loads((P/'quadros.json').read_text());qs={q['id']:q for q in Q['quadros']};W,H=R.get('larg',1080),R.get('alt',1920);_tipo['c']=conta();pro=_tipo['c']=='pro';V=P/'vivo';V.mkdir(exist_ok=True)
+    R=json.loads((P/'roteiro.json').read_text());T=json.loads((P/'tempo.json').read_text());Q=json.loads((P/'quadros.json').read_text());qs={q['id']:q for q in Q['quadros']};W,H=R.get('larg',1080),R.get('alt',1920);_tipo['c']=conta();pro=_tipo['c']=='pro';V=P/'vivo';V.mkdir(exist_ok=True);(V/'cota.txt').unlink(missing_ok=True)
     A=json.loads((V/'clipes.json').read_text()) if (V/'clipes.json').exists() else {}
     cs=[c for c in T['cenas'] if c['id'] in qs and R['palco'].get(c['id'],{}).get('tipo')=='foto'];fala={c['id']:' '.join(f['texto'] for f in T['falas'] if c['ini']-.1<=f['ini']<c['fim']) for c in cs};faz=[c for c in ordem(cs,qs) if (c['id'] in so if so else c['id'] not in A)]
     if not faz:return len(A),len(cs),False
     diz(None,None,['ensaiando a atuação de cada cena'],ja=True);pr=dirige(g.ia,g.dados,Q,faz,fala)
     w,h=((768,1344) if pro else (576,1024)) if H>W else ((1344,768) if pro else (1024,576))
     with wave.open(str(P/'voz.wav')) as f:voz=np.frombuffer(f.readframes(f.getnframes()),'<i2')
-    t0=time.time();falhas=0;fim=False
+    t0=time.time();falhas=0;fim=False;semfala=False
     for n,c in enumerate(faz):
         i=c['id'];d=c['fim']-c['ini'];dur=min(15,max(1.5,np.ceil(d*4)/4+.25));fl=qs[i].get('quem') not in(None,'','narrador');a=np.zeros(int(dur*SR),'<i2');s=voz[int(c['ini']*SR):int(min(c['fim'],c['ini']+dur)*SR)]
         if fl:a[:len(s)]=s[:len(a)]
         else:a[:]=(np.random.default_rng(3).standard_normal(len(a))*6).astype('<i2')
+        if semfala and fl:continue
         som=V/f'{i}.wav'
         # o modelo só aceita som em dois canais; com um canal ele falha calado e devolve vazio
         with wave.open(str(som),'wb') as f:f.setnchannels(2);f.setsampwidth(2);f.setframerate(SR);f.writeframes(np.repeat(a[:,None],2,1).tobytes())
@@ -100,16 +107,28 @@ def filma(P,so=None,motivo=None):
             if time.time()-t0>(2400 if pro else 1300):fim=True;break
             diz(None,None,[f"{'gravando' if not v else 'repetindo'} a tomada {n+1} de {len(faz)}: {(qs[i].get('quem') or 'narrador') if fl else 'ação'}"],ja=True)
             try:
-                z=time.time();m=tomada(P/f'{i}.jpg',som,pr[i]+(f' Fix from the previous take: {motivo[i]}.' if motivo and motivo.get(i) else ''),dur,w,h,71+n*13+v*1000+(500 if so else 0));mv=movimento(m);print(f'  tomada {i}: {time.time()-z:.0f}s, movimento {mv:.2f}',flush=True)
+                z=time.time();pp=pr[i]+(f' Fix from the previous take: {motivo[i]}.' if motivo and motivo.get(i) else '');sd=71+n*13+v*1000+(500 if so else 0);m=None
+                if not fl and dur<=10.3 and not v:
+                    aw,ah=((768,1344) if pro else (640,1152)) if H>W else ((1344,768) if pro else (1152,640))
+                    try:m=acao(P/f'{i}.jpg',pp,dur,aw,ah,sd)
+                    except Exception as e:
+                        if eh_cota(e):raise
+                        _c.pop(ACAO,None);print('  estúdio de ação',type(e).__name__,str(e)[:160],flush=True)
+                m=m or tomada(P/f'{i}.jpg',som,pp,dur,w,h,sd);mv=movimento(m);print(f'  tomada {i}: {time.time()-z:.0f}s, movimento {mv:.2f}',flush=True)
                 if mv<.35 and pro and not v:continue
                 shutil.copy(m,V/f'{i}.mp4');k=quadros(m,V/i,W,H,int(d*24)+1);A[i]={'n':k,'mov':round(mv,2),'fala':fl};(V/'clipes.json').write_text(json.dumps(A));falhas=0
                 diz(58+int((n+1)/len(faz)*7),None,[f'tomada {n+1} pronta'],ja=True,clipe=_mini(V/f'{i}.mp4',som if fl else None,V/f'{i}-p.mp4'));break
             except Exception as e:
                 print('  tomada',i,type(e).__name__,str(e)[:220],flush=True)
-                if eh_cota(e):fim=True;(V/'cota.txt').write_text(str(e)[:300]);break
+                if eh_cota(e):
+                    (V/'cota.txt').write_text(str(e)[:300])
+                    # a cena de ação pede menos cota: ainda pode caber quando a falada não cabe mais
+                    if fl and not semfala and any(qs[x['id']].get('quem') in(None,'','narrador') for x in faz[n+1:]):semfala=True
+                    else:fim=True
+                    break
                 falhas+=1;time.sleep(6)
         if fim or falhas>=4:break
-    return len(A),len(cs),fim
+    return len(A),len(cs),fim or semfala
 def _mini(v,som,o):
     try:subprocess.run(['ffmpeg','-v','error','-y','-i',str(v)]+(['-i',str(som)] if som else [])+['-map','0:v']+(['-map','1:a'] if som else [])+['-vf','scale=360:-2','-c:v','libx264','-preset','veryfast','-crf','26','-pix_fmt','yuv420p','-c:a','aac','-shortest','-movflags','+faststart',str(o)],check=True);return o
     except Exception:return None
@@ -124,7 +143,9 @@ def copiao(P):
     (L/'l.txt').write_text('\n'.join(x));o=V/'copiao.mp4';subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(L/'l.txt'),'-i',str(P/'voz.wav'),'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','64k','-shortest',str(o)],check=True);return o if o.stat().st_size<15e6 else None
 def principal(P):
     """Filma, passa pelo diretor de cena e termina no RH."""
-    tem=(P/'quadros.json').exists();nov=os.environ.get('TIPO')=='novela';n=0
+    tem=(P/'quadros.json').exists();nov=os.environ.get('TIPO')=='novela';n=t=0;fim=False
+    # na conta grátis a cota não cobre um Short inteiro; ela fica para as novelinhas, que saem 100% em vídeo
+    if tem and chave() and not nov and conta()!='pro':tem=False;diz(None,None,['cota de atores guardada para as novelinhas'],ja=True)
     if tem and chave():
         diz(58,'atores',['os atores entraram em cena'],ja=True);agentes.agente('cena','vez','gravando as tomadas com movimento e fala')
         try:
@@ -133,13 +154,15 @@ def principal(P):
                 mal={}
                 try:mal=agentes.cena(P)
                 except Exception as e:print('  diretor de cena:',type(e).__name__,e);agentes.agente('cena','ok',f'{n} de {t} cenas em vídeo de verdade')
-                if mal and not fim:agentes.agente('cena','volta',f'{len(mal)} tomada(s) para repetir');n,t,fim=filma(P,set(mal),mal);agentes.agente('cena','ok',f'{n} de {t} cenas em vídeo de verdade')
+                if mal and not fim and _tipo.get('c')=='pro':agentes.agente('cena','volta',f'{len(mal)} tomada(s) para repetir');n,t,fim=filma(P,set(mal),mal);agentes.agente('cena','ok',f'{n} de {t} cenas em vídeo de verdade')
             else:agentes.agente('cena','volta','a cota grátis de vídeo de hoje já acabou' if fim else 'o estúdio de vídeo não respondeu')
             if n<t:diz(None,None,[f'{t-n} cena(s) ficaram paradas'+(': a cota de vídeo de hoje acabou' if fim else '')],ja=True)
         except Exception as e:print('  tomadas:',type(e).__name__,e);agentes.agente('cena','volta','o estúdio de vídeo não respondeu')
-    if nov and not n:
+    if nov and _tipo.get('c')!='pro':(P/'vivo').mkdir(exist_ok=True);(P/'vivo/poupa.txt').write_text('1')
+    if nov and (not n or n<t):
         c=P/'vivo/cota.txt';h=re.search(r'in (\d+):(\d\d):\d\d',c.read_text()) if c.exists() else None
-        raise SemCota('A cota de vídeo de hoje acabou na Hugging Face. '+(f'Ela volta em {int(h[1])} h {h[2]} min.' if h else 'Ela volta em até 24 horas.')+' As imagens estão guardadas: depois é só continuar de onde parou.' if c.exists() else 'O estúdio de vídeo da Hugging Face falhou agora. As imagens estão guardadas: você pode continuar de onde parou.')
+        ja=f'{n} de {t} cenas já estão filmadas. ' if n else ''
+        raise SemCota(ja+'A cota de vídeo de hoje acabou na Hugging Face. '+(f'Ela volta em {int(h[1])} h {h[2]} min.' if h else 'Ela volta em até 24 horas.')+' Está tudo guardado: depois é só continuar de onde parou.' if c.exists() else ja+'O estúdio de vídeo da Hugging Face falhou agora. As imagens estão guardadas: você pode continuar de onde parou.')
     agentes.rh(P)
 if __name__=='__main__':
     try:principal(Path(sys.argv[1]))

@@ -50,6 +50,7 @@ def confere(j,nv,lg=False,tres=False):
     n=sum(len(o['texto'].split()) for o in out);nar=sum(o['quem']=='narrador' for o in out)
     if out and not MI<=n<=MA:er.append(f'o capítulo tem {n} palavras; use de {MI+10} a {MA-10}')
     NA=round(len(out)*.7) if dh and not tres else NA
+    if tres and len(out)==3 and [o['quem']=='narrador' for o in out]!=[False,True,False]:er.append('o quadro 2 é do narrador, com ação e sem ninguém falando; os quadros 1 e 3 são de personagens falando')
     if nar>NA:er.append(f'narrador demais ({nar}); a história anda pelos diálogos, no máximo {NA-1}')
     if sum(o['efeito']=='revelacao' for o in out)>(4 if lg else 2):er.append('poucos efeitos revelacao')
     if len([t for t in j.get('titulos',[]) if 10<=len(str(t))<=70])<3:er.append('dê 3 títulos de 15 a 60 letras')
@@ -68,10 +69,10 @@ Capítulos anteriores:
 {REGRA}
 {g.licoes()}
 COMO PRENDER
-- {'28 a 34 quadros, 300 a 430 palavras no total, 2 a 3 minutos, com 3 ou 4 cenas em lugares diferentes e uma virada em cada uma' if lg else 'Exatamente 3 quadros. Cada quadro é uma tomada contínua, sem corte, de 8 a 12 segundos, com 20 a 30 palavras de UMA pessoa falando com intensidade para alguém ali perto. Os três quadros têm lugares ou enquadramentos diferentes e, juntos, contam começo, virada e gancho. A primeira frase de cada quadro prende na hora' if tres else '9 a 11 quadros, 90 a 130 palavras no total, 35 a 50 segundos. Cada quadro é uma tomada filmada de 3 a 6 segundos, com ator de verdade se mexendo e falando'}.
+- {'28 a 34 quadros, 300 a 430 palavras no total, 2 a 3 minutos, com 3 ou 4 cenas em lugares diferentes e uma virada em cada uma' if lg else 'Exatamente 3 quadros. Cada quadro é uma tomada contínua, sem corte, de 7 a 10 segundos, com 18 a 26 palavras. Quadros 1 e 3: UMA pessoa do elenco falando com intensidade para alguém ali perto. Quadro 2: "quem" é narrador, ninguém fala na tela, e a imagem é a grande cena de ação da história, com movimento forte do começo ao fim (correr, cair, lutar, algo se quebrar ou despertar). Os três quadros têm lugares ou enquadramentos diferentes e, juntos, contam começo, virada e gancho. A primeira frase de cada quadro prende na hora' if tres else '9 a 11 quadros, 90 a 130 palavras no total, 35 a 50 segundos. Cada quadro é uma tomada filmada de 3 a 6 segundos, com ator de verdade se mexendo e falando'}.
 - Quadro 1: já no meio da briga ou da descoberta, em até 10 palavras. Nada de apresentação.
 - Logo depois: quem são, o que cada um quer, mostrado no conflito. Cada quadro muda alguma coisa: informação nova, reação ou virada.
-- Diálogo curto, brasileiro, com subtexto, humor e exagero de novela. Ninguém explica o que sente. {'O narrador conduz como quem conta a história para um amigo, com ritmo acelerado e suspense, em cerca de metade dos quadros. Os personagens falam nos momentos de confronto.' if dh and not tres else 'Sem narrador: só personagens falando.' if tres else 'Narrador em no máximo '+str(11 if lg else 3)+' quadros, sempre com ação física forte na tela.'}
+- Diálogo curto, brasileiro, com subtexto, humor e exagero de novela. Ninguém explica o que sente. {'O narrador conduz como quem conta a história para um amigo, com ritmo acelerado e suspense, em cerca de metade dos quadros. Os personagens falam nos momentos de confronto.' if dh and not tres else 'O narrador aparece só no quadro 2, com voz de suspense.' if tres else 'Narrador em no máximo '+str(11 if lg else 3)+' quadros, sempre com ação física forte na tela.'}
 - Uma virada no meio. Uma revelação maior nos dois últimos quadros, cortada na hora exata. O último quadro é uma fala ou som que abre uma pergunta, sem resposta.
 - Se for do capítulo 2 em diante, o quadro 1 retoma o gancho anterior sem resumo.
 CÂMERA
@@ -123,7 +124,7 @@ def monta(P):
         diz(10,None,[f"série: {nv['titulo']}",nv['sinopse']]+[f"{e['nome']}: {e['papel']}" for e in nv['elenco']],ja=True,titulo=nv['titulo'],falas=[['',nv['sinopse']]]+[[e['nome'],e['papel']] for e in nv['elenco']])
     lg=os.environ.get('LONGA')=='sim'
     if lg and ct!='pro':raise g.Erro('O episódio longo em vídeo falado precisa da conta PRO da Hugging Face. Na conta grátis, escolha o capítulo de 1 minuto.')
-    tres=ct!='pro';diz(None,None,['modo grátis: 3 tomadas longas' if tres else 'modo PRO: todas as cenas filmadas'],ja=True);n,j,out=capitulo(nv,ideia if sid else '',lg,tres);real=nv['universo'] in REAIS;diz(26,None,[f"{o['quem']}: {o['texto']}" for o in out],ja=True,titulo=f"{nv['titulo']} | Cap. {n}",falas=[['' if o['quem']=='narrador' else o['quem'],o['texto']] for o in out])
+    tres=ct!='pro';diz(None,None,['modo grátis: 3 tomadas longas, todas em vídeo' if tres else 'modo PRO: todas as cenas filmadas'],ja=True);n,j,out=capitulo(nv,ideia if sid else '',lg,tres);real=nv['universo'] in REAIS;diz(26,None,[f"{o['quem']}: {o['texto']}" for o in out],ja=True,titulo=f"{nv['titulo']} | Cap. {n}",falas=[['' if o['quem']=='narrador' else o['quem'],o['texto']] for o in out])
     vis=set();ult=len(out)-1;palco={};falas=[]
     el={e['nome']:e for e in nv['elenco']};novos=not nv['capitulos']
     for i,o in enumerate(out):

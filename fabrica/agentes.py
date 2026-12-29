@@ -130,7 +130,7 @@ JSON: {{"qualidade":0,"producao":0,"conteudo":0,"realismo":0,"laudo":"2 frases f
                 i=am[int(q['n'])-1]
                 if i in A:ru[i]=str(q.get('motivo'))[:180]
             except Exception:pass
-        if v or md>=8 or not ru or (P/'vivo/cota.txt').exists():break
+        if v or md>=8 or not ru or (P/'vivo/cota.txt').exists() or (P/'vivo/poupa.txt').exists():break
         agente('rh','volta',f'nota {md}: mandei repetir {len(ru)} tomada(s)',md)
         try:cena_viva.filma(P,set(ru),ru);A=json.loads(V.read_text())
         except Exception as e:print('  repetir:',type(e).__name__,e);break
