@@ -84,18 +84,25 @@ jobs:
           path: /tmp/short
           run-id: ${{ inputs.retoma }}
           github-token: ${{ github.token }}
+      - name: Vendo onde parou
+        id: volta
+        run: echo "et=$(cat /tmp/short/etapa.txt 2>/dev/null || echo ${{ inputs.retoma != '' && '4' || '0' }})" >> "$GITHUB_OUTPUT"
       - name: Analisando o assunto
-        if: inputs.retoma == ''
-        run: python3 fabrica/gerar.py assunto /tmp/short
+        id: e1
+        if: steps.volta.outputs.et < 1
+        run: python3 fabrica/gerar.py assunto /tmp/short && echo 1 > /tmp/short/etapa.txt
       - name: Escrevendo o roteiro
-        if: inputs.retoma == ''
-        run: python3 fabrica/gerar.py roteiro /tmp/short
+        id: e2
+        if: steps.volta.outputs.et < 2
+        run: python3 fabrica/gerar.py roteiro /tmp/short && echo 2 > /tmp/short/etapa.txt
       - name: Criando as imagens
-        if: inputs.retoma == ''
-        run: python3 fabrica/gerar.py imagens /tmp/short
+        id: e3
+        if: steps.volta.outputs.et < 3
+        run: python3 fabrica/gerar.py imagens /tmp/short && echo 3 > /tmp/short/etapa.txt
       - name: Revisando com a equipe
-        if: inputs.retoma == ''
-        run: python3 fabrica/agentes.py /tmp/short
+        id: e4
+        if: steps.volta.outputs.et < 4
+        run: python3 fabrica/agentes.py /tmp/short && echo 4 > /tmp/short/etapa.txt
       - name: Filmando com os atores
         id: atores
         run: python3 fabrica/cena_viva.py /tmp/short
@@ -104,7 +111,7 @@ jobs:
       - name: Entregando no site
         run: python3 fabrica/entregar.py /tmp/short botao
       - name: Guardando o trabalho
-        if: failure() && steps.atores.conclusion != 'skipped'
+        if: failure() && (steps.e2.conclusion == 'success' || steps.volta.outputs.et > 1)
         uses: actions/upload-artifact@v4
         with:
           name: trabalho
