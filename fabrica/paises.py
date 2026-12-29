@@ -9,5 +9,9 @@ P=[dict(zip(('iso','nome','cap','dif'),[x.replace('_',' ') for x in p.split()]))
 for p in P:p['dif']=int(p['dif'])
 # bandeiras quase iguais nunca aparecem juntas como opção
 IGUAIS=[{'ro','md'},{'id','mc','pl'},{'ie','it','hu','bg'},{'nl','lu','ru','fr'},{'no','is','dk','fi','se'},{'co','ec','ve'},{'si','sk','rs','hr','ru'},{'sv','ni','hn','gt','ar','uy'},{'au','nz','fj'},{'sn','cm','gh'},{'qa','bh'},{'iq','eg'},{'ae','kw','jo'},{'at','lv','pe','ca'},{'cl','cz','us'},{'jp','bd'},{'in','ie'}]
+_DO='Brasil,Reino Unido,Canadá,Japão,México,Uruguai,Chile,Peru,Paraguai,Egito,Marrocos,Quênia,Senegal,Catar,Irã,Iraque,Paquistão,Vietnã,Equador,Panamá,Nepal,Azerbaijão,Cazaquistão,Uzbequistão,Sri Lanka,Camboja,Laos,Butão,Kuwait,Bahrein,Líbano,Zimbábue,Haiti,Suriname,Fiji'.split(',')
+_DE='Portugal,Cuba,Gana,Angola,Moçambique,Cabo Verde,Bangladesh,Omã,Uganda,Ruanda,Botsuana,Madagascar,Maurício,Trinidad e Tobago,Honduras,El Salvador,Papua-Nova Guiné,Malta,Luxemburgo,Mônaco'.split(',')
+def de(n):
+    return {'Estados Unidos':'dos','Emirados Árabes Unidos':'dos','Países Baixos':'dos','Filipinas':'das'}.get(n) or ('do' if n in _DO else 'de' if n in _DE or n=='Camarões' else 'da')
 def parecido(a,b):return any(a in g and b in g for g in IGUAIS)
 def bandeira(iso):return 'data:image/svg+xml;base64,'+base64.b64encode((B/f'{iso}.svg').read_bytes()).decode()

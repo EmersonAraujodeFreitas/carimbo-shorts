@@ -1,0 +1,64 @@
+name: Teste dos jogos
+on:
+  push:
+    branches: [teste-jogos]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {t: quiz, u: gerais, l: sim}
+          - {t: quiz, u: animais, l: sim}
+          - {t: quiz, u: bandeiras, l: sim}
+          - {t: quiz, u: comida}
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TIPO: ${{ matrix.t }}
+      UNIVERSO: ${{ matrix.u }}
+      LONGA: ${{ matrix.l }}
+      AJUDA: ${{ matrix.a }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/kokoro
+            ~/.cache/figuras
+          key: fabrica-3
+      - run: |
+          pip install -q pillow kokoro-onnx soundfile playwright numpy gradio_client babel
+          [ -d ~/.cache/figuras/node_modules ] || npm i --silent --prefix ~/.cache/figuras @iconify-json/fluent-emoji-flat@1 flag-icons@7
+      - if: matrix.t == 'dados'
+        run: |
+          mkdir -p /tmp/s; cat > d.py <<'P'
+          import sys,os,json,random;sys.path.insert(0,'fabrica')
+          import gerar as g;sys.modules['gerar']=g;g.historico=lambda:[]
+          import jogo;from pathlib import Path;C={};f0=jogo.baixa_wb
+          jogo.baixa_wb=lambda c:C.setdefault(c,None) or C.update({c:f0(c)}) or C[c]
+          for i in jogo.IND:
+              for r in jogo.REG:
+                  P=Path('/tmp/p');P.mkdir(exist_ok=True)
+                  try:jogo.corrida(P,i+'-'+r,'');print('OK',i,r,[x['texto'] for x in json.loads((P/'roteiro.json').read_text())['falas']])
+                  except BaseException as e:print('FALHOU',i,r,type(e).__name__,e)
+          P
+          python3 d.py 2>&1 | tee /tmp/s/log.txt
+      - if: matrix.t != 'dados'
+        run: |
+          mkdir -p /tmp/s /tmp/w; { playwright install chromium >/dev/null; sudo env PATH=$PATH playwright install-deps chromium >/dev/null; which ffmpeg || { sudo apt-get update -qq; sudo apt-get install -yqq ffmpeg >/dev/null; }; } 2>&1 | tail -2
+          { date; for e in assunto roteiro imagens; do python3 fabrica/gerar.py $e /tmp/w || exit 1; done; date; python3 fabrica/agentes.py /tmp/w; date; python3 fabrica/cena_viva.py /tmp/w; python3 fabrica/filmar.py /tmp/w; date; } 2>&1 | tee /tmp/s/log.txt || true
+          cp /tmp/w/{roteiro,ficha,tempo}.json /tmp/w/trailer.mp4 /tmp/s/ || true
+          ffmpeg -v error -y -ss 21 -t 10 -i /tmp/w/video.mp4 -an -vf scale=768:-2,fps=30 -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart /tmp/s/demo.mp4 || true
+          ffmpeg -v error -y -ss 24 -i /tmp/w/video.mp4 -frames:v 1 -vf scale=768:-2 -q:v 5 /tmp/s/demo.jpg || true
+          ffmpeg -v error -y -i /tmp/w/video.mp4 -vf "fps=1/16,scale=320:-2,tile=7x8" -frames:v 1 /tmp/s/f.jpg || true
+      - if: always()
+        run: |
+          ls -la /tmp/w/video.mp4 >> /tmp/s/log.txt; cd /tmp/s; git init -qb saida-${{ matrix.t }}-${{ matrix.u }}x; git add -A; git -c user.name=t -c user.email=t@t commit -qm t
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/teste-saida-${{ matrix.t }}-${{ matrix.u }}x

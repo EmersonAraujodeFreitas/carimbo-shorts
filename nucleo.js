@@ -13,7 +13,7 @@ const CATYT={geral:'24',fofoca:'24',politica:'25',futebol:'17',humor:'23',curios
 const nomeC=c=>c.out?.pagina?.titulos?.[0]||c.tema.titulo,fase=c=>c.pub?(c.pub.quando&&Date.parse(c.pub.quando)>Date.now()?'agendado':'publicado'):'pronto',util=c=>c.filme||c.pub||arqs[c.id];
 const dia=t=>new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'}),hora=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),quando=t=>`${dia(t)} às ${hora(t)}`;
 const local=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
-const canal=()=>({nome:ls.g('carimbo:nomecanal')||'Informações Gerais'}),curto=n=>new Intl.NumberFormat('pt-BR',{notation:'compact',maximumFractionDigits:1}).format(n||0);
+const canal=()=>({nome:ls.g('carimbo:nomecanal')||'CarimbooN'}),curto=n=>new Intl.NumberFormat('pt-BR',{notation:'compact',maximumFractionDigits:1}).format(n||0);
 const copia=(f,n)=>{const b=h('button',{type:'button',on:{click:async()=>{try{await navigator.clipboard.writeText(f());b.textContent='Copiado'}catch{b.textContent='Não deu para copiar'}setTimeout(()=>b.textContent=n,1800)}}},n);return b};
 const monta=tema=>({id:'s'+Date.now().toString(36)+Math.floor(Math.random()*999).toString(36),v:2,tema,out:{},aprov:{},criado:Date.now()});
 const pagLimpa=p=>{const T=(v,n)=>String(v??'').replace(/[<>]/g,'').slice(0,n),L=(v,n,m)=>(Array.isArray(v)?v:[]).slice(0,m).map(x=>T(x,n));return{titulos:L(p?.titulos,100,3),descricao:T(p?.descricao,4500),hashtags:L(p?.hashtags,40,8),busca:L(p?.busca,60,10)}};

@@ -87,7 +87,7 @@ for c in cenas[1:]:poe(fx,sopro(),c['ini']-.1,.16 if R.get('corte') else .42)
 for e in R.get('efeitos',[]):
     c=next(c for c in cenas if c['id']==e['cena']);fs=[f for f in falas if c['ini']-.01<=f['ini']<c['fim']];b0=fs[e['fala']]['ini'] if 'fala' in e and e['fala']<len(fs) else fs[e['fim']]['fim'] if 'fim' in e and e['fim']<len(fs) else c['ini'];poe(fx,SONS[e['som']](),b0+e['em'],e.get('vol',.5))
 env=np.convolve(np.abs(v),np.ones(2400)/2400,'same');duck=1-.62*np.clip(env/.05,0,1);duck=np.convolve(duck,np.ones(3000)/3000,'same')
-mus=m[:N]*duck*(.62 if R.get('trilha')=='drama' else .30);mus[-int(.25*SR):]*=np.linspace(1,.4,int(.25*SR));mixd=v*1.15+mus+fx[:N]*.55;mixd=np.tanh(mixd*1.1)*.9
+mus=m[:N]*duck*(.62 if R.get('trilha')=='drama' else R.get('volume',.30));mus[-int(.25*SR):]*=np.linspace(1,.4,int(.25*SR));mixd=v*1.15+mus+fx[:N]*.55;mixd=np.tanh(mixd*1.1)*.9
 with wave.open(str(P/'som.wav'),'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((mixd*32000).astype('<i2').tobytes())
 # ---- imagem ----
 fonte=lambda n,fam,p:f"@font-face{{font-family:'{fam}';font-weight:{p};src:url(data:font/woff2;base64,{base64.b64encode((AQUI/'fontes'/n).read_bytes()).decode()})}}"
@@ -116,7 +116,7 @@ with sync_playwright() as p:
     if ENS:
         for c in cenas:(P/f"e_{c['id']}.jpg").write_bytes(foto(c['ini']+(c['fim']-c['ini'])*.62,.85))
         print('ensaio',len(cenas),er);nav.close();sys.exit()
-    ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-i',str(P/'som.wav'),'-af','loudnorm=I=-14:TP=-1.5:LRA=9','-ar','48000','-c:v','libx264','-preset','medium','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart','-shortest',str(P/'video.mp4')],stdin=subprocess.PIPE)
+    ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-i',str(P/'som.wav'),'-af','loudnorm=I=-14:TP=-1.5:LRA=9','-ar','48000','-c:v','libx264','-preset','medium',*(['-crf','23','-maxrate',f'{int(min(2500,88e6*8/dur/1000-100))}k','-bufsize','6M'] if R.get('leve') else ['-crf','20']),'-pix_fmt','yuv420p','-c:a','aac','-b:a','96k' if R.get('leve') else '160k','-movflags','+faststart','-shortest',str(P/'video.mp4')],stdin=subprocess.PIPE)
     z=time.time()
 # trailer: um pedacinho de cada uma das primeiras cenas, pequeno e com som, para o site mostrar antes do fim
     try:
