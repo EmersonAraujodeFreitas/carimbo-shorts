@@ -1,0 +1,80 @@
+Tue Dec 29 22:44:40 UTC 2026
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  jogo: Quiz 1: 100 perguntas de bandeiras 202 falas
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+Tue Dec 29 22:44:41 UTC 2026
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+[0;93m2026-12-29 22:44:42.274383104 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+ensaio 102 []
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+Tue Dec 29 22:47:01 UTC 2026
+  andamento: CalledProcessError
+  IA: gemini-3.5-flash-lite 14s
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+-rw-r--r-- 1 runner runner 42205232 Dec 29 22:56 /tmp/w/video.mp4
