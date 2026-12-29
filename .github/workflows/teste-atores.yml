@@ -10,7 +10,9 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: |
+      - env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
           pip install -q --break-system-packages gradio_client pillow numpy 2>&1 | tail -1
           python3 t.py
       - if: always()
