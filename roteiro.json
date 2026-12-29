@@ -1,0 +1,267 @@
+{
+ "titulo": "Quiz 1: Desafio de Emojis Brasil",
+ "cat": "curiosidades",
+ "jogo": true,
+ "vozreserva": true,
+ "velocidade": 1.14,
+ "elenco": {
+  "narrador": {
+   "tipo": "narrador",
+   "voz": "Sadaltager",
+   "jeito": "como apresentador de programa de perguntas, animado, rápido e simpático"
+  }
+ },
+ "bpm": 116,
+ "tons": [
+  55,
+  65.4,
+  73.42,
+  49
+ ],
+ "melodia": [
+  4,
+  6,
+  8,
+  6,
+  7.13,
+  6,
+  4.76,
+  4
+ ],
+ "semente": 1673,
+ "cores": [
+  "#7a1fa2",
+  "#ffd72e",
+  "#29e0c4"
+ ],
+ "destaque": "#ffd72e",
+ "legendaY": 1560,
+ "semLegenda": [
+  "abre",
+  "fim",
+  "q0",
+  "q1",
+  "q2",
+  "q3",
+  "q4"
+ ],
+ "capa": {
+  "cena": "q0",
+  "em": 1.6
+ },
+ "falas": [
+  {
+   "cena": "abre",
+   "texto": "Descubra a resposta só pelos emojis.",
+   "pausa": 0.25
+  },
+  {
+   "cena": "q0",
+   "texto": "Que comida brasileira é essa?",
+   "pausa": 3.15
+  },
+  {
+   "cena": "q0",
+   "texto": "Pão de Queijo. Mineiro e amado no Brasil.",
+   "pausa": 0.55
+  },
+  {
+   "cena": "q1",
+   "texto": "Qual é o filme de animação?",
+   "pausa": 3.15
+  },
+  {
+   "cena": "q1",
+   "texto": "Up: Altas Aventuras. A casa voa com balões.",
+   "pausa": 0.55
+  },
+  {
+   "cena": "q2",
+   "texto": "Qual é a expressão brasileira?",
+   "pausa": 3.15
+  },
+  {
+   "cena": "q2",
+   "texto": "Leite derramado. Não adianta chorar por isso.",
+   "pausa": 0.55
+  },
+  {
+   "cena": "q3",
+   "texto": "Qual é esse filme famoso?",
+   "pausa": 3.15
+  },
+  {
+   "cena": "q3",
+   "texto": "Titanic. O navio atingiu um iceberg.",
+   "pausa": 0.55
+  },
+  {
+   "cena": "q4",
+   "texto": "Que prato típico é este?",
+   "pausa": 3.15
+  },
+  {
+   "cena": "q4",
+   "texto": "Feijoada. Prato nacional com feijão preto.",
+   "pausa": 0.55
+  },
+  {
+   "cena": "fim",
+   "texto": "Acertou quantas? Comenta e desafia um amigo."
+  }
+ ],
+ "efeitos": [
+  {
+   "cena": "abre",
+   "som": "tcham",
+   "em": 0.1,
+   "vol": 0.35
+  },
+  {
+   "cena": "q0",
+   "som": "tique",
+   "fala": 1,
+   "em": -3,
+   "vol": 0.5
+  },
+  {
+   "cena": "q0",
+   "som": "tique",
+   "fala": 1,
+   "em": -2,
+   "vol": 0.5
+  },
+  {
+   "cena": "q0",
+   "som": "tique",
+   "fala": 1,
+   "em": -1,
+   "vol": 0.5
+  },
+  {
+   "cena": "q0",
+   "som": "acerto",
+   "fala": 1,
+   "em": -0.02,
+   "vol": 0.6
+  },
+  {
+   "cena": "q1",
+   "som": "tique",
+   "fala": 1,
+   "em": -3,
+   "vol": 0.5
+  },
+  {
+   "cena": "q1",
+   "som": "tique",
+   "fala": 1,
+   "em": -2,
+   "vol": 0.5
+  },
+  {
+   "cena": "q1",
+   "som": "tique",
+   "fala": 1,
+   "em": -1,
+   "vol": 0.5
+  },
+  {
+   "cena": "q1",
+   "som": "acerto",
+   "fala": 1,
+   "em": -0.02,
+   "vol": 0.6
+  },
+  {
+   "cena": "q2",
+   "som": "tique",
+   "fala": 1,
+   "em": -3,
+   "vol": 0.5
+  },
+  {
+   "cena": "q2",
+   "som": "tique",
+   "fala": 1,
+   "em": -2,
+   "vol": 0.5
+  },
+  {
+   "cena": "q2",
+   "som": "tique",
+   "fala": 1,
+   "em": -1,
+   "vol": 0.5
+  },
+  {
+   "cena": "q2",
+   "som": "acerto",
+   "fala": 1,
+   "em": -0.02,
+   "vol": 0.6
+  },
+  {
+   "cena": "q3",
+   "som": "tique",
+   "fala": 1,
+   "em": -3,
+   "vol": 0.5
+  },
+  {
+   "cena": "q3",
+   "som": "tique",
+   "fala": 1,
+   "em": -2,
+   "vol": 0.5
+  },
+  {
+   "cena": "q3",
+   "som": "tique",
+   "fala": 1,
+   "em": -1,
+   "vol": 0.5
+  },
+  {
+   "cena": "q3",
+   "som": "acerto",
+   "fala": 1,
+   "em": -0.02,
+   "vol": 0.6
+  },
+  {
+   "cena": "q4",
+   "som": "tique",
+   "fala": 1,
+   "em": -3,
+   "vol": 0.5
+  },
+  {
+   "cena": "q4",
+   "som": "tique",
+   "fala": 1,
+   "em": -2,
+   "vol": 0.5
+  },
+  {
+   "cena": "q4",
+   "som": "tique",
+   "fala": 1,
+   "em": -1,
+   "vol": 0.5
+  },
+  {
+   "cena": "q4",
+   "som": "acerto",
+   "fala": 1,
+   "em": -0.02,
+   "vol": 0.6
+  },
+  {
+   "cena": "fim",
+   "som": "tcham",
+   "em": 0.05,
+   "vol": 0.4
+  }
+ ]
+}

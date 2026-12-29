@@ -1,0 +1,91 @@
+{
+ "tema": {
+  "titulo": "Quiz 1: Desafio de Emojis Brasil",
+  "cat": "curiosidades",
+  "tipo": "quiz"
+ },
+ "porque": "Quiz prende até o fim e gera comentário. Tema: Desafio de Emojis Brasil.",
+ "pagina": {
+  "titulos": [
+   "Você decifra estes 5 desafios de emojis?",
+   "Quiz de emojis: a última é difícil",
+   "Adivinhe só pelos EMOJIS: quantos você acerta?"
+  ],
+  "descricao": "Quiz de desafio de emojis brasil com 5 perguntas e 3 segundos para responder cada uma. Conte nos comentários quantas você acertou e marque um amigo para tentar também.",
+  "hashtags": [
+   "#quiz",
+   "#desafio",
+   "#emojis",
+   "#curiosidades",
+   "#shorts"
+  ],
+  "busca": [
+   "quiz",
+   "quiz de desafio de emojis brasil",
+   "teste de conhecimento",
+   "desafio",
+   "perguntas e respostas",
+   "quiz brasil"
+  ]
+ },
+ "comercial": {
+  "fixado": "Quantas você acertou de 5? Seja sincero.",
+  "respostas": [
+   {
+    "cliente": "Acertei todas",
+    "resposta": "Muito bom! Qual tema você quer no próximo quiz?"
+   },
+   {
+    "cliente": "Errei a última",
+    "resposta": "Ela era a mais difícil mesmo. Que prato típico é este? Feijoada. Prato nacional com feijão preto."
+   }
+  ],
+  "autorizacao": "Este vídeo é todo original. Não precisa de autorização."
+ },
+ "espiao": {
+  "fatos": [
+   {
+    "fato": "Que comida brasileira é essa? Pão de Queijo. Mineiro e amado no Brasil.",
+    "fonte": "conferida por 2 robôs",
+    "url": ""
+   },
+   {
+    "fato": "Qual é o filme de animação? Up: Altas Aventuras. A casa voa com balões.",
+    "fonte": "conferida por 2 robôs",
+    "url": ""
+   },
+   {
+    "fato": "Qual é a expressão brasileira? Leite derramado. Não adianta chorar por isso.",
+    "fonte": "conferida por 2 robôs",
+    "url": ""
+   },
+   {
+    "fato": "Qual é esse filme famoso? Titanic. O navio atingiu um iceberg.",
+    "fonte": "conferida por 2 robôs",
+    "url": ""
+   },
+   {
+    "fato": "Que prato típico é este? Feijoada. Prato nacional com feijão preto.",
+    "fonte": "conferida por 2 robôs",
+    "url": ""
+   }
+  ],
+  "ja_fizeram": [],
+  "brecha": "Quiz prende até o fim e gera comentário. Tema: Desafio de Emojis Brasil.",
+  "cuidado": "Assista antes de programar."
+ },
+ "rh": {
+  "notas": {
+   "qualidade": 9.0,
+   "producao": 8.0,
+   "conteudo": 9.0,
+   "realismo": 10
+  },
+  "media": 9.0,
+  "laudo": "O acabamento visual está limpo, com ótima legibilidade e excelente nível de engajamento. Falta apenas ajustar o espaçamento de alguns textos para evitar sobreposição.",
+  "aprovado": true,
+  "voltas": 0,
+  "vivas": 0,
+  "cenas": 0
+ }
+}

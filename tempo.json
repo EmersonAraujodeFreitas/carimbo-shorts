@@ -1,0 +1,447 @@
+{
+ "falas": [
+  {
+   "ini": 0.12,
+   "fim": 2.286791666666667,
+   "palavras": [
+    {
+     "t": "Descubra",
+     "ini": 0.12
+    },
+    {
+     "t": "a",
+     "ini": 0.613
+    },
+    {
+     "t": "resposta",
+     "ini": 0.746
+    },
+    {
+     "t": "só",
+     "ini": 1.239
+    },
+    {
+     "t": "pelos",
+     "ini": 1.424
+    },
+    {
+     "t": "emojis",
+     "ini": 1.763
+    }
+   ],
+   "texto": "Descubra a resposta só pelos emojis."
+  },
+  {
+   "ini": 2.536791666666667,
+   "fim": 4.326583333333334,
+   "palavras": [
+    {
+     "t": "Que",
+     "ini": 2.537
+    },
+    {
+     "t": "comida",
+     "ini": 2.775
+    },
+    {
+     "t": "brasileira",
+     "ini": 3.168
+    },
+    {
+     "t": "é",
+     "ini": 3.768
+    },
+    {
+     "t": "essa?",
+     "ini": 3.902
+    }
+   ],
+   "texto": "Que comida brasileira é essa?"
+  },
+  {
+   "ini": 7.476583333333333,
+   "fim": 9.613916666666666,
+   "palavras": [
+    {
+     "t": "Pão",
+     "ini": 7.477
+    },
+    {
+     "t": "de",
+     "ini": 7.673
+    },
+    {
+     "t": "Queijo",
+     "ini": 7.827
+    },
+    {
+     "t": "Mineiro",
+     "ini": 8.263
+    },
+    {
+     "t": "e",
+     "ini": 8.631
+    },
+    {
+     "t": "amado",
+     "ini": 8.742
+    },
+    {
+     "t": "no",
+     "ini": 9.024
+    },
+    {
+     "t": "Brasil",
+     "ini": 9.178
+    }
+   ],
+   "texto": "Pão de Queijo. Mineiro e amado no Brasil."
+  },
+  {
+   "ini": 10.163916666666665,
+   "fim": 11.737333333333332,
+   "palavras": [
+    {
+     "t": "Qual",
+     "ini": 10.164
+    },
+    {
+     "t": "é",
+     "ini": 10.429
+    },
+    {
+     "t": "o",
+     "ini": 10.553
+    },
+    {
+     "t": "filme",
+     "ini": 10.676
+    },
+    {
+     "t": "de",
+     "ini": 10.989
+    },
+    {
+     "t": "animação?",
+     "ini": 11.159
+    }
+   ],
+   "texto": "Qual é o filme de animação?"
+  },
+  {
+   "ini": 14.887333333333332,
+   "fim": 17.528708333333334,
+   "palavras": [
+    {
+     "t": "Up",
+     "ini": 14.887
+    },
+    {
+     "t": "Altas",
+     "ini": 15.193
+    },
+    {
+     "t": "Aventuras",
+     "ini": 15.518
+    },
+    {
+     "t": "A",
+     "ini": 16.169
+    },
+    {
+     "t": "casa",
+     "ini": 16.297
+    },
+    {
+     "t": "voa",
+     "ini": 16.573
+    },
+    {
+     "t": "com",
+     "ini": 16.799
+    },
+    {
+     "t": "balões",
+     "ini": 17.026
+    }
+   ],
+   "texto": "Up: Altas Aventuras. A casa voa com balões."
+  },
+  {
+   "ini": 18.07870833333333,
+   "fim": 19.747249999999998,
+   "palavras": [
+    {
+     "t": "Qual",
+     "ini": 18.079
+    },
+    {
+     "t": "é",
+     "ini": 18.341
+    },
+    {
+     "t": "a",
+     "ini": 18.463
+    },
+    {
+     "t": "expressão",
+     "ini": 18.585
+    },
+    {
+     "t": "brasileira?",
+     "ini": 19.082
+    }
+   ],
+   "texto": "Qual é a expressão brasileira?"
+  },
+  {
+   "ini": 22.89725,
+   "fim": 25.428916666666666,
+   "palavras": [
+    {
+     "t": "Leite",
+     "ini": 22.897
+    },
+    {
+     "t": "derramado",
+     "ini": 23.21
+    },
+    {
+     "t": "Não",
+     "ini": 23.836
+    },
+    {
+     "t": "adianta",
+     "ini": 24.054
+    },
+    {
+     "t": "chorar",
+     "ini": 24.462
+    },
+    {
+     "t": "por",
+     "ini": 24.822
+    },
+    {
+     "t": "isso",
+     "ini": 25.04
+    }
+   ],
+   "texto": "Leite derramado. Não adianta chorar por isso."
+  },
+  {
+   "ini": 25.978916666666667,
+   "fim": 27.489583333333332,
+   "palavras": [
+    {
+     "t": "Qual",
+     "ini": 25.979
+    },
+    {
+     "t": "é",
+     "ini": 26.255
+    },
+    {
+     "t": "esse",
+     "ini": 26.384
+    },
+    {
+     "t": "filme",
+     "ini": 26.66
+    },
+    {
+     "t": "famoso?",
+     "ini": 26.986
+    }
+   ],
+   "texto": "Qual é esse filme famoso?"
+  },
+  {
+   "ini": 30.639583333333334,
+   "fim": 32.840833333333336,
+   "palavras": [
+    {
+     "t": "Titanic",
+     "ini": 30.64
+    },
+    {
+     "t": "O",
+     "ini": 31.202
+    },
+    {
+     "t": "navio",
+     "ini": 31.333
+    },
+    {
+     "t": "atingiu",
+     "ini": 31.665
+    },
+    {
+     "t": "um",
+     "ini": 32.097
+    },
+    {
+     "t": "iceberg",
+     "ini": 32.278
+    }
+   ],
+   "texto": "Titanic. O navio atingiu um iceberg."
+  },
+  {
+   "ini": 33.39083333333333,
+   "fim": 34.929291666666664,
+   "palavras": [
+    {
+     "t": "Que",
+     "ini": 33.391
+    },
+    {
+     "t": "prato",
+     "ini": 33.63
+    },
+    {
+     "t": "típico",
+     "ini": 33.973
+    },
+    {
+     "t": "é",
+     "ini": 34.368
+    },
+    {
+     "t": "este?",
+     "ini": 34.503
+    }
+   ],
+   "texto": "Que prato típico é este?"
+  },
+  {
+   "ini": 38.07929166666666,
+   "fim": 40.43537499999999,
+   "palavras": [
+    {
+     "t": "Feijoada",
+     "ini": 38.079
+    },
+    {
+     "t": "Prato",
+     "ini": 38.656
+    },
+    {
+     "t": "nacional",
+     "ini": 38.969
+    },
+    {
+     "t": "com",
+     "ini": 39.423
+    },
+    {
+     "t": "feijão",
+     "ini": 39.641
+    },
+    {
+     "t": "preto",
+     "ini": 40.0
+    }
+   ],
+   "texto": "Feijoada. Prato nacional com feijão preto."
+  },
+  {
+   "ini": 40.985375,
+   "fim": 43.45733333333333,
+   "palavras": [
+    {
+     "t": "Acertou",
+     "ini": 40.985
+    },
+    {
+     "t": "quantas?",
+     "ini": 41.391
+    },
+    {
+     "t": "Comenta",
+     "ini": 41.919
+    },
+    {
+     "t": "e",
+     "ini": 42.325
+    },
+    {
+     "t": "desafia",
+     "ini": 42.448
+    },
+    {
+     "t": "um",
+     "ini": 42.853
+    },
+    {
+     "t": "amigo",
+     "ini": 43.023
+    }
+   ],
+   "texto": "Acertou quantas? Comenta e desafia um amigo."
+  }
+ ],
+ "cenas": [
+  {
+   "id": "abre",
+   "ini": 0,
+   "tremor": 0,
+   "fim": 2.4767916666666667
+  },
+  {
+   "id": "q0",
+   "ini": 2.4767916666666667,
+   "tremor": 0,
+   "fim": 10.103916666666665
+  },
+  {
+   "id": "q1",
+   "ini": 10.103916666666665,
+   "tremor": 0,
+   "fim": 18.018708333333333
+  },
+  {
+   "id": "q2",
+   "ini": 18.018708333333333,
+   "tremor": 0,
+   "fim": 25.918916666666668
+  },
+  {
+   "id": "q3",
+   "ini": 25.918916666666668,
+   "tremor": 0,
+   "fim": 33.33083333333333
+  },
+  {
+   "id": "q4",
+   "ini": 33.33083333333333,
+   "tremor": 0,
+   "fim": 40.925374999999995
+  },
+  {
+   "id": "fim",
+   "ini": 40.925374999999995,
+   "tremor": 0,
+   "fim": 43.75
+  }
+ ],
+ "dur": 43.75,
+ "cores": [
+  "#7a1fa2",
+  "#ffd72e",
+  "#29e0c4"
+ ],
+ "destaque": "#ffd72e",
+ "legendaY": 1560,
+ "corte": false,
+ "selo": "",
+ "semLegenda": [
+  "abre",
+  "fim",
+  "q0",
+  "q1",
+  "q2",
+  "q3",
+  "q4"
+ ]
+}
