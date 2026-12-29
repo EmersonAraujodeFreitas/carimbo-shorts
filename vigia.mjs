@@ -40,7 +40,7 @@ export function licoes(vs, radar, agora = Date.now()) {
 async function cota() {
   const c = (await readFile('/tmp/ia.cod', 'utf8').catch(() => '')).trim(), t = await readFile('/tmp/ia.json', 'utf8').catch(() => '');
   const e = c === '200' ? 'ok' : /4006|3036|daily free allocation/.test(t) ? 'fim' : 'erro';
-  console.log(`cota de imagens: ${e} (${c})`); return { e, em: Date.now() };
+  console.log(`cota de imagens: ${e} (${c}) ${e === "erro" ? t.slice(0, 200) : ""}`); return { e, em: Date.now() };
 }
 export async function rodar({ chave, f = fetch, agora = Date.now(), antigo = {}, radar = {}, fila = [], semente = '' }) {
   const api = async (rota, p) => { const r = await f('https://www.googleapis.com/youtube/v3/' + rota + '?' + new URLSearchParams(p), { headers: { 'X-Goog-Api-Key': chave } }), j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(`${rota}: ${j.error?.errors?.[0]?.reason || r.status}`); return j; };
