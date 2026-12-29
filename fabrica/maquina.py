@@ -10,8 +10,8 @@ with ThreadPoolExecutor(4) as ex:list(ex.map(lambda x:subprocess.run(['curl','-f
 (M/'sd').chmod(0o755);print(b,next((l.split(':')[1] for l in cpu.splitlines() if 'model name' in l),''),f'preparo {time.time()-t:.0f}s',flush=True)
 c=[str(M/'sd'),'--diffusion-model',str(M/'d.gguf'),'--vae',str(M/'v.safetensors'),'--llm',str(M/'t.gguf'),'--cfg-scale','1.0','--steps',str(int(p.get('passos',4))),'--sampling-method','euler','--diffusion-fa','-t',str(os.cpu_count()),'-W',str(int(p['w'])),'-H',str(int(p['h'])),'-s',str(int(p['seed'])),'-p',str(p['prompt']),'-o',str(M/'i.png')]
 for n,r in enumerate(p.get('refs',[])[:3]):f=M/f'r{n}.jpg';f.write_bytes(base64.b64decode(r));c+=['-r',str(f)]
-if p.get('refs'):c.append('--disable-auto-resize-ref-image')
-t=time.time();r=subprocess.run(c,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,errors='replace');print('\n'.join(r.stdout.splitlines()[-14:]));print(f'imagem em {time.time()-t:.0f}s, saída {r.returncode}')
-if (M/'i.png').exists():
-    subprocess.run(['ffmpeg','-v','error','-y','-i',str(M/'i.png'),'-q:v','2',str(O/'i.jpg')]).returncode and (O/'i.png').write_bytes((M/'i.png').read_bytes())
+aj=subprocess.run([str(M/'sd'),'--help'],capture_output=True,text=True).stdout;print('\n'.join(l for l in aj.splitlines() if 'ref' in l.lower())[:1500])
+if p.get('refs'):c+=next(([f] for f in('--disable-auto-resize-ref-image','--no-auto-resize-ref-image') if f in aj),[])
+t=time.time();r=subprocess.run(c,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,errors='replace');print('\n'.join(r.stdout.splitlines()[-12:]));print(f'imagem em {time.time()-t:.0f}s, saída {r.returncode}')
+if (M/'i.png').exists():(O/'i.png').write_bytes((M/'i.png').read_bytes())
 else:(O/'erro.txt').write_text('o motor não devolveu imagem')
