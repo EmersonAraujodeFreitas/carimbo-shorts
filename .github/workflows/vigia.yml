@@ -28,7 +28,7 @@ jobs:
           git fetch -q --depth 1 origin dados && git show FETCH_HEAD:canal.json > /tmp/dados/canal.json || rm -f /tmp/dados/canal.json
           git fetch -q --depth 1 origin videos && git show FETCH_HEAD:fila.json > /tmp/fila.json || rm -f /tmp/fila.json
           # pergunta minúscula, só para saber se a cota grátis da Cloudflare está liberada
-          curl -s -m 30 -o /tmp/ia.json -w '%{http_code}' -H "Authorization: Bearer $CF" -H 'Content-Type: application/json' -d '{"prompt":"oi","max_tokens":2}' "https://api.cloudflare.com/client/v4/accounts/$CONTA/ai/run/@cf/meta/llama-3.2-1b-instruct" > /tmp/ia.cod || true
+          python3 fabrica/cota.py || true
           node vigia.mjs
       - name: Guardando
         env:
