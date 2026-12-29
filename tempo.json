@@ -1,0 +1,424 @@
+{
+ "falas": [
+  {
+   "ini": 0.12,
+   "fim": 2.1835,
+   "palavras": [
+    {
+     "t": "Isso",
+     "ini": 0.12
+    },
+    {
+     "t": "ou",
+     "ini": 0.384
+    },
+    {
+     "t": "aquilo?",
+     "ini": 0.553
+    },
+    {
+     "t": "Responda",
+     "ini": 1.034
+    },
+    {
+     "t": "sem",
+     "ini": 1.486
+    },
+    {
+     "t": "pensar",
+     "ini": 1.703
+    }
+   ],
+   "texto": "Isso ou aquilo? Responda sem pensar."
+  },
+  {
+   "ini": 2.4335,
+   "fim": 3.9659166666666668,
+   "palavras": [
+    {
+     "t": "Arroz",
+     "ini": 2.433
+    },
+    {
+     "t": "por",
+     "ini": 2.764
+    },
+    {
+     "t": "cima",
+     "ini": 2.994
+    },
+    {
+     "t": "do",
+     "ini": 3.275
+    },
+    {
+     "t": "feijão",
+     "ini": 3.455
+    }
+   ],
+   "texto": "Arroz por cima do feijão..."
+  },
+  {
+   "ini": 4.1459166666666665,
+   "fim": 5.8955,
+   "palavras": [
+    {
+     "t": "ou",
+     "ini": 4.146
+    },
+    {
+     "t": "feijão",
+     "ini": 4.33
+    },
+    {
+     "t": "por",
+     "ini": 4.719
+    },
+    {
+     "t": "cima",
+     "ini": 4.954
+    },
+    {
+     "t": "do",
+     "ini": 5.241
+    },
+    {
+     "t": "arroz?",
+     "ini": 5.425
+    }
+   ],
+   "texto": "ou feijão por cima do arroz?"
+  },
+  {
+   "ini": 8.5955,
+   "fim": 10.092625,
+   "palavras": [
+    {
+     "t": "Coxinha",
+     "ini": 8.595
+    },
+    {
+     "t": "com",
+     "ini": 9.102
+    },
+    {
+     "t": "catupiry",
+     "ini": 9.374
+    }
+   ],
+   "texto": "Coxinha com catupiry..."
+  },
+  {
+   "ini": 10.272625,
+   "fim": 11.862083333333333,
+   "palavras": [
+    {
+     "t": "ou",
+     "ini": 10.273
+    },
+    {
+     "t": "pão",
+     "ini": 10.448
+    },
+    {
+     "t": "de",
+     "ini": 10.672
+    },
+    {
+     "t": "queijo",
+     "ini": 10.848
+    },
+    {
+     "t": "quentinho?",
+     "ini": 11.218
+    }
+   ],
+   "texto": "ou pão de queijo quentinho?"
+  },
+  {
+   "ini": 14.562083333333334,
+   "fim": 15.794333333333334,
+   "palavras": [
+    {
+     "t": "Pizza",
+     "ini": 14.562
+    },
+    {
+     "t": "com",
+     "ini": 14.925
+    },
+    {
+     "t": "ketchup",
+     "ini": 15.178
+    }
+   ],
+   "texto": "Pizza com ketchup..."
+  },
+  {
+   "ini": 15.974333333333334,
+   "fim": 17.450125,
+   "palavras": [
+    {
+     "t": "ou",
+     "ini": 15.974
+    },
+    {
+     "t": "pizza",
+     "ini": 16.171
+    },
+    {
+     "t": "com",
+     "ini": 16.532
+    },
+    {
+     "t": "maionese?",
+     "ini": 16.783
+    }
+   ],
+   "texto": "ou pizza com maionese?"
+  },
+  {
+   "ini": 20.150125000000003,
+   "fim": 21.534125000000003,
+   "palavras": [
+    {
+     "t": "Chocolate",
+     "ini": 20.15
+    },
+    {
+     "t": "ao",
+     "ini": 20.777
+    },
+    {
+     "t": "leite",
+     "ini": 20.99
+    }
+   ],
+   "texto": "Chocolate ao leite..."
+  },
+  {
+   "ini": 21.714125000000003,
+   "fim": 23.09779166666667,
+   "palavras": [
+    {
+     "t": "ou",
+     "ini": 21.714
+    },
+    {
+     "t": "chocolate",
+     "ini": 21.918
+    },
+    {
+     "t": "branco?",
+     "ini": 22.519
+    }
+   ],
+   "texto": "ou chocolate branco?"
+  },
+  {
+   "ini": 25.79779166666667,
+   "fim": 27.293208333333336,
+   "palavras": [
+    {
+     "t": "Batata",
+     "ini": 25.798
+    },
+    {
+     "t": "frita",
+     "ini": 26.264
+    },
+    {
+     "t": "murcha",
+     "ini": 26.668
+    }
+   ],
+   "texto": "Batata frita murcha..."
+  },
+  {
+   "ini": 27.473208333333336,
+   "fim": 29.12604166666667,
+   "palavras": [
+    {
+     "t": "ou",
+     "ini": 27.473
+    },
+    {
+     "t": "pizza",
+     "ini": 27.668
+    },
+    {
+     "t": "de",
+     "ini": 28.024
+    },
+    {
+     "t": "ontem",
+     "ini": 28.219
+    },
+    {
+     "t": "gelada?",
+     "ini": 28.575
+    }
+   ],
+   "texto": "ou pizza de ontem gelada?"
+  },
+  {
+   "ini": 31.82604166666667,
+   "fim": 32.939375,
+   "palavras": [
+    {
+     "t": "Sorvete",
+     "ini": 31.826
+    },
+    {
+     "t": "no",
+     "ini": 32.295
+    },
+    {
+     "t": "frio",
+     "ini": 32.492
+    }
+   ],
+   "texto": "Sorvete no frio..."
+  },
+  {
+   "ini": 33.119375000000005,
+   "fim": 34.244375000000005,
+   "palavras": [
+    {
+     "t": "ou",
+     "ini": 33.119
+    },
+    {
+     "t": "sopa",
+     "ini": 33.303
+    },
+    {
+     "t": "no",
+     "ini": 33.59
+    },
+    {
+     "t": "calor?",
+     "ini": 33.774
+    }
+   ],
+   "texto": "ou sopa no calor?"
+  },
+  {
+   "ini": 36.94437500000001,
+   "fim": 40.08383333333334,
+   "palavras": [
+    {
+     "t": "Comente",
+     "ini": 36.944
+    },
+    {
+     "t": "suas",
+     "ini": 37.346
+    },
+    {
+     "t": "seis",
+     "ini": 37.608
+    },
+    {
+     "t": "escolhas",
+     "ini": 37.869
+    },
+    {
+     "t": "Vamos",
+     "ini": 38.439
+    },
+    {
+     "t": "ver",
+     "ini": 38.748
+    },
+    {
+     "t": "se",
+     "ini": 38.963
+    },
+    {
+     "t": "a",
+     "ini": 39.131
+    },
+    {
+     "t": "gente",
+     "ini": 39.252
+    },
+    {
+     "t": "combina",
+     "ini": 39.561
+    }
+   ],
+   "texto": "Comente suas seis escolhas. Vamos ver se a gente combina."
+  }
+ ],
+ "cenas": [
+  {
+   "id": "abre",
+   "ini": 0,
+   "tremor": 0,
+   "fim": 2.3735
+  },
+  {
+   "id": "q0",
+   "ini": 2.3735,
+   "tremor": 0,
+   "fim": 8.535499999999999
+  },
+  {
+   "id": "q1",
+   "ini": 8.535499999999999,
+   "tremor": 0,
+   "fim": 14.502083333333333
+  },
+  {
+   "id": "q2",
+   "ini": 14.502083333333333,
+   "tremor": 0,
+   "fim": 20.090125000000004
+  },
+  {
+   "id": "q3",
+   "ini": 20.090125000000004,
+   "tremor": 0,
+   "fim": 25.73779166666667
+  },
+  {
+   "id": "q4",
+   "ini": 25.73779166666667,
+   "tremor": 0,
+   "fim": 31.76604166666667
+  },
+  {
+   "id": "q5",
+   "ini": 31.76604166666667,
+   "tremor": 0,
+   "fim": 36.884375000000006
+  },
+  {
+   "id": "fim",
+   "ini": 36.884375000000006,
+   "tremor": 0,
+   "fim": 40.37
+  }
+ ],
+ "dur": 40.37,
+ "cores": [
+  "#0a78c9",
+  "#ffd72e",
+  "#ff5a8a"
+ ],
+ "destaque": "#ffd72e",
+ "legendaY": 1560,
+ "corte": false,
+ "selo": "",
+ "semLegenda": [
+  "abre",
+  "fim",
+  "q0",
+  "q1",
+  "q2",
+  "q3",
+  "q4",
+  "q5"
+ ]
+}

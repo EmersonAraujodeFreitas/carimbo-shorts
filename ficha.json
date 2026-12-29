@@ -1,0 +1,60 @@
+{
+ "tema": {
+  "titulo": "Isso ou aquilo 1: Arroz por cima do feijão ou feijão por cima do arroz",
+  "cat": "curiosidades",
+  "tipo": "escolha"
+ },
+ "porque": "Dilema rápido divide opiniões e enche os comentários.",
+ "pagina": {
+  "titulos": [
+   "Arroz por cima do feijão ou feijão por cima do arroz? Responda em 3 SEGUNDOS",
+   "O que você prefere? 6 dilemas para responder rápido",
+   "Isso ou aquilo: 6 escolhas IMPOSSÍVEIS"
+  ],
+  "descricao": "Seis dilemas, três segundos para cada um. Comente suas escolhas na ordem e veja quem pensa igual a você.",
+  "hashtags": [
+   "#issoouaquilo",
+   "#oquevoceprefere",
+   "#desafio",
+   "#quiz",
+   "#shorts"
+  ],
+  "busca": [
+   "o que você prefere",
+   "isso ou aquilo",
+   "dilemas",
+   "desafio de escolhas",
+   "você prefere"
+  ]
+ },
+ "comercial": {
+  "fixado": "Primeira: Arroz por cima do feijão ou feijão por cima do arroz?",
+  "respostas": [
+   {
+    "cliente": "Difícil demais",
+    "resposta": "Qual foi o mais difícil para você?"
+   }
+  ],
+  "autorizacao": "Este vídeo é todo original. Não precisa de autorização."
+ },
+ "espiao": {
+  "fatos": [],
+  "ja_fizeram": [],
+  "brecha": "Dilema rápido divide opiniões e enche os comentários.",
+  "cuidado": "Assista antes de programar."
+ },
+ "rh": {
+  "notas": {
+   "qualidade": 8.0,
+   "producao": 8.0,
+   "conteudo": 9.0,
+   "realismo": 0
+  },
+  "media": 6.2,
+  "laudo": "O formato visual é limpo, dinâmico e altamente engajador para o formato Short. Porém, faltou polimento nos ícones vetoriais genéricos e na consistência tipográfica.",
+  "aprovado": false,
+  "voltas": 0,
+  "vivas": 0,
+  "cenas": 0
+ }
+}

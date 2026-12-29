@@ -1,0 +1,306 @@
+{
+ "titulo": "Isso ou aquilo 1: Arroz por cima do feijão ou feijão por cima do arroz",
+ "cat": "curiosidades",
+ "jogo": true,
+ "vozreserva": true,
+ "velocidade": 1.14,
+ "elenco": {
+  "narrador": {
+   "tipo": "narrador",
+   "voz": "Charon",
+   "jeito": "como apresentador de programa de perguntas, animado, rápido e simpático"
+  }
+ },
+ "bpm": 120,
+ "tons": [
+  55,
+  55,
+  65.4,
+  49
+ ],
+ "melodia": [
+  4,
+  6,
+  4.76,
+  6,
+  4,
+  7.13,
+  6,
+  4.76
+ ],
+ "semente": 5361,
+ "cores": [
+  "#0a78c9",
+  "#ffd72e",
+  "#ff5a8a"
+ ],
+ "destaque": "#ffd72e",
+ "legendaY": 1560,
+ "semLegenda": [
+  "abre",
+  "fim",
+  "q0",
+  "q1",
+  "q2",
+  "q3",
+  "q4",
+  "q5"
+ ],
+ "capa": {
+  "cena": "q0",
+  "em": 1.9
+ },
+ "falas": [
+  {
+   "cena": "abre",
+   "texto": "Isso ou aquilo? Responda sem pensar.",
+   "pausa": 0.25
+  },
+  {
+   "cena": "q0",
+   "texto": "Arroz por cima do feijão...",
+   "pausa": 0.18
+  },
+  {
+   "cena": "q0",
+   "texto": "ou feijão por cima do arroz?",
+   "pausa": 2.7
+  },
+  {
+   "cena": "q1",
+   "texto": "Coxinha com catupiry...",
+   "pausa": 0.18
+  },
+  {
+   "cena": "q1",
+   "texto": "ou pão de queijo quentinho?",
+   "pausa": 2.7
+  },
+  {
+   "cena": "q2",
+   "texto": "Pizza com ketchup...",
+   "pausa": 0.18
+  },
+  {
+   "cena": "q2",
+   "texto": "ou pizza com maionese?",
+   "pausa": 2.7
+  },
+  {
+   "cena": "q3",
+   "texto": "Chocolate ao leite...",
+   "pausa": 0.18
+  },
+  {
+   "cena": "q3",
+   "texto": "ou chocolate branco?",
+   "pausa": 2.7
+  },
+  {
+   "cena": "q4",
+   "texto": "Batata frita murcha...",
+   "pausa": 0.18
+  },
+  {
+   "cena": "q4",
+   "texto": "ou pizza de ontem gelada?",
+   "pausa": 2.7
+  },
+  {
+   "cena": "q5",
+   "texto": "Sorvete no frio...",
+   "pausa": 0.18
+  },
+  {
+   "cena": "q5",
+   "texto": "ou sopa no calor?",
+   "pausa": 2.7
+  },
+  {
+   "cena": "fim",
+   "texto": "Comente suas seis escolhas. Vamos ver se a gente combina."
+  }
+ ],
+ "efeitos": [
+  {
+   "cena": "abre",
+   "som": "tcham",
+   "em": 0.1,
+   "vol": 0.35
+  },
+  {
+   "cena": "q0",
+   "som": "baque",
+   "fala": 1,
+   "em": 0,
+   "vol": 0.35
+  },
+  {
+   "cena": "q0",
+   "som": "tique",
+   "fim": 1,
+   "em": 0.4,
+   "vol": 0.45
+  },
+  {
+   "cena": "q0",
+   "som": "tique",
+   "fim": 1,
+   "em": 1.15,
+   "vol": 0.45
+  },
+  {
+   "cena": "q0",
+   "som": "tique",
+   "fim": 1,
+   "em": 1.9,
+   "vol": 0.45
+  },
+  {
+   "cena": "q1",
+   "som": "baque",
+   "fala": 1,
+   "em": 0,
+   "vol": 0.35
+  },
+  {
+   "cena": "q1",
+   "som": "tique",
+   "fim": 1,
+   "em": 0.4,
+   "vol": 0.45
+  },
+  {
+   "cena": "q1",
+   "som": "tique",
+   "fim": 1,
+   "em": 1.15,
+   "vol": 0.45
+  },
+  {
+   "cena": "q1",
+   "som": "tique",
+   "fim": 1,
+   "em": 1.9,
+   "vol": 0.45
+  },
+  {
+   "cena": "q2",
+   "som": "baque",
+   "fala": 1,
+   "em": 0,
+   "vol": 0.35
+  },
+  {
+   "cena": "q2",
+   "som": "tique",
+   "fim": 1,
+   "em": 0.4,
+   "vol": 0.45
+  },
+  {
+   "cena": "q2",
+   "som": "tique",
+   "fim": 1,
+   "em": 1.15,
+   "vol": 0.45
+  },
+  {
+   "cena": "q2",
+   "som": "tique",
+   "fim": 1,
+   "em": 1.9,
+   "vol": 0.45
+  },
+  {
+   "cena": "q3",
+   "som": "baque",
+   "fala": 1,
+   "em": 0,
+   "vol": 0.35
+  },
+  {
+   "cena": "q3",
+   "som": "tique",
+   "fim": 1,
+   "em": 0.4,
+   "vol": 0.45
+  },
+  {
+   "cena": "q3",
+   "som": "tique",
+   "fim": 1,
+   "em": 1.15,
+   "vol": 0.45
+  },
+  {
+   "cena": "q3",
+   "som": "tique",
+   "fim": 1,
+   "em": 1.9,
+   "vol": 0.45
+  },
+  {
+   "cena": "q4",
+   "som": "baque",
+   "fala": 1,
+   "em": 0,
+   "vol": 0.35
+  },
+  {
+   "cena": "q4",
+   "som": "tique",
+   "fim": 1,
+   "em": 0.4,
+   "vol": 0.45
+  },
+  {
+   "cena": "q4",
+   "som": "tique",
+   "fim": 1,
+   "em": 1.15,
+   "vol": 0.45
+  },
+  {
+   "cena": "q4",
+   "som": "tique",
+   "fim": 1,
+   "em": 1.9,
+   "vol": 0.45
+  },
+  {
+   "cena": "q5",
+   "som": "baque",
+   "fala": 1,
+   "em": 0,
+   "vol": 0.35
+  },
+  {
+   "cena": "q5",
+   "som": "tique",
+   "fim": 1,
+   "em": 0.4,
+   "vol": 0.45
+  },
+  {
+   "cena": "q5",
+   "som": "tique",
+   "fim": 1,
+   "em": 1.15,
+   "vol": 0.45
+  },
+  {
+   "cena": "q5",
+   "som": "tique",
+   "fim": 1,
+   "em": 1.9,
+   "vol": 0.45
+  },
+  {
+   "cena": "fim",
+   "som": "tcham",
+   "em": 0.05,
+   "vol": 0.4
+  }
+ ]
+}
