@@ -70,7 +70,8 @@ JSON: {{"nota":0 a 10,"quadros":[{{"n":1,"defeito":"ok","motivo":""}}]}}""",.1,f
     if mexe:grava()
     agente('monta','volta' if ruins or mexe else 'ok',f'corrigi {mexe} texto(s) ou efeito(s), {len(ruins)} cena(s) para refazer' if ruins or mexe else 'montagem limpa',locals().get('nt'))
     def refaz(ru):
-        for i,m in list(ru.items())[:5]:
+        import maquinas
+        for i,m in list(ru.items())[:1 if maquinas.ligadas() else 5]:
             q=next((q for q in Q['quadros'] if q['id']==i),None)
             if not q:continue
             try:b=ilustra.uma(P,q,Q,g.ia,m)

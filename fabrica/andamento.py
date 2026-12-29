@@ -1,11 +1,13 @@
 """Conta ao site o que está acontecendo, ao vivo: grava status.json na branch "andamento" (sem histórico)."""
-import os,json,time,subprocess
+import os,json,time,subprocess,threading
 from pathlib import Path
-D=Path('/tmp/andamento');E=D/'status.json';_u=0
+_t=threading.RLock();D=Path('/tmp/andamento');E=D/'status.json';_u=0
 def _le():
     try:return json.loads(E.read_text())
     except Exception:return {'pedido':os.environ.get('PEDIDO',''),'tipo':os.environ.get('TIPO','short'),'pct':0,'etapa':'','linhas':[],'imgs':[]}
-def diz(pct=None,etapa=None,linhas=(),img=None,ja=False,fala='',quem='',clipe=None,**k):
+def diz(*a,**k):
+    with _t:_diz(*a,**k)
+def _diz(pct=None,etapa=None,linhas=(),img=None,ja=False,fala='',quem='',clipe=None,**k):
     """Nunca derruba a fábrica: se não der para avisar, segue em frente."""
     global _u
     try:

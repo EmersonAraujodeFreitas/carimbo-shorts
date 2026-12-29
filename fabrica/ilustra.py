@@ -3,7 +3,7 @@ import json,re,io,base64
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from PIL import Image
-import imagem;from andamento import diz;from agentes import agente,nota
+import imagem,maquinas;from andamento import diz;from agentes import agente,nota
 DESENHO='High-end 3D animated feature film still, original character design, expressive faces, detailed textures, cinematic volumetric lighting, rich saturated colors, shallow depth of field, sharp focus'
 ESTILO='Photorealistic live-action cinematic film still, real human beings, natural skin texture with visible pores and fine hair, true-to-life proportions, catchlights in the eyes, shot on ARRI Alexa with 50mm anamorphic lens, motivated soft light, real fabrics, filmic color grading, shallow depth of field, ultra sharp focus, not a cartoon, not a 3D render, no plastic skin'
 LIMPO='No text, no letters, no captions, no watermark, no logo, no split screen, no border.'
@@ -19,8 +19,11 @@ def elenca(P,elenco,sid,ia=None):
     def faz(i,n,c,extra=''):im=imagem.gera(f"{ESTILO}. Character portrait of {n}: {c['visual']}. Standing, facing the camera, waist up, neutral confident expression, mouth closed, plain soft grey studio background. Exactly one character. {extra}{LIMPO}",(),768,1024,seed=11+i*7+(500 if extra else 0),melhor=i<2);im.thumbnail((500,500));return im
     for i,(n,c) in enumerate(elenco.items()):
         a=P/f'novela-{sid}-{i}.jpg'
-        if a.exists():refs[n]=Image.open(a).convert('RGB');continue
-        refs[n]=faz(i,n,c);novos.append((i,n,c))
+        if a.exists():refs[n]=Image.open(a).convert('RGB')
+        else:novos.append((i,n,c))
+    with ThreadPoolExecutor(maquinas.JUNTAS if maquinas.ligadas() else 1) as ex:
+        for (i,n,c),im in zip(novos,ex.map(lambda x:faz(*x),novos)):refs[n]=im
+    refs={n:refs[n] for n in elenco}
     vt=0
     if novos and ia:
         try:
@@ -49,7 +52,7 @@ def desenha(P,quadros,elenco,lugares,refs,ia,vert=True):
             if not str(e).startswith('recusada'):raise
             return imagem.gera(f"{ESTILO}. {PLANO['geral']} of an empty atmospheric place. {lugares.get(q.get('lugar',''),'cinematic interior')}. {LIMPO}",(),w,h,seed)
     ims={}
-    with ThreadPoolExecutor(4) as ex:
+    with ThreadPoolExecutor(maquinas.JUNTAS if maquinas.ligadas() else 4) as ex:
         fs={ex.submit(faz,q,101+i):q for i,q in enumerate(quadros)}
         for f in as_completed(fs):q=fs[f];ims[q['id']]=f.result();feito[0]+=1;diz(30+feito[0]/N*24,None,[f"imagem {feito[0]}/{N}: {q.get('mostra') or q['imagem'][:90]}"],ims[q['id']],fala=q.get('mostra',''),quem='' if q.get('quem')=='narrador' else q.get('quem',''))
     bocas={}
@@ -82,10 +85,14 @@ def desenha(P,quadros,elenco,lugares,refs,ia,vert=True):
         try:nt,r2=realismo(quadros);agente('real','volta' if r2 else 'ok',f'{len(r2)} cena(s) fora do padrão' if r2 else 'mesmos rostos do começo ao fim',nt)
         except Exception as e:print('  realismo:',type(e).__name__,e);agente('real','ok','não consegui comparar, segue o trabalho')
     ruins=list({**r1,**r2}.items())[:8];mp={q['id']:q for q in quadros}
-    for i,m in ruins:
-        print('  refaz',i,m);bocas.pop(i,None);q=mp[i]
-        try:ims[i]=faz(q,701+int(re.sub(r'\D','',i) or 0),f' Fix this problem from the previous attempt: {m}. Correct anatomy, each character fully opaque and separate.');diz(None,None,[f'cena refeita: {m[:90]}'],ims[i],fala=q.get('mostra',''),quem='' if q.get('quem')=='narrador' else q.get('quem',''))
-        except imagem.ErroImagem as e:print('  ',e)
+    def refaz(x):
+        i,m=x;print('  refaz',i,m);q=mp[i]
+        try:return i,m,faz(q,701+int(re.sub(r'\D','',i) or 0),f' Fix this problem from the previous attempt: {m}. Correct anatomy, each character fully opaque and separate.')
+        except imagem.ErroImagem as e:print('  ',e);return i,m,None
+    with ThreadPoolExecutor(maquinas.JUNTAS if maquinas.ligadas() else 1) as ex:
+        for i,m,im in ex.map(refaz,ruins):
+            if im is None:continue
+            q=mp[i];bocas.pop(i,None);ims[i]=im;diz(None,None,[f'cena refeita: {m[:90]}'],im,fala=q.get('mostra',''),quem='' if q.get('quem')=='narrador' else q.get('quem',''))
     if ruins:
         rest=revisa([mp[i] for i,_ in ruins]);agente('arte','ok',f'{len(ruins)} cena(s) refeita(s)'+(f', {len(rest)} ainda no limite' if rest else ' e aprovadas'))
         if r2:agente('real','ok','cenas corrigidas conferidas')

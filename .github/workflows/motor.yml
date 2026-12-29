@@ -1,0 +1,43 @@
+# Prepara, uma vez só, o programa que cria imagens sem placa de vídeo (stable-diffusion.cpp). Guarda na branch "motor".
+name: Preparar motor de imagens
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/motor.yml]
+permissions:
+  contents: write
+concurrency: motor
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        include:
+          - {n: avx2, f: ''}
+          - {n: avx512, f: '-DGGML_AVX512=ON -DGGML_AVX512_VBMI=ON -DGGML_AVX512_VNNI=ON -DGGML_AVX512_BF16=ON'}
+          - {n: amx, f: '-DGGML_AVX512=ON -DGGML_AVX512_VBMI=ON -DGGML_AVX512_VNNI=ON -DGGML_AVX512_BF16=ON -DGGML_AMX_TILE=ON -DGGML_AMX_INT8=ON -DGGML_AMX_BF16=ON'}
+    steps:
+      - run: |
+          git clone -q --recursive --depth 1 --shallow-submodules https://github.com/leejet/stable-diffusion.cpp sd && cd sd && git rev-parse HEAD
+          cmake -B b -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DGGML_BMI2=ON ${{ matrix.f }} > /dev/null
+          cmake --build b -j4 --target sd-cli > /tmp/b.log 2>&1 || (tail -30 /tmp/b.log; exit 1)
+          mkdir /tmp/o && cp b/bin/sd-cli /tmp/o/sd-${{ matrix.n }} && strip /tmp/o/sd-${{ matrix.n }} && ls -la /tmp/o && ldd /tmp/o/*
+          grep -q avx512f /proc/cpuinfo || [ "${{ matrix.n }}" = avx2 ] && [ "${{ matrix.n }}" != amx ] && b/bin/sd-cli --help | grep -iE 'ref-image|threads|vae-conv|cache|upscale' || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sd-${{ matrix.n }}
+          path: /tmp/o
+  guardar:
+    needs: montar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+          path: m
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd m && chmod +x sd-* && git init -q -b motor && git config user.name motor && git config user.email motor@users.noreply.github.com && git add -A && git commit -qm "Motor de imagens" && git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" motor

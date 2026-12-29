@@ -3,6 +3,7 @@ Segredos: CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID."""
 import os,io,json,uuid,base64,time,urllib.request,urllib.error,subprocess
 from pathlib import Path
 import numpy as np
+import maquinas
 from PIL import Image,ImageFilter
 C='https://api.cloudflare.com/client/v4/accounts/';MODELO='@cf/black-forest-labs/flux-2-klein-4b'
 class ErroImagem(Exception):pass
@@ -18,6 +19,15 @@ def jpg(im,lado=None,q=90):
     if lado:im=im.copy();im.thumbnail((lado,lado),Image.LANCZOS)
     b=io.BytesIO();im.save(b,'JPEG',quality=q);return b.getvalue()
 def gera(prompt,refs=(),w=768,h=1344,seed=1,melhor=False):
+    if not maquinas.ligadas():
+        try:return _nuvem(prompt,refs,w,h,seed,melhor)
+        except ErroImagem as e:
+            if 'imagens grátis' not in str(e) or not maquinas.pode():raise
+            maquinas.liga()
+    try:im=Image.open(io.BytesIO(maquinas.cria(prompt,[jpg(r,320,78) for r in refs[:3]],w,h,seed))).convert('RGB')
+    except Exception as e:raise ErroImagem('Não consegui criar a imagem: '+str(e)[:120]+'.')
+    return im.resize((w,h),Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6,60,2))
+def _nuvem(prompt,refs,w,h,seed,melhor):
     if melhor:
         try:return _gera(prompt,refs,w,h,seed,MODELO.replace('4b','9b'),2)
         except ErroImagem as e:print('  modelo maior indisponível:',str(e)[:90])
@@ -26,6 +36,7 @@ def cota():
     """Imagem minúscula, só para saber já no começo se ainda há cota ou se a chave falhou. Outros erros não param nada."""
     try:_gera('a plain grey stone on a table',(),256,256,1,MODELO,1)
     except ErroImagem as e:
+        if 'imagens grátis' in str(e) and maquinas.pode():return maquinas.liga()
         if 'imagens grátis' in str(e) or 'Confira' in str(e):raise
         print('  teste de imagem:',e)
 def _gera(prompt,refs,w,h,seed,modelo,vezes):

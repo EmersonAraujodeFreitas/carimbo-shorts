@@ -1,0 +1,34 @@
+# Cria UMA imagem em uma máquina do GitHub. A fábrica chama várias ao mesmo tempo quando a cota da Cloudflare acaba.
+name: Criar imagem
+run-name: Imagem ${{ inputs.id }}
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: Código da imagem
+        required: true
+      pedido:
+        description: Pedido em JSON
+        required: true
+permissions:
+  contents: write
+jobs:
+  criar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Criando
+        env:
+          ID: ${{ inputs.id }}
+          PEDIDO: ${{ inputs.pedido }}
+        run: python3 fabrica/maquina.py
+      - name: Guardando
+        if: always()
+        env:
+          ID: ${{ inputs.id }}
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/o && cd /tmp/o && [ -n "$(ls)" ] || echo falhou > erro.txt
+          [[ "$ID" =~ ^[a-z0-9-]{4,40}$ ]] || exit 1
+          git init -q -b "img-$ID" && git config user.name maquina && git config user.email maquina@users.noreply.github.com && git add -A && git commit -qm imagem && git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" "img-$ID"
