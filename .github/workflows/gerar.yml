@@ -66,16 +66,20 @@ jobs:
             ~/.cache/figuras
           key: fabrica-2
       - name: Ligando os robôs
+        timeout-minutes: 14
         env:
           TOKEN: ${{ github.token }}
         run: |
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
-          pip install -q pillow
+          # cada instalação tem prazo e até 3 tentativas, para nunca ficar presa em um servidor lento
+          tenta() { for i in 1 2 3; do timeout -k 10 "$1" bash -c "$2" && return 0; echo "tentativa $i não terminou: $2"; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; sleep 5; done; return 1; }
+          tenta 60 "pip install -q pillow"
           python3 -c "import sys;sys.path.insert(0,'fabrica');from andamento import diz;diz(1,'ligando',['ligando os robôs'],ja=True)"
-          pip install -q kokoro-onnx soundfile playwright numpy gradio_client
-          playwright install --with-deps chromium > /dev/null
-          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg)
-          [ -d ~/.cache/figuras/node_modules ] || npm i --silent --prefix ~/.cache/figuras @iconify-json/fluent-emoji-flat@1
+          tenta 150 "pip install -q kokoro-onnx soundfile playwright numpy gradio_client"
+          tenta 150 "playwright install chromium > /dev/null"
+          tenta 150 "sudo env PATH=$PATH playwright install-deps chromium > /dev/null"
+          which ffmpeg || tenta 150 "sudo apt-get update -qq; sudo apt-get install -yqq ffmpeg"
+          [ -d ~/.cache/figuras/node_modules ] || tenta 90 "npm i --silent --prefix ~/.cache/figuras @iconify-json/fluent-emoji-flat@1"
       - name: Buscando o trabalho guardado
         if: inputs.retoma != ''
         uses: actions/download-artifact@v4
