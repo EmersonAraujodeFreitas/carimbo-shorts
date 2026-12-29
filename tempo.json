@@ -1,0 +1,421 @@
+{
+ "falas": [
+  {
+   "ini": 0.12,
+   "fim": 3.1190833333333337,
+   "palavras": [
+    {
+     "t": "Quem",
+     "ini": 0.12
+    },
+    {
+     "t": "tem",
+     "ini": 0.367
+    },
+    {
+     "t": "mais",
+     "ini": 0.57
+    },
+    {
+     "t": "gente?",
+     "ini": 0.817
+    },
+    {
+     "t": "A",
+     "ini": 1.223
+    },
+    {
+     "t": "corrida",
+     "ini": 1.337
+    },
+    {
+     "t": "do",
+     "ini": 1.717
+    },
+    {
+     "t": "mundo",
+     "ini": 1.875
+    },
+    {
+     "t": "todo",
+     "ini": 2.166
+    },
+    {
+     "t": "ano",
+     "ini": 2.484
+    },
+    {
+     "t": "a",
+     "ini": 2.687
+    },
+    {
+     "t": "ano",
+     "ini": 2.802
+    }
+   ],
+   "texto": "Quem tem mais gente? A corrida do mundo todo, ano a ano."
+  },
+  {
+   "ini": 3.319083333333334,
+   "fim": 8.356541666666667,
+   "palavras": [
+    {
+     "t": "Em",
+     "ini": 3.319
+    },
+    {
+     "t": "1960",
+     "ini": 3.634
+    },
+    {
+     "t": "China",
+     "ini": 4.264
+    },
+    {
+     "t": "lidera",
+     "ini": 4.841
+    },
+    {
+     "t": "com",
+     "ini": 5.505
+    },
+    {
+     "t": "667",
+     "ini": 5.908
+    },
+    {
+     "t": "milhões",
+     "ini": 6.31
+    },
+    {
+     "t": "de",
+     "ini": 7.062
+    },
+    {
+     "t": "pessoas",
+     "ini": 7.377
+    }
+   ],
+   "texto": "Em 1960, China lidera com 667 milhões de pessoas."
+  },
+  {
+   "ini": 9.856541666666667,
+   "fim": 13.431916666666666,
+   "palavras": [
+    {
+     "t": "Em",
+     "ini": 9.857
+    },
+    {
+     "t": "1978",
+     "ini": 10.14
+    },
+    {
+     "t": "Brasil",
+     "ini": 10.707
+    },
+    {
+     "t": "deixa",
+     "ini": 11.306
+    },
+    {
+     "t": "Japão",
+     "ini": 11.825
+    },
+    {
+     "t": "para",
+     "ini": 12.345
+    },
+    {
+     "t": "trás",
+     "ini": 12.786
+    }
+   ],
+   "texto": "Em 1978, Brasil deixa Japão para trás."
+  },
+  {
+   "ini": 14.931916666666666,
+   "fim": 18.768708333333333,
+   "palavras": [
+    {
+     "t": "1990",
+     "ini": 14.932
+    },
+    {
+     "t": "Brasil",
+     "ini": 15.419
+    },
+    {
+     "t": "ultrapassa",
+     "ini": 15.87
+    },
+    {
+     "t": "Rússia",
+     "ini": 16.559
+    },
+    {
+     "t": "e",
+     "ini": 17.011
+    },
+    {
+     "t": "chega",
+     "ini": 17.165
+    },
+    {
+     "t": "ao",
+     "ini": 17.557
+    },
+    {
+     "t": "quinto",
+     "ini": 17.771
+    },
+    {
+     "t": "lugar",
+     "ini": 18.222
+    }
+   ],
+   "texto": "1990: Brasil ultrapassa Rússia e chega ao quinto lugar."
+  },
+  {
+   "ini": 20.268708333333333,
+   "fim": 24.569791666666667,
+   "palavras": [
+    {
+     "t": "1999",
+     "ini": 20.269
+    },
+    {
+     "t": "Paquistão",
+     "ini": 20.798
+    },
+    {
+     "t": "ultrapassa",
+     "ini": 21.483
+    },
+    {
+     "t": "Rússia",
+     "ini": 22.232
+    },
+    {
+     "t": "e",
+     "ini": 22.723
+    },
+    {
+     "t": "chega",
+     "ini": 22.891
+    },
+    {
+     "t": "ao",
+     "ini": 23.317
+    },
+    {
+     "t": "sexto",
+     "ini": 23.549
+    },
+    {
+     "t": "lugar",
+     "ini": 23.976
+    }
+   ],
+   "texto": "1999: Paquistão ultrapassa Rússia e chega ao sexto lugar."
+  },
+  {
+   "ini": 26.069791666666667,
+   "fim": 28.946416666666668,
+   "palavras": [
+    {
+     "t": "Em",
+     "ini": 26.07
+    },
+    {
+     "t": "2009",
+     "ini": 26.279
+    },
+    {
+     "t": "Paquistão",
+     "ini": 26.699
+    },
+    {
+     "t": "deixa",
+     "ini": 27.316
+    },
+    {
+     "t": "Brasil",
+     "ini": 27.7
+    },
+    {
+     "t": "para",
+     "ini": 28.143
+    },
+    {
+     "t": "trás",
+     "ini": 28.469
+    }
+   ],
+   "texto": "Em 2009, Paquistão deixa Brasil para trás."
+  },
+  {
+   "ini": 30.446416666666668,
+   "fim": 33.567083333333336,
+   "palavras": [
+    {
+     "t": "2021",
+     "ini": 30.446
+    },
+    {
+     "t": "Índia",
+     "ini": 30.92
+    },
+    {
+     "t": "passa",
+     "ini": 31.302
+    },
+    {
+     "t": "China",
+     "ini": 31.683
+    },
+    {
+     "t": "e",
+     "ini": 32.065
+    },
+    {
+     "t": "assume",
+     "ini": 32.215
+    },
+    {
+     "t": "a",
+     "ini": 32.654
+    },
+    {
+     "t": "liderança",
+     "ini": 32.804
+    }
+   ],
+   "texto": "2021: Índia passa China e assume a liderança!"
+  },
+  {
+   "ini": 35.067083333333336,
+   "fim": 40.46504166666667,
+   "palavras": [
+    {
+     "t": "2025",
+     "ini": 35.067
+    },
+    {
+     "t": "Índia",
+     "ini": 35.701
+    },
+    {
+     "t": "termina",
+     "ini": 36.212
+    },
+    {
+     "t": "em",
+     "ini": 36.877
+    },
+    {
+     "t": "primeiro",
+     "ini": 37.155
+    },
+    {
+     "t": "com",
+     "ini": 38.021
+    },
+    {
+     "t": "1,46",
+     "ini": 38.377
+    },
+    {
+     "t": "bilhão",
+     "ini": 38.733
+    },
+    {
+     "t": "de",
+     "ini": 39.32
+    },
+    {
+     "t": "pessoas",
+     "ini": 39.599
+    }
+   ],
+   "texto": "2025: Índia termina em primeiro, com 1,46 bilhão de pessoas."
+  },
+  {
+   "ini": 41.56504166666667,
+   "fim": 44.53629166666667,
+   "palavras": [
+    {
+     "t": "O",
+     "ini": 41.565
+    },
+    {
+     "t": "Brasil",
+     "ini": 41.687
+    },
+    {
+     "t": "terminou",
+     "ini": 42.042
+    },
+    {
+     "t": "em",
+     "ini": 42.49
+    },
+    {
+     "t": "sétimo",
+     "ini": 42.658
+    },
+    {
+     "t": "Qual",
+     "ini": 43.135
+    },
+    {
+     "t": "país",
+     "ini": 43.396
+    },
+    {
+     "t": "te",
+     "ini": 43.658
+    },
+    {
+     "t": "surpreendeu?",
+     "ini": 43.826
+    }
+   ],
+   "texto": "O Brasil terminou em sétimo. Qual país te surpreendeu?"
+  }
+ ],
+ "cenas": [
+  {
+   "id": "abre",
+   "ini": 0,
+   "tremor": 0,
+   "fim": 3.2590833333333338
+  },
+  {
+   "id": "corre",
+   "ini": 3.2590833333333338,
+   "tremor": 0,
+   "fim": 41.50504166666667
+  },
+  {
+   "id": "fim",
+   "ini": 41.50504166666667,
+   "tremor": 0,
+   "fim": 44.83
+  }
+ ],
+ "dur": 44.83,
+ "cores": [
+  "#0b8a6f",
+  "#ffd72e",
+  "#ff7a45"
+ ],
+ "destaque": "#ffd72e",
+ "legendaY": 1530,
+ "corte": false,
+ "selo": "",
+ "semLegenda": [
+  "abre",
+  "fim"
+ ]
+}

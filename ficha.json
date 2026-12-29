@@ -1,0 +1,95 @@
+{
+ "tema": {
+  "titulo": "Os países com mais gente do mundo: 1960 a 2025",
+  "cat": "curiosidades",
+  "tipo": "corrida"
+ },
+ "porque": "Ranking em movimento, com dados do Banco Mundial de 1960 a 2025.",
+ "pagina": {
+  "titulos": [
+   "Os países com mais gente do mundo: 1960 a 2025, a VIRADA surpreende",
+   "1960 a 2025: os países com mais gente do mundo",
+   "Quem lidera? Os países com mais gente do mundo ano a ano"
+  ],
+  "descricao": "A corrida de população do mundo, de 1960 a 2025, com dados abertos do Banco Mundial. China começa na frente e Índia termina em primeiro.\n\nFonte: Banco Mundial, indicador SP.POP.TOTL.",
+  "hashtags": [
+   "#dados",
+   "#curiosidades",
+   "#geografia",
+   "#ranking",
+   "#shorts"
+  ],
+  "busca": [
+   "população por país",
+   "ranking de países",
+   "corrida de barras",
+   "maiores países",
+   "dados do banco mundial"
+  ]
+ },
+ "comercial": {
+  "fixado": "Qual país mais te surpreendeu nesta corrida?",
+  "respostas": [
+   {
+    "cliente": "De onde são os dados?",
+    "resposta": "Do Banco Mundial, indicador SP.POP.TOTL. São dados abertos."
+   }
+  ],
+  "autorizacao": "Este vídeo é todo original. Não precisa de autorização."
+ },
+ "espiao": {
+  "fatos": [
+   {
+    "fato": "Em 1960, China lidera com 667 milhões de pessoas.",
+    "fonte": "Banco Mundial",
+    "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+   },
+   {
+    "fato": "Em 1978, Brasil deixa Japão para trás.",
+    "fonte": "Banco Mundial",
+    "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+   },
+   {
+    "fato": "1990: Brasil ultrapassa Rússia e chega ao quinto lugar.",
+    "fonte": "Banco Mundial",
+    "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+   },
+   {
+    "fato": "1999: Paquistão ultrapassa Rússia e chega ao sexto lugar.",
+    "fonte": "Banco Mundial",
+    "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+   },
+   {
+    "fato": "Em 2009, Paquistão deixa Brasil para trás.",
+    "fonte": "Banco Mundial",
+    "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+   },
+   {
+    "fato": "2021: Índia passa China e assume a liderança!",
+    "fonte": "Banco Mundial",
+    "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+   },
+   {
+    "fato": "2025: Índia termina em primeiro, com 1,46 bilhão de pessoas.",
+    "fonte": "Banco Mundial",
+    "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+   }
+  ],
+  "ja_fizeram": [],
+  "brecha": "Ranking em movimento, com dados do Banco Mundial de 1960 a 2025.",
+  "cuidado": "Assista antes de programar."
+ },
+ "rh": {
+  "notas": {
+   "qualidade": 8.0,
+   "producao": 8.0,
+   "conteudo": 9.0
+  },
+  "media": 8.3,
+  "laudo": "O formato de corrida de barras animadas está limpo, bem diagramado e altamente engajador. O excesso de texto redundante na parte inferior na segunda cena polui visualmente a entrega.",
+  "aprovado": true,
+  "voltas": 0,
+  "vivas": 0,
+  "cenas": 0
+ }
+}

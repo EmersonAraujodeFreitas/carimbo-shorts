@@ -1,0 +1,157 @@
+{
+ "titulo": "Os países com mais gente do mundo: 1960 a 2025",
+ "cat": "curiosidades",
+ "jogo": true,
+ "vozreserva": true,
+ "velocidade": 1.14,
+ "elenco": {
+  "narrador": {
+   "tipo": "narrador",
+   "voz": "Sadaltager",
+   "jeito": "como apresentador de programa de perguntas, animado, rápido e simpático"
+  }
+ },
+ "bpm": 122,
+ "tons": [
+  55,
+  65.4,
+  73.42,
+  49
+ ],
+ "melodia": [
+  4,
+  6,
+  8,
+  6,
+  7.13,
+  6,
+  4.76,
+  4
+ ],
+ "semente": 8726,
+ "cores": [
+  "#0b8a6f",
+  "#ffd72e",
+  "#ff7a45"
+ ],
+ "destaque": "#ffd72e",
+ "legendaY": 1530,
+ "semLegenda": [
+  "abre",
+  "fim"
+ ],
+ "capa": {
+  "cena": "corre",
+  "em": 2.2
+ },
+ "falas": [
+  {
+   "cena": "abre",
+   "texto": "Quem tem mais gente? A corrida do mundo todo, ano a ano.",
+   "pausa": 0.2
+  },
+  {
+   "cena": "corre",
+   "texto": "Em 1960, China lidera com 667 milhões de pessoas.",
+   "dito": "Em 1960, China lidera com 667 milhões de pessoas.",
+   "pausa": 1.5
+  },
+  {
+   "cena": "corre",
+   "texto": "Em 1978, Brasil deixa Japão para trás.",
+   "dito": "Em 1978, Brasil deixa Japão para trás.",
+   "pausa": 1.5
+  },
+  {
+   "cena": "corre",
+   "texto": "1990: Brasil ultrapassa Rússia e chega ao quinto lugar.",
+   "dito": "1990, Brasil ultrapassa Rússia e chega ao quinto lugar.",
+   "pausa": 1.5
+  },
+  {
+   "cena": "corre",
+   "texto": "1999: Paquistão ultrapassa Rússia e chega ao sexto lugar.",
+   "dito": "1999, Paquistão ultrapassa Rússia e chega ao sexto lugar.",
+   "pausa": 1.5
+  },
+  {
+   "cena": "corre",
+   "texto": "Em 2009, Paquistão deixa Brasil para trás.",
+   "dito": "Em 2009, Paquistão deixa Brasil para trás.",
+   "pausa": 1.5
+  },
+  {
+   "cena": "corre",
+   "texto": "2021: Índia passa China e assume a liderança!",
+   "dito": "2021, Índia passa China e assume a liderança!",
+   "pausa": 1.5
+  },
+  {
+   "cena": "corre",
+   "texto": "2025: Índia termina em primeiro, com 1,46 bilhão de pessoas.",
+   "dito": "2025, Índia termina em primeiro, com 1,46 bilhão de pessoas.",
+   "pausa": 1.1
+  },
+  {
+   "cena": "fim",
+   "texto": "O Brasil terminou em sétimo. Qual país te surpreendeu?",
+   "dito": "O Brasil terminou em sétimo. Qual país te surpreendeu?"
+  }
+ ],
+ "efeitos": [
+  {
+   "cena": "abre",
+   "som": "tcham",
+   "em": 0.1,
+   "vol": 0.35
+  },
+  {
+   "cena": "corre",
+   "som": "sino",
+   "fala": 1,
+   "em": -0.05,
+   "vol": 0.4
+  },
+  {
+   "cena": "corre",
+   "som": "sino",
+   "fala": 2,
+   "em": -0.05,
+   "vol": 0.4
+  },
+  {
+   "cena": "corre",
+   "som": "sino",
+   "fala": 3,
+   "em": -0.05,
+   "vol": 0.4
+  },
+  {
+   "cena": "corre",
+   "som": "sino",
+   "fala": 4,
+   "em": -0.05,
+   "vol": 0.4
+  },
+  {
+   "cena": "corre",
+   "som": "sino",
+   "fala": 5,
+   "em": -0.05,
+   "vol": 0.4
+  },
+  {
+   "cena": "corre",
+   "som": "sino",
+   "fala": 6,
+   "em": -0.05,
+   "vol": 0.4
+  },
+  {
+   "cena": "fim",
+   "som": "tcham",
+   "em": 0.05,
+   "vol": 0.4
+  }
+ ]
+}
