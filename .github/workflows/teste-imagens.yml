@@ -1,0 +1,47 @@
+name: Teste de imagens sem cota
+on:
+  push:
+    branches: [teste-imagens]
+permissions:
+  contents: write
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: a, w: 576, h: 1024, q: Q4_0, ref: ''}
+          - {n: b, w: 432, h: 768, q: Q4_0, ref: ''}
+          - {n: c, w: 576, h: 1024, q: Q4_0, ref: sim}
+          - {n: d, w: 576, h: 1024, q: Q8_0, ref: ''}
+    steps:
+      - name: Montando o programa
+        run: |
+          lscpu | grep -E 'Model name|^CPU\(s\)|Flags' | cut -c1-900; free -g | head -2; df -h / | tail -1
+          git clone -q --recursive --depth 1 --shallow-submodules https://github.com/leejet/stable-diffusion.cpp sd && cd sd && git rev-parse HEAD
+          time (cmake -B b -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON > /dev/null && cmake --build b -j4 > /tmp/build.log 2>&1 || tail -30 /tmp/build.log)
+          ls -la b/bin
+      - name: Baixando o modelo
+        run: |
+          H=https://huggingface.co; mkdir -p m
+          time (curl -fsSL -o m/d.gguf $H/leejet/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-${{ matrix.q }}.gguf & curl -fsSL -o m/t.gguf $H/unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf & curl -fsSL -o m/v.safetensors $H/Comfy-Org/vae-text-encorder-for-flux-klein-4b/resolve/main/split_files/vae/flux2-vae.safetensors & wait)
+          ls -la m
+      - name: Criando
+        run: |
+          mkdir -p s; F="--diffusion-model m/d.gguf --vae m/v.safetensors --llm m/t.gguf --cfg-scale 1.0 --steps 4 --sampling-method euler --diffusion-fa -t 4 -v"
+          E="Photorealistic live-action cinematic film still, real human beings, natural skin texture, shot on ARRI Alexa with 50mm lens, motivated soft light, filmic color grading, shallow depth of field, no text"
+          if [ -n "${{ matrix.ref }}" ]; then
+            ./sd/b/bin/sd-cli $F -W 384 -H 512 -s 11 -p "$E. Character portrait of a 30 year old Brazilian woman with curly dark hair, green linen shirt, facing the camera, plain grey background" -o s/ref.png 2>&1 | grep -iE 'completed|taking|sampling|error|decode' | tail -12
+            /usr/bin/time -v ./sd/b/bin/sd-cli $F -W ${{ matrix.w }} -H ${{ matrix.h }} -s 102 -r s/ref.png -p "$E. Reference image 0 is Lia. Keep exactly the same face, hair and outfit. Medium shot, vertical 9:16. Scene: Lia walks through a crowded street market at golden hour, surprised, holding a glowing old phone" -o s/c.png 2>&1 | tee log.txt | grep -iE 'completed|taking|error|decode|Elapsed|Maximum' | tail -14
+          else
+            /usr/bin/time -v ./sd/b/bin/sd-cli $F -W ${{ matrix.w }} -H ${{ matrix.h }} -s 101 -p "$E. Medium shot, vertical 9:16. Scene: an old Brazilian fisherman on a small wooden boat looks in shock at a deserted island with thousands of birds, sunrise, mist over the water" -o s/${{ matrix.n }}.png 2>&1 | tee log.txt | grep -iE 'completed|taking|error|decode|Elapsed|Maximum' | tail -14
+          fi
+          tail -25 log.txt; ls -la s
+      - name: Guardando
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd s && git init -q -b teste-saida-${{ matrix.n }} && git config user.name teste && git config user.email teste@users.noreply.github.com && git add -A && git commit -qm teste && git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" teste-saida-${{ matrix.n }}
