@@ -1,0 +1,96 @@
+{
+ "tema": {
+  "titulo": "As maiores economias do mundo: 1987 a 2025",
+  "cat": "curiosidades",
+  "tipo": "corrida"
+ },
+ "porque": "Ranking em movimento, com dados do Banco Mundial de 1987 a 2025.",
+ "pagina": {
+  "titulos": [
+   "As maiores economias do mundo: 1987 a 2025, a VIRADA surpreende",
+   "1987 a 2025: as maiores economias do mundo",
+   "Quem lidera? As maiores economias do mundo ano a ano"
+  ],
+  "descricao": "A corrida de economia (pib) do mundo, de 1987 a 2025, com dados abertos do Banco Mundial. Estados Unidos começam na frente e Estados Unidos terminam em primeiro.\n\nFonte: Banco Mundial, indicador NY.GDP.MKTP.CD.",
+  "hashtags": [
+   "#dados",
+   "#curiosidades",
+   "#geografia",
+   "#ranking",
+   "#shorts"
+  ],
+  "busca": [
+   "economia (pib) por país",
+   "ranking de países",
+   "corrida de barras",
+   "maiores países",
+   "dados do banco mundial"
+  ]
+ },
+ "comercial": {
+  "fixado": "Qual país mais te surpreendeu nesta corrida?",
+  "respostas": [
+   {
+    "cliente": "De onde são os dados?",
+    "resposta": "Do Banco Mundial, indicador NY.GDP.MKTP.CD. São dados abertos."
+   }
+  ],
+  "autorizacao": "Este vídeo é todo original. Não precisa de autorização."
+ },
+ "espiao": {
+  "fatos": [
+   {
+    "fato": "Em 1987, Estados Unidos lideram com 4,86 trilhões de dólares.",
+    "fonte": "Banco Mundial",
+    "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+   },
+   {
+    "fato": "1997: Reino Unido ultrapassa França e chega ao quarto lugar.",
+    "fonte": "Banco Mundial",
+    "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+   },
+   {
+    "fato": "Em 2006, China deixa Reino Unido para trás.",
+    "fonte": "Banco Mundial",
+    "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+   },
+   {
+    "fato": "Em 2010, China deixa Japão para trás.",
+    "fonte": "Banco Mundial",
+    "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+   },
+   {
+    "fato": "Em 2019, Índia deixa França para trás.",
+    "fonte": "Banco Mundial",
+    "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+   },
+   {
+    "fato": "2023: Alemanha ultrapassa Japão e chega ao terceiro lugar.",
+    "fonte": "Banco Mundial",
+    "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+   },
+   {
+    "fato": "2025: Estados Unidos terminam em primeiro, com 31 trilhões de dólares.",
+    "fonte": "Banco Mundial",
+    "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+   }
+  ],
+  "ja_fizeram": [],
+  "brecha": "Ranking em movimento, com dados do Banco Mundial de 1987 a 2025.",
+  "cuidado": "Assista antes de programar."
+ },
+ "rh": {
+  "notas": {
+   "qualidade": 8.0,
+   "producao": 7.0,
+   "conteudo": 8.0,
+   "realismo": 8.0
+  },
+  "media": 7.8,
+  "laudo": "O design visual e a clareza dos dados estão muito bons e competitivos. O ponto fraco é o corte abrupto nas legendas na parte inferior que prejudica a leitura.",
+  "aprovado": true,
+  "voltas": 0,
+  "vivas": 0,
+  "cenas": 0
+ }
+}

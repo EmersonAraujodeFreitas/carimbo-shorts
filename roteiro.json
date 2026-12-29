@@ -1,0 +1,157 @@
+{
+ "titulo": "As maiores economias do mundo: 1987 a 2025",
+ "cat": "curiosidades",
+ "jogo": true,
+ "vozreserva": true,
+ "velocidade": 1.14,
+ "elenco": {
+  "narrador": {
+   "tipo": "narrador",
+   "voz": "Sadaltager",
+   "jeito": "como apresentador de programa de perguntas, animado, rápido e simpático"
+  }
+ },
+ "bpm": 122,
+ "tons": [
+  55,
+  65.4,
+  73.42,
+  49
+ ],
+ "melodia": [
+  4,
+  6,
+  8,
+  6,
+  7.13,
+  6,
+  4.76,
+  4
+ ],
+ "semente": 2837,
+ "cores": [
+  "#0b8a6f",
+  "#ffd72e",
+  "#ff7a45"
+ ],
+ "destaque": "#ffd72e",
+ "legendaY": 1530,
+ "semLegenda": [
+  "abre",
+  "fim"
+ ],
+ "capa": {
+  "cena": "corre",
+  "em": 2.2
+ },
+ "falas": [
+  {
+   "cena": "abre",
+   "texto": "Quem produz mais riqueza? A corrida do mundo todo, ano a ano.",
+   "pausa": 0.2
+  },
+  {
+   "cena": "corre",
+   "texto": "Em 1987, Estados Unidos lideram com 4,86 trilhões de dólares.",
+   "dito": "Em 1987, Estados Unidos lideram com 4,86 trilhões de dólares.",
+   "pausa": 1.5
+  },
+  {
+   "cena": "corre",
+   "texto": "1997: Reino Unido ultrapassa França e chega ao quarto lugar.",
+   "dito": "1997, Reino Unido ultrapassa França e chega ao quarto lugar.",
+   "pausa": 1.5
+  },
+  {
+   "cena": "corre",
+   "texto": "Em 2006, China deixa Reino Unido para trás.",
+   "dito": "Em 2006, China deixa Reino Unido para trás.",
+   "pausa": 1.5
+  },
+  {
+   "cena": "corre",
+   "texto": "Em 2010, China deixa Japão para trás.",
+   "dito": "Em 2010, China deixa Japão para trás.",
+   "pausa": 1.5
+  },
+  {
+   "cena": "corre",
+   "texto": "Em 2019, Índia deixa França para trás.",
+   "dito": "Em 2019, Índia deixa França para trás.",
+   "pausa": 1.5
+  },
+  {
+   "cena": "corre",
+   "texto": "2023: Alemanha ultrapassa Japão e chega ao terceiro lugar.",
+   "dito": "2023, Alemanha ultrapassa Japão e chega ao terceiro lugar.",
+   "pausa": 1.5
+  },
+  {
+   "cena": "corre",
+   "texto": "2025: Estados Unidos terminam em primeiro, com 31 trilhões de dólares.",
+   "dito": "2025, Estados Unidos terminam em primeiro, com 31 trilhões de dólares.",
+   "pausa": 1.1
+  },
+  {
+   "cena": "fim",
+   "texto": "O Brasil terminou em 11º. Qual país te surpreendeu?",
+   "dito": "O Brasil terminou em décimo primeiro. Qual país te surpreendeu?"
+  }
+ ],
+ "efeitos": [
+  {
+   "cena": "abre",
+   "som": "tcham",
+   "em": 0.1,
+   "vol": 0.35
+  },
+  {
+   "cena": "corre",
+   "som": "sino",
+   "fala": 1,
+   "em": -0.05,
+   "vol": 0.4
+  },
+  {
+   "cena": "corre",
+   "som": "sino",
+   "fala": 2,
+   "em": -0.05,
+   "vol": 0.4
+  },
+  {
+   "cena": "corre",
+   "som": "sino",
+   "fala": 3,
+   "em": -0.05,
+   "vol": 0.4
+  },
+  {
+   "cena": "corre",
+   "som": "sino",
+   "fala": 4,
+   "em": -0.05,
+   "vol": 0.4
+  },
+  {
+   "cena": "corre",
+   "som": "sino",
+   "fala": 5,
+   "em": -0.05,
+   "vol": 0.4
+  },
+  {
+   "cena": "corre",
+   "som": "sino",
+   "fala": 6,
+   "em": -0.05,
+   "vol": 0.4
+  },
+  {
+   "cena": "fim",
+   "som": "tcham",
+   "em": 0.05,
+   "vol": 0.4
+  }
+ ]
+}

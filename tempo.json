@@ -1,0 +1,433 @@
+{
+ "falas": [
+  {
+   "ini": 0.12,
+   "fim": 3.4631250000000002,
+   "palavras": [
+    {
+     "t": "Quem",
+     "ini": 0.12
+    },
+    {
+     "t": "produz",
+     "ini": 0.376
+    },
+    {
+     "t": "mais",
+     "ini": 0.725
+    },
+    {
+     "t": "riqueza?",
+     "ini": 0.981
+    },
+    {
+     "t": "A",
+     "ini": 1.494
+    },
+    {
+     "t": "corrida",
+     "ini": 1.613
+    },
+    {
+     "t": "do",
+     "ini": 2.007
+    },
+    {
+     "t": "mundo",
+     "ini": 2.172
+    },
+    {
+     "t": "todo",
+     "ini": 2.474
+    },
+    {
+     "t": "ano",
+     "ini": 2.804
+    },
+    {
+     "t": "a",
+     "ini": 3.014
+    },
+    {
+     "t": "ano",
+     "ini": 3.133
+    }
+   ],
+   "texto": "Quem produz mais riqueza? A corrida do mundo todo, ano a ano."
+  },
+  {
+   "ini": 3.6631250000000004,
+   "fim": 10.003,
+   "palavras": [
+    {
+     "t": "Em",
+     "ini": 3.663
+    },
+    {
+     "t": "1987",
+     "ini": 3.993
+    },
+    {
+     "t": "Estados",
+     "ini": 4.653
+    },
+    {
+     "t": "Unidos",
+     "ini": 5.44
+    },
+    {
+     "t": "lideram",
+     "ini": 6.137
+    },
+    {
+     "t": "com",
+     "ini": 6.925
+    },
+    {
+     "t": "4,86",
+     "ini": 7.346
+    },
+    {
+     "t": "trilhões",
+     "ini": 7.768
+    },
+    {
+     "t": "de",
+     "ini": 8.647
+    },
+    {
+     "t": "dólares",
+     "ini": 8.977
+    }
+   ],
+   "texto": "Em 1987, Estados Unidos lideram com 4,86 trilhões de dólares."
+  },
+  {
+   "ini": 11.503,
+   "fim": 16.114875,
+   "palavras": [
+    {
+     "t": "1997",
+     "ini": 11.503
+    },
+    {
+     "t": "Reino",
+     "ini": 12.042
+    },
+    {
+     "t": "Unido",
+     "ini": 12.475
+    },
+    {
+     "t": "ultrapassa",
+     "ini": 12.909
+    },
+    {
+     "t": "França",
+     "ini": 13.671
+    },
+    {
+     "t": "e",
+     "ini": 14.17
+    },
+    {
+     "t": "chega",
+     "ini": 14.341
+    },
+    {
+     "t": "ao",
+     "ini": 14.775
+    },
+    {
+     "t": "quarto",
+     "ini": 15.011
+    },
+    {
+     "t": "lugar",
+     "ini": 15.51
+    }
+   ],
+   "texto": "1997: Reino Unido ultrapassa França e chega ao quarto lugar."
+  },
+  {
+   "ini": 17.614875,
+   "fim": 20.514625000000002,
+   "palavras": [
+    {
+     "t": "Em",
+     "ini": 17.615
+    },
+    {
+     "t": "2006",
+     "ini": 17.82
+    },
+    {
+     "t": "China",
+     "ini": 18.229
+    },
+    {
+     "t": "deixa",
+     "ini": 18.604
+    },
+    {
+     "t": "Reino",
+     "ini": 18.979
+    },
+    {
+     "t": "Unido",
+     "ini": 19.355
+    },
+    {
+     "t": "para",
+     "ini": 19.73
+    },
+    {
+     "t": "trás",
+     "ini": 20.048
+    }
+   ],
+   "texto": "Em 2006, China deixa Reino Unido para trás."
+  },
+  {
+   "ini": 22.014625000000002,
+   "fim": 24.564333333333337,
+   "palavras": [
+    {
+     "t": "Em",
+     "ini": 22.015
+    },
+    {
+     "t": "2010",
+     "ini": 22.221
+    },
+    {
+     "t": "China",
+     "ini": 22.635
+    },
+    {
+     "t": "deixa",
+     "ini": 23.014
+    },
+    {
+     "t": "Japão",
+     "ini": 23.393
+    },
+    {
+     "t": "para",
+     "ini": 23.772
+    },
+    {
+     "t": "trás",
+     "ini": 24.093
+    }
+   ],
+   "texto": "Em 2010, China deixa Japão para trás."
+  },
+  {
+   "ini": 26.064333333333337,
+   "fim": 29.040958333333336,
+   "palavras": [
+    {
+     "t": "Em",
+     "ini": 26.064
+    },
+    {
+     "t": "2019",
+     "ini": 26.3
+    },
+    {
+     "t": "Índia",
+     "ini": 26.772
+    },
+    {
+     "t": "deixa",
+     "ini": 27.205
+    },
+    {
+     "t": "França",
+     "ini": 27.638
+    },
+    {
+     "t": "para",
+     "ini": 28.136
+    },
+    {
+     "t": "trás",
+     "ini": 28.503
+    }
+   ],
+   "texto": "Em 2019, Índia deixa França para trás."
+  },
+  {
+   "ini": 30.540958333333336,
+   "fim": 34.5925,
+   "palavras": [
+    {
+     "t": "2023",
+     "ini": 30.541
+    },
+    {
+     "t": "Alemanha",
+     "ini": 31.032
+    },
+    {
+     "t": "ultrapassa",
+     "ini": 31.608
+    },
+    {
+     "t": "Japão",
+     "ini": 32.303
+    },
+    {
+     "t": "e",
+     "ini": 32.699
+    },
+    {
+     "t": "chega",
+     "ini": 32.854
+    },
+    {
+     "t": "ao",
+     "ini": 33.25
+    },
+    {
+     "t": "terceiro",
+     "ini": 33.466
+    },
+    {
+     "t": "lugar",
+     "ini": 34.041
+    }
+   ],
+   "texto": "2023: Alemanha ultrapassa Japão e chega ao terceiro lugar."
+  },
+  {
+   "ini": 36.0925,
+   "fim": 41.333958333333335,
+   "palavras": [
+    {
+     "t": "2025",
+     "ini": 36.093
+    },
+    {
+     "t": "Estados",
+     "ini": 36.621
+    },
+    {
+     "t": "Unidos",
+     "ini": 37.174
+    },
+    {
+     "t": "terminam",
+     "ini": 37.664
+    },
+    {
+     "t": "em",
+     "ini": 38.282
+    },
+    {
+     "t": "primeiro",
+     "ini": 38.514
+    },
+    {
+     "t": "com",
+     "ini": 39.235
+    },
+    {
+     "t": "31",
+     "ini": 39.531
+    },
+    {
+     "t": "trilhões",
+     "ini": 39.763
+    },
+    {
+     "t": "de",
+     "ini": 40.381
+    },
+    {
+     "t": "dólares",
+     "ini": 40.613
+    }
+   ],
+   "texto": "2025: Estados Unidos terminam em primeiro, com 31 trilhões de dólares."
+  },
+  {
+   "ini": 42.43395833333334,
+   "fim": 45.815000000000005,
+   "palavras": [
+    {
+     "t": "O",
+     "ini": 42.434
+    },
+    {
+     "t": "Brasil",
+     "ini": 42.579
+    },
+    {
+     "t": "terminou",
+     "ini": 43.003
+    },
+    {
+     "t": "em",
+     "ini": 43.539
+    },
+    {
+     "t": "11º",
+     "ini": 43.74
+    },
+    {
+     "t": "Qual",
+     "ini": 44.141
+    },
+    {
+     "t": "país",
+     "ini": 44.454
+    },
+    {
+     "t": "te",
+     "ini": 44.766
+    },
+    {
+     "t": "surpreendeu?",
+     "ini": 44.967
+    }
+   ],
+   "texto": "O Brasil terminou em 11º. Qual país te surpreendeu?"
+  }
+ ],
+ "cenas": [
+  {
+   "id": "abre",
+   "ini": 0,
+   "tremor": 0,
+   "fim": 3.6031250000000004
+  },
+  {
+   "id": "corre",
+   "ini": 3.6031250000000004,
+   "tremor": 0,
+   "fim": 42.373958333333334
+  },
+  {
+   "id": "fim",
+   "ini": 42.373958333333334,
+   "tremor": 0,
+   "fim": 46.11
+  }
+ ],
+ "dur": 46.11,
+ "cores": [
+  "#0b8a6f",
+  "#ffd72e",
+  "#ff7a45"
+ ],
+ "destaque": "#ffd72e",
+ "legendaY": 1530,
+ "corte": false,
+ "selo": "",
+ "semLegenda": [
+  "abre",
+  "fim"
+ ]
+}
