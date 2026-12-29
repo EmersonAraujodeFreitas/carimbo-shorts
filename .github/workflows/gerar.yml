@@ -22,6 +22,9 @@ on:
       link:
         description: Link de um react para comentar (opcional)
         required: false
+      medida:
+        description: formato e segundos, como deitado-180 ou pe-60
+        required: false
       desenho:
         description: sim para um Short com desenhos, sem imagens de IA
         required: false
@@ -42,6 +45,7 @@ env:
   NOVELA: ${{ inputs.novela }}
   UNIVERSO: ${{ inputs.universo }}
   LONGA: ${{ inputs.longa }}
+  MEDIDA: ${{ inputs.medida }}
   LINK: ${{ inputs.link }}
   AJUDA: ${{ inputs.ajuda }}
   DESENHO: ${{ inputs.desenho }}

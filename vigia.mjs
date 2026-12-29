@@ -7,8 +7,10 @@ const { seg } = createRequire(import.meta.url)('./radar.js');
 const H = 36e5, DIA = 864e5;
 const med = a => { const s = [...a].sort((x, y) => x - y); return s.length ? s.length % 2 ? s[s.length >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2 : 0; };
 const nz = t => String(t).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, ' ').trim();
-const NOME = { novela: 'novelinha', react: 'react', dia: 'assuntos do dia', short: 'Short de curiosidade', video: 'vídeo longo' };
-export const tipoDe = (t, dur) => /\bcap(\.|itulo|ítulo)?\s*\d/i.test(t) ? 'novela' : /react|reag/i.test(t) ? 'react' : /assuntos (de|do)|resumo do dia/i.test(t) ? 'dia' : dur > 180 ? 'video' : 'short';
+const NOME = { novela: 'novelinha', react: 'react', dia: 'assuntos do dia', short: 'Short de curiosidade', video: 'vídeo longo', quiz: 'quiz', corrida: 'corrida de dados', escolha: 'isso ou aquilo' };
+// Short: até 3 minutos e em pé (ou quadrado). O resto é vídeo.
+export const formatoDe = (dur, p) => dur > 180 || (+p?.embedWidth > +p?.embedHeight) ? 'video' : 'short';
+export const tipoDe = (t, dur) => /\bcap(\.|itulo|ítulo)?\s*\d/i.test(t) ? 'novela' : /react|reag/i.test(t) ? 'react' : /assuntos (de|do)|resumo do dia/i.test(t) ? 'dia' : /quiz|perguntas|teste rápido/i.test(t) ? 'quiz' : dur > 180 ? 'video' : 'short';
 // Views nas primeiras 24 horas: é a comparação justa entre vídeo novo e vídeo velho.
 export function primeiroDia(v) {
   const r = (v.r || []).filter(x => x[0] - v.em <= 26 * H), u = r.at(-1);
@@ -49,13 +51,13 @@ export async function rodar({ chave, f = fetch, agora = Date.now(), antigo = {},
   const c = (await api('channels', { part: 'snippet,statistics,contentDetails', id })).items?.[0]; if (!c) throw new Error('Canal não encontrado.');
   const ids = []; let pg = '';
   for (let i = 0; i < 2; i++) { const r = await api('playlistItems', { part: 'contentDetails', playlistId: c.contentDetails.relatedPlaylists.uploads, maxResults: '50', ...(pg ? { pageToken: pg } : {}) }).catch(e => { if (/notFound/i.test(e.message)) return { items: [] }; throw e; }); ids.push(...r.items.map(x => x.contentDetails.videoId)); pg = r.nextPageToken; if (!pg) break; }
-  const vs = []; for (let i = 0; i < ids.length; i += 50) vs.push(...((await api('videos', { part: 'snippet,statistics,contentDetails', id: ids.slice(i, i + 50).join(','), maxResults: '50' })).items || []));
+  const vs = []; for (let i = 0; i < ids.length; i += 50) vs.push(...((await api('videos', { part: 'snippet,statistics,contentDetails,player', maxWidth: '720', id: ids.slice(i, i + 50).join(','), maxResults: '50' })).items || []));
   const an = Object.fromEntries((antigo.videos || []).map(v => [v.id, v]));
   const videos = vs.map(v => {
     const a = an[v.id] || {}, t = v.snippet.title, em = Date.parse(v.snippet.publishedAt), dur = seg(v.contentDetails?.duration), n = +v.statistics?.viewCount || 0;
-    const q = fila.find(x => (x.pagina?.titulos || []).some(k => nz(k) === nz(t))), tipo = a.tipo || (q ? q.novela ? 'novela' : q.react ? 'react' : q.tema?.tipo === 'assuntos do dia' ? 'dia' : q.formato === 'video' ? 'video' : 'short' : tipoDe(t, dur));
+    const q = fila.find(x => (x.pagina?.titulos || []).some(k => nz(k) === nz(t))), tipo = a.tipo || (q ? q.novela ? 'novela' : q.react ? 'react' : q.tema?.tipo === 'assuntos do dia' ? 'dia' : ['quiz', 'corrida', 'escolha'].includes(q.tema?.tipo) ? q.tema.tipo : q.formato === 'video' ? 'video' : 'short' : tipoDe(t, dur));
     const novo = agora - em < 3 * DIA, r = [...(a.r || [])]; if (!r.length || novo || agora - r.at(-1)[0] > 20 * H) r.push([agora, n]);
-    const o = { id: v.id, t, em, dur, tipo, cat: a.cat || q?.tema?.cat || '', novela: a.novela || q?.novela?.id || '', v: n, l: +v.statistics?.likeCount || 0, c: +v.statistics?.commentCount || 0, r: r.slice(-160) };
+    const o = { id: v.id, t, em, dur, tipo, f: formatoDe(dur, v.player), cat: a.cat || q?.tema?.cat || '', novela: a.novela || q?.novela?.id || '', v: n, l: +v.statistics?.likeCount || 0, c: +v.statistics?.commentCount || 0, r: r.slice(-160) };
     const ref = [...o.r].reverse().find(x => agora - x[0] >= 5 * H) || [em, 0]; o.ritmo = Math.max(0, Math.round((n - ref[1]) / Math.max(1, (agora - ref[0]) / H) * 10) / 10);
     const p = a.v24 ?? primeiroDia(o); if (p != null) o.v24 = p; return o;
   }).sort((a, b) => b.em - a.em);

@@ -11,7 +11,13 @@ CATS=['geral','fofoca','politica','futebol','humor','curiosidades','games','musi
 UA={'User-Agent':'Mozilla/5.0 (compatible; CarimboShorts/1.0)','Accept-Language':'pt-BR,pt;q=0.9'}
 class Erro(Exception):pass
 JOGOS=('quiz','corrida','escolha')
-longo=lambda:os.environ.get('TIPO')=='video' or (os.environ.get('TIPO')=='dia' and os.environ.get('LONGA')=='sim')
+import medida
+# "longo": roteiro só com fotos, medido pela duração pedida. O padrão antigo do Short (desenhos ou fotos, 55 s) continua igual.
+longo=lambda:os.environ.get('TIPO')!='novela' and (medida.deitado() or medida.segundos()>70 or medida.segundos()<50)
+def tam():
+    'Falas e palavras (mínimo, máximo) para a duração pedida.'
+    if not longo():return (8,12),(88,145),'9 a 11','95 a 135'
+    w=min(180,medida.segundos())*2.45;f=max(5,round(w/15));return (max(4,f-3),f+4),(int(w*.78),int(w*1.18)),f'{max(4,f-2)} a {f+2}',f'{int(w*.86)} a {int(w*1.08)}'
 def baixa(u,dados=None,cab=None,t=20,lim=3_000_000):
     r=urllib.request.Request(u,data=dados,headers={**UA,**(cab or {})});
     with urllib.request.urlopen(r,timeout=t) as f:b=f.read(lim);return b.decode(f.headers.get_content_charset() or 'utf-8','replace')
@@ -182,7 +188,7 @@ FOCO={'futebol':'futebol e esportes','famosos':'famosos, música, TV e cinema','
 FORA='morte, tragédia, crime, violência, acusação contra pessoa, doença ou vida íntima de alguém, menores de idade, aposta como incentivo, propaganda e política eleitoral'
 def acha_dia():
     """Junta os principais assuntos do dia, cada um com fonte lida de verdade."""
-    cs,ver,rd,ja=candidatos();fo=FOCO.get(os.environ.get('UNIVERSO',''),'');hj=f'{datetime.date.today():%d/%m/%Y}';q=5 if longo() else 4
+    cs,ver,rd,ja=candidatos();fo=FOCO.get(os.environ.get('UNIVERSO',''),'');hj=f'{datetime.date.today():%d/%m/%Y}';q=3 if medida.segundos()<45 else 5 if medida.segundos()>100 else 4
     j=ia(f"""Você é o editor de um resumo diário brasileiro no YouTube. Hoje é {hj}. Escolha 9 assuntos bem diferentes entre si que o Brasil está comentando hoje, do mais forte para o mais fraco.
 {('Só valem assuntos de '+fo+'.') if fo else 'Misture áreas: esporte, famosos, tecnologia, dinheiro, curiosidade, serviço.'}
 {licoes()}
@@ -277,7 +283,8 @@ norma=lambda s:re.sub(r'\W+',' ',str(s).lower()).strip()
 def confere(j,provas,obra=''):
     vid=longo()
     er=[];fs=j.get('falas') if isinstance(j.get('falas'),list) else [];tx=[norma(p['titulo']+' '+p['texto']) for p in provas];out=[];nu=set(re.findall(r'\d+',re.sub(r'(?<=\d)[.](?=\d{3})','',' '.join(p['titulo']+' '+p['texto'] for p in provas))))
-    if not ((20,30) if vid else (8,12))[0]<=len(fs)<=((20,30) if vid else (8,12))[1]:er.append(f"são {len(fs)} falas; use de {'22 a 28' if vid else '9 a 11'}")
+    TF,TP,DF,DP=tam()
+    if not TF[0]<=len(fs)<=TF[1]:er.append(f'são {len(fs)} falas; use de {DF}')
     for i,f in enumerate(fs):
         t=limpo(str((f or {}).get('texto','')))
         if not t:er.append(f'fala {i+1}: sem texto');continue
@@ -298,7 +305,7 @@ def confere(j,provas,obra=''):
             out.append((t,c))
         except (ValueError,KeyError,TypeError,AttributeError) as e:er.append(f'fala {i+1}: cena {e}')
     n=sum(len(t.split()) for t,_ in out)
-    if fs and not er and not ((270,480) if vid else (88,145))[0]<=n<=((270,480) if vid else (88,145))[1]:er.append(f"o texto tem {n} palavras; use de {'300 a 420' if vid else '95 a 135'}")
+    if fs and not er and not TP[0]<=n<=TP[1]:er.append(f'o texto tem {n} palavras; use de {DP}')
     if vid:return er+([] if len(j.get('titulos') or [])>2 else ['dê 3 títulos']),out,[limpo(str(t)) for t in j.get('titulos') or []]
     nc=sum(c['tipo']=='cineminha' for _,c in out);mi=4 if obra else 6
     if len({c['tipo'] for _,c in out})<min(mi,len(out)):er.append(f'varie mais: use pelo menos {mi} tipos de cena diferentes')
@@ -314,7 +321,7 @@ def etiquetas(hs):
     for h in hs:
         h='#'+re.sub(r'\W','',unicodedata.normalize('NFD',str(h)).encode('ascii','ignore').decode()).lower()
         if 3<len(h)<=30 and h not in t and h!='#shorts':t.append(h)
-    return t[:5]+([] if longo() or os.environ.get('LONGA')=='sim' else ['#shorts'])
+    return t[:5]+([] if medida.deitado() or medida.segundos()>180 else ['#shorts'])
 def direcao(P):
     """Com a Cloudflare ligada, troca as cenas prontas por imagens de IA dirigidas fala a fala."""
     R=json.loads((P/'roteiro.json').read_text());b=json.loads((P/'assunto.json').read_text());ob=(b.get('react') or {}).get('obra','');vid=longo()
@@ -343,8 +350,8 @@ JSON: {{"elenco":[{{"nome":"","visual":"em inglês, 25 a 45 palavras, muito espe
         if f.get('bloco'):p['bloco']=f['bloco'];p.pop('placa',None)
         palco[id]=p;f['cena']=id;f.pop('tremor',None);out.append({'id':id,'imagem':limpo(str(q.get('imagem')))[:420],'mostra':f['texto'],'personagens':[x for x in q.get('personagens') or [] if x in el][:3],'plano':q.get('plano'),'quem':''})
     ant={c:f'i{i}' for i,c in enumerate(velho)};R['efeitos']=[{**e,'cena':ant.get(e['cena'],e['cena'])} for e in R.get('efeitos',[])];R['efeitos']=[e for e in R['efeitos'] if e['cena'] in palco];R['palco']=palco;R['corte']=True;R['elenco']={'narrador':{'tipo':'homem jovem','voz':'Puck'}}
-    if vid:R['larg'],R['alt']=1920,1080
-    [p.update(real=True) for p in palco.values()];f=json.loads((P/'ficha.json').read_text());f['realista']=True;(P/'ficha.json').write_text(json.dumps(f,ensure_ascii=False,indent=1));(P/'roteiro.json').write_text(json.dumps(R,ensure_ascii=False,indent=1));(P/'quadros.json').write_text(json.dumps({'sid':'','vert':not vid,'elenco':el,'lugares':{},'quadros':out},ensure_ascii=False,indent=1))
+    if medida.deitado():R['larg'],R['alt']=1920,1080
+    [p.update(real=True) for p in palco.values()];f=json.loads((P/'ficha.json').read_text());f['realista']=True;(P/'ficha.json').write_text(json.dumps(f,ensure_ascii=False,indent=1));(P/'roteiro.json').write_text(json.dumps(R,ensure_ascii=False,indent=1));(P/'quadros.json').write_text(json.dumps({'sid':'','vert':not medida.deitado(),'elenco':el,'lugares':{},'quadros':out},ensure_ascii=False,indent=1))
 def imagens(P):
     import imagem,ilustra
     e_=json.loads((P/'quadros.json').read_text()).get('estilo') if (P/'quadros.json').exists() else ''
@@ -360,7 +367,7 @@ def imagens(P):
     (P/'roteiro.json').write_text(json.dumps(R,ensure_ascii=False,indent=1))
 def roteiro(P):
     b=json.loads((P/'assunto.json').read_text());pv=b['provas'];dia=b.get('dia');num=[{'prova':i,**({'assunto':p['assunto']} if 'assunto' in p else {}),**{k:p[k] for k in('fonte','titulo','texto')}} for i,p in enumerate(pv)];re_=b.get('react')
-    vid=longo()
+    vid=longo();_,_,DF,DP=tam()
     base=f"""Você escreve {'vídeos' if vid else 'YouTube Shorts'} brasileiros que prendem até o fim. Hoje é {datetime.date.today():%d/%m/%Y}.
 Tema: {b['tema']['titulo']}
 Ângulo: {b['angulo']}
@@ -368,14 +375,14 @@ Tema: {b['tema']['titulo']}
 {AVISO}
 {dados(num)}
 REGRAS DO TEXTO
-- {'22 a 28 falas, 300 a 420 palavras no total: abertura com promessa, 4 ou 5 blocos com uma surpresa em cada um, virada e fechamento. No máximo' if vid else '9 a 11 falas, 95 a 135 palavras no total, no máximo'} 18 palavras por fala. Português falado do Brasil, frases simples, ritmo rápido.
+- {DF} falas, {DP} palavras no total{': abertura com promessa, blocos com uma surpresa em cada um, virada e fechamento' if medida.segundos()>100 else ''}. No máximo 18 palavras por fala. Português falado do Brasil, frases simples, ritmo rápido.
 - Fala 1: gancho forte em até 12 palavras, sem saudação. Conte algo que surpreende, verdadeiro e concreto.
 - Uma informação nova por fala. Perto dos 70% vem a virada. A última fala faz uma pergunta que emenda com a primeira.
 - Todo fato vem das provas. Em cada fala com fato, "prova" é o número da prova e "trecho" é uma cópia exata de 4 a 15 palavras dela que sustenta a fala. Em fala só de opinião, pergunta ou ligação, use "prova":"opiniao".
 - Conte com as suas palavras: não copie frases das provas no "texto". O que ainda não é certo, trate como possibilidade. Atribua o que for declaração de alguém.
 - Sem acusação, ofensa, conselho de saúde ou de dinheiro, sem tomar lado em política e sem promessa falsa.
-{'- É um comentário em primeira pessoa do narrador do canal, com opinião própria e humor respeitoso. Nunca fale em robô ou mascote. Cite o streamer pelo nome uma vez. Não invente a reação dele nem o que ele disse. Sem contar o final da obra.\n- O formato é o cineminha: uma turma de amigos assistindo pela primeira vez. Use a cena cineminha em 5 ou 6 falas, com emoji e placa diferentes em cada uma, inclusive na primeira. A placa é a reação da turma, como "Que homem é esse?!". As outras falas usam pelo menos 3 outros tipos.' if re_ else ''}
-{f'- É um resumo do dia com {len(dia)} assuntos, na ordem do ângulo. Fala 1: gancho com o assunto mais surpreendente de todos. Depois, cada assunto em bloco: '+('4 a 5 falas' if vid else '2 falas')+' por assunto, sem frase de passagem vazia. Em cada fala, "assunto" é o número dele, ou 0 na abertura e no fechamento. Não diga o número em voz alta. A última fala pergunta qual assunto a pessoa quer ver no próximo vídeo. Os títulos citam os 2 assuntos mais fortes.' if dia else ''}
+{'- É um comentário em primeira pessoa do narrador do canal, com opinião própria e humor respeitoso. Nunca fale em robô ou mascote. Cite o streamer pelo nome uma vez. Não invente a reação dele nem o que ele disse. Sem contar o final da obra.'+('' if vid else '\n- O formato é o cineminha: uma turma de amigos assistindo pela primeira vez. Use a cena cineminha em 5 ou 6 falas, com emoji e placa diferentes em cada uma, inclusive na primeira. A placa é a reação da turma, como "Que homem é esse?!". As outras falas usam pelo menos 3 outros tipos.') if re_ else ''}
+{f'- É um resumo do dia com {len(dia)} assuntos, na ordem do ângulo. Fala 1: gancho com o assunto mais surpreendente de todos. Depois, cada assunto em bloco: '+(f'cerca de {max(1,round((sum(tam()[0])/2-2)/len(dia)))} falas' if vid else '2 falas')+' por assunto, sem frase de passagem vazia. Em cada fala, "assunto" é o número dele, ou 0 na abertura e no fechamento. Não diga o número em voz alta. A última fala pergunta qual assunto a pessoa quer ver no próximo vídeo. Os títulos citam os 2 assuntos mais fortes.' if dia else ''}
 {'CENAS: ignore, deixe cena vazia.' if vid else 'CENAS'+chr(10)+CENAS}
 - Uma cena por fala, que mostre a ideia da fala. Use pelo menos 6 tipos diferentes e nunca o mesmo tipo em seguida. A primeira é {'cineminha' if re_ else 'impacto, numero ou palco'}. A última é pergunta.
 - Pessoa real nunca aparece desenhada nem com fala inventada. Sem marca ou personagem conhecido.

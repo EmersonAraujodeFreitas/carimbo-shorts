@@ -4,7 +4,7 @@ const arq=a=>url[a]?Promise.resolve(url[a]):pega[a]||(pega[a]=(async()=>{const r
 const palavras=(s,c)=>h('p',{className:c},String(s).split(/\s+/).map((w,n)=>{const e=h('span',{},w+' ');e.style.animationDelay=n*.13+'s';return e}));
 function zera(){clearTimeout(t);Object.values(url).forEach(URL.revokeObjectURL);url={};pega={};fila=[];modo='';clipe='';i=0;el?.replaceChildren();if(el)el.hidden=true}
 function monta(){if(el)return;el=$('previa')}
-function recebe(s){monta();if(!el)return;el.hidden=false;el.classList.toggle('deit',!!GE&&(GE.longa||GE.tipo=='video'));
+function recebe(s){monta();if(!el)return;el.hidden=false;el.classList.toggle('deit',!!GE&&(lerM(GE.inp)?.[0]??(GE.longa||GE.tipo=='video')));
  if(s.clipe&&s.clipe!=clipe){const tom=s.etapa=='atores';clipe=s.clipe;arq(clipe).then(u=>{if(!u){clipe='';return}modo='clipe';clearTimeout(t);const v=h('video',{src:u,muted:!som,autoplay:true,loop:true,playsInline:true}),b=h('button',{type:'button',className:'pso',on:{click:()=>{som=!som;v.muted=!som;b.textContent=som?'Tirar o som':'Ouvir';v.play().catch(()=>{})}}},som?'Tirar o som':'Ouvir');el.replaceChildren(h('div',{className:'pq'},v,h('span',{className:'ptag'},tom?'Tomada pronta':'Trailer'),b));v.play().catch(()=>{v.muted=true;som=false;b.textContent='Ouvir';v.play().catch(()=>{})})})}
  if(modo=='clipe')return;const im=(s.imgs||[]).filter(x=>x&&/^c\d+\.jpg$/.test(x.a));im.forEach(x=>arq(x.a));
  const cart=(s.falas||[]).map(([q,f])=>({q,f})),man=(s.linhas||[]).map(l=>l[1]).filter(l=>/^(em alta|escolhido): /.test(l)).map(l=>({q:l.startsWith('em')?'Em alta agora':'Escolhido',f:l.replace(/^[^:]+: /,'')}));

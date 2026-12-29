@@ -1,7 +1,7 @@
 """Formatos animados por código: quiz, corrida de dados e isso ou aquilo. Não usam imagem de IA nem atores."""
 import os,json,random,re,time
 from pathlib import Path
-import paises as pa,figuras
+import paises as pa,figuras,medida
 from andamento import diz
 AQUI=Path(__file__).parent
 TEMAS={'gerais':('Conhecimentos gerais','🧠',['natureza e animais','geografia do mundo','história antiga e grandes invenções','corpo humano e ciência','espaço e planetas','comida, objetos e costumes','arte, música clássica e literatura clássica','esportes: regras e origens','língua portuguesa e palavras','Brasil: natureza e geografia']),
@@ -28,12 +28,13 @@ def dic(j,k):
 def usados():
     try:return _g().historico()
     except Exception:return []
-def salva(P,titulo,cat,tipo,falas,dados,js,pag,cor,porque,fatos=(),capa=None,efeitos=(),legy=1560,sem=(),bpm=112,emojis='',longo=False):
+def salva(P,titulo,cat,tipo,falas,dados,js,pag,cor,porque,fatos=(),capa=None,efeitos=(),legy=1560,sem=(),bpm=112,emojis=''):
+    longo=medida.deitado();leve=medida.segundos()>100
     sem_=random.randrange(9973);nar={'narrador':{'tipo':'narrador','voz':random.choice(['Sadaltager','Charon','Puck']),'jeito':'como apresentador de programa de perguntas, animado, rápido e simpático'}}
     fig=figuras.figuras(emojis) if emojis else {}
     (P/'cenas.js').write_text((AQUI/'jogo.js').read_text()+f"\nliga({json.dumps({'cor':cor,**dados},ensure_ascii=False)},{json.dumps(fig,ensure_ascii=False)});\n{js}".replace('</','<\\/'))
     tons,mel=[([55,55,65.4,49],[4,6,4.76,6,4,7.13,6,4.76]),([49,58.27,65.4,58.27],[4,4.76,6,8,6,4.76,4,6]),([55,65.4,73.42,49],[4,6,8,6,7.13,6,4.76,4])][sem_%3]
-    (P/'roteiro.json').write_text(json.dumps({'titulo':titulo,'cat':cat,'jogo':True,'vozreserva':True,**({'larg':1920,'alt':1080,'leve':True,'volume':.17} if longo else {}),'velocidade':1.14,'elenco':nar,'bpm':bpm,'tons':tons,'melodia':mel,'semente':sem_,'cores':[cor[1],cor[2],cor[3]],'destaque':cor[2],'legendaY':legy,'semLegenda':list(sem),'capa':capa or 1.2,'falas':falas,'efeitos':list(efeitos)},ensure_ascii=False,indent=1))
+    (P/'roteiro.json').write_text(json.dumps({'titulo':titulo,'cat':cat,'jogo':True,'vozreserva':True,**({'larg':1920,'alt':1080} if longo else {}),**({'leve':True,'volume':.17 if medida.segundos()>240 else .24} if leve else {}),'velocidade':1.14,'elenco':nar,'bpm':bpm,'tons':tons,'melodia':mel,'semente':sem_,'cores':[cor[1],cor[2],cor[3]],'destaque':cor[2],'legendaY':legy,'semLegenda':list(sem),'capa':capa or 1.2,'falas':falas,'efeitos':list(efeitos)},ensure_ascii=False,indent=1))
     pag['titulos']=[t[:95] for t in pag['titulos']]
     (P/'ficha.json').write_text(json.dumps({'tema':{'titulo':titulo,'cat':cat,'tipo':tipo},'porque':porque,'pagina':pag,'comercial':{'fixado':pag.pop('fixado'),'respostas':pag.pop('respostas',[]),'autorizacao':'Este vídeo é todo original. Não precisa de autorização.'},'espiao':{'fatos':list(fatos)[:8],'ja_fizeram':[],'brecha':porque,'cuidado':'Assista antes de programar.'}},ensure_ascii=False,indent=1))
     (P/'jogo.json').write_text('1');print('  jogo:',titulo,len(falas),'falas')
@@ -41,8 +42,9 @@ def salva(P,titulo,cat,tipo,falas,dados,js,pag,cor,porque,fatos=(),capa=None,efe
 def _opcoes(certa,erradas):
     o=[certa]+erradas;random.shuffle(o);return o,o.index(certa)
 def _paises(modo,n):
+    if n!=5:n=min(n,100)
     ps=[p for p in pa.P if p['dif'] and not (modo=='capitais' and (p['nome'] in p['cap'] or p['nome']=='Uruguai'))];esc=[]
-    if n>5:esc=sorted(random.sample(ps,min(n,len(ps))),key=lambda p:p['dif'])
+    if n!=5:esc=sorted(random.sample(ps,min(n,len(ps))),key=lambda p:p['dif'])
     else:
         for d,q in((1,2),(2,2),(3,1)):esc+=random.sample([p for p in ps if p['dif']==d],q)
     r=[];k='nome' if modo=='bandeiras' else 'cap'
@@ -73,7 +75,7 @@ JSON: {{"titulo":"tema em até 26 letras","perguntas":[{{"pergunta":"","emojis":
         x,y=a.get(i,(-1,0)),b.get(i,(-1,0))
         if x[0]==y[0]==q['certa']:ok.append(q if x[1] and y[1] else {**q,'curta':q['op'][q['certa']]+'!'})
     return ok,g.limpo(str(j.get('titulo') or ''))[:30]
-def _ia(modo,aj,n=5):
+def _ia(modo,aj,n=5,curto=True):
     from concurrent.futures import ThreadPoolExecutor
     import agentes;agentes.agente('checa','vez','respondendo o quiz sem ver o gabarito');sub=list(TEMAS[modo][2]) if modo in TEMAS else ['ditados populares','filmes e desenhos','comidas','expressões do dia a dia','lugares e viagens'];random.shuffle(sub);bom=[];tit='';ch=lambda t:re.sub(r'[^a-zà-ú0-9 ]','',t.lower());ant=[];erro=None
     def soma(ok):
@@ -82,11 +84,11 @@ def _ia(modo,aj,n=5):
             if any(r==b['_r'] and (len(w&b['_w'])>1 or modo=='emojis') or len(w&b['_w'])>=.75*max(1,min(len(w),len(b['_w']))) and r==b['_r'] for b in bom):continue
             if ch(q['pergunta']) in ant and modo!='emojis':continue
             ant.append(ch(q['pergunta']));bom.append({**q,'_w':w,'_r':r})
-    if n<=5:
+    if n<=12:
         for v in range(3):
-            try:ok,t=_lote(modo,'' if aj else random.choice(sub) if modo!='gerais' else '',aj,9,usados()[:30]);soma(ok);tit=tit or t
+            try:ok,t=_lote(modo,'' if aj else random.choice(sub) if modo!='gerais' else '',aj,n+6 if n>5 else 9,usados()[:30]+[b['op'][b['certa']] for b in bom]);soma(ok);tit=tit or t
             except (ValueError,TypeError,KeyError):continue
-            if len(bom)>=5:break
+            if len(bom)>=n:break
     else:
         # levas ao mesmo tempo, cada uma com um pedaço diferente do tema
         for v in range(4):
@@ -102,66 +104,64 @@ def _ia(modo,aj,n=5):
                 else:soma(ok)
             diz(8+v*4,None,[f'{min(n,len(bom))} de {n} perguntas aprovadas na prova cega'],ja=True)
     agentes.agente('checa','ok' if len(bom)>=min(n,5) else 'volta',f'{len(bom)} perguntas passaram na prova cega')
-    if len(bom)<(5 if n<=5 else 40):raise erro if isinstance(erro,_g().Erro) else _g().Erro('As perguntas não passaram na conferência. Toque em Gerar de novo ou escolha Bandeiras ou Capitais.')
+    if len(bom)<max(3,round(n*(.8 if n<=12 else .5))):raise erro if isinstance(erro,_g().Erro) else _g().Erro('As perguntas não passaram na conferência. Toque em Gerar de novo ou escolha Bandeiras ou Capitais.')
     r=[]
-    for q in sorted(bom,key=lambda q:q['dif'])[:n] if n<=5 else sorted(bom[:n],key=lambda q:q['dif']):o,c=_opcoes(q['op'][q['certa']],[x for i,x in enumerate(q['op']) if i!=q['certa']]);r.append({'emojis':figuras.RE.findall(q['emojis'])[:4 if modo=='emojis' else 1],'texto':q['pergunta'],'op':o,'certa':c,'dif':q['dif'],'res':q['curta'] if n<=5 else q['op'][q['certa']]+'!','fato':q['pergunta']+' '+q['curta']})
-    return r,(tit if n<=5 and modo=='emojis' or aj and tit else NOMES[modo])
+    for q in sorted(bom,key=lambda q:q['dif'])[:n] if n<=5 else sorted(bom[:n],key=lambda q:q['dif']):o,c=_opcoes(q['op'][q['certa']],[x for i,x in enumerate(q['op']) if i!=q['certa']]);r.append({'emojis':figuras.RE.findall(q['emojis'])[:4 if modo=='emojis' else 1],'texto':q['pergunta'],'op':o,'certa':c,'dif':q['dif'],'res':q['curta'] if curto else q['op'][q['certa']]+'!','fato':q['pergunta']+' '+q['curta']})
+    return r,(tit if aj and tit else NOMES[modo])
 def quiz(P,modo,aj):
-    lg=os.environ.get('LONGA','')=='sim';n=100 if lg else 5
     if modo not in NOMES:modo=random.choice(['bandeiras','capitais'])
-    diz(5,'assunto',['montando o quiz: '+NOMES[modo]+(', 100 perguntas' if lg else '')],ja=True);ts=NOMES[modo];pais=modo in('bandeiras','capitais')
+    s=medida.segundos();pais=modo in('bandeiras','capitais');lg=s>75;n=100 if s>=720 else min(100,round((s-12)/(6.9 if modo=='bandeiras' else 7.7))) if lg else max(3,round((s-6)/(6.3 if pais else 8.2)));diz(5,'assunto',[f'montando o quiz: {NOMES[modo]}, {n} perguntas'],ja=True);ts=NOMES[modo]
     if pais:qs=_paises(modo,n)
     else:
-        qs,ts=_ia(modo,aj,n)
+        qs,ts=_ia(modo,aj,n,not lg)
         if lg and modo in('gerais','geografia') and len(qs)<n:
             fa=n-len(qs)
             for q in _paises('capitais',100)[:fa]:qs.append({**q,'texto':f"Qual é a capital {pa.de(q['texto'])} {q['texto']}?"})
             qs.sort(key=lambda q:q['dif'])
     n=len(qs);per={'bandeiras':['De que país é esta bandeira?','E esta aqui?','Agora ficou mais difícil.','Esta é bem difícil.','A última é para gênios.']}.get(modo)
-    ab=f'{n} perguntas de {ts.lower()}. Quatro alternativas e quatro segundos para cada uma. Pegue papel e caneta, conte seus acertos, e vamos começar!' if lg else random.choice({'bandeiras':['Você reconhece estas cinco bandeiras?','Duvido você acertar estas cinco bandeiras.'],'capitais':['Duvido você saber estas cinco capitais.','Quantas capitais você acerta de cinco?'],'emojis':['Duvido você decifrar estes cinco emojis.','Descubra a resposta só pelos emojis.']}.get(modo,['Duvido você acertar estas cinco perguntas.','Cinco perguntas. Quantas você acerta?']))
+    ab=f'{n} perguntas de {ts.lower()}. Quatro alternativas e quatro segundos para cada uma. Pegue papel e caneta, conte seus acertos, e vamos começar!' if lg else random.choice({'bandeiras':[f'Você reconhece estas {n} bandeiras?',f'Duvido você acertar estas {n} bandeiras.'],'capitais':[f'Duvido você saber estas {n} capitais.'],'emojis':['Duvido você decifrar todos estes emojis.','Descubra a resposta só pelos emojis.']}.get(modo,[f'Duvido você acertar estas {n} perguntas.',f'{n} perguntas. Quantas você acerta?']))
     seg=4 if lg else 3;falas=[{'cena':'abre','texto':ab,'pausa':.25}];ef=[{'cena':'abre','som':'tcham','em':.1,'vol':.35}];js="CENAS.abre=abreQuiz;CENAS.fim=fimQuiz;"
     for i,q in enumerate(qs):
         c=f'q{i}';cap=q.get('img') and q['texto'] and not q['texto'].endswith('?')
-        per_=(per[i] if not lg else random.choice(['Que bandeira é esta?','De que país é esta?','E esta bandeira?','Qual é este país?','E esta aqui?'])) if per else f"Qual é a capital {pa.de(q['texto'])} {q['texto']}?" if cap else q['texto']
-        if lg and i in(n//4,n//2,3*n//4):per_={n//4:'Um quarto do caminho. ',n//2:'Chegamos na metade! ',3*n//4:'Reta final. '}[i]+per_
+        per_=((per[i] if n==5 else per[min(i,2)] if i<n-1 else per[4]) if not lg else random.choice(['Que bandeira é esta?','De que país é esta?','E esta bandeira?','Qual é este país?','E esta aqui?'])) if per else f"Qual é a capital {pa.de(q['texto'])} {q['texto']}?" if cap else q['texto']
+        if n>=40 and i in(n//4,n//2,3*n//4):per_={n//4:'Um quarto do caminho. ',n//2:'Chegamos na metade! ',3*n//4:'Reta final. '}[i]+per_
         falas+=[{'cena':c,'texto':per_,'pausa':seg+.15},{'cena':c,'texto':q['res'],'pausa':.4 if lg else .55}];js+=f"CENAS.{c}=(x,u,d)=>pergunta(x,u,d,{i});"
         ef+=[{'cena':c,'som':'tique','fala':1,'em':-3+k,'vol':.5 if not lg else .35} for k in range(3)]+[{'cena':c,'som':'acerto','fala':1,'em':-.02,'vol':.6 if not lg else .45}]
-        if cap:q['texto']=f"Qual é a capital {pa.de(q['texto'])} {q['texto']}?" if lg else 'Capital: '+q['texto']
-        elif lg and not q['texto']:q['texto']='De que país é esta bandeira?'
+        if cap:q['texto']=f"Qual é a capital {pa.de(q['texto'])} {q['texto']}?" if medida.deitado() else 'Capital: '+q['texto']
+        elif medida.deitado() and not q['texto']:q['texto']='De que país é esta bandeira?'
     falas.append({'cena':'fim','texto':f'Fim! Quantas você acertou de {n}? Conta nos comentários, e se inscreva para o próximo desafio.' if lg else random.choice(['Quantas você acertou? Conta nos comentários.','Acertou quantas? Comenta e desafia um amigo.'])});ef.append({'cena':'fim','som':'tcham','em':.05,'vol':.4})
     d5=qs[-1]['fato'];nq=sum('uiz' in str(t) or 'perguntas' in str(t) for t in usados())+1
-    if lg:tit=[f'{n} PERGUNTAS de {ts} com 4 alternativas: quantas você acerta?',f'Quiz de {ts}: {n} perguntas e respostas',f'Você acerta 50? {n} perguntas de {ts.lower()}']
+    if lg:tit=[f'{n} PERGUNTAS de {ts} com 4 alternativas: quantas você acerta?',f'Quiz de {ts}: {n} perguntas e respostas',f'Você acerta metade? {n} perguntas de {ts.lower()}']
     else:
-        tit={'bandeiras':['Você acerta as 5 BANDEIRAS? A última é a mais difícil','Quiz de bandeiras: de que país é esta?','Teste rápido: 5 bandeiras em 40 segundos'],'capitais':['Você sabe estas 5 CAPITAIS? A última é difícil','Quiz de capitais: quantas você acerta?','Teste rápido: 5 capitais do mundo em 40 segundos'],'emojis':['Adivinhe só pelos EMOJIS: quantos você acerta?','Quiz de emojis: a última é difícil','Você decifra estes 5 desafios de emojis?']}.get(modo,[f'Quiz: {ts}. Você acerta as 5?',f'5 perguntas de {ts.lower()}: quantas você ACERTA?','Teste rápido: a última pergunta é difícil']);random.shuffle(tit)
-    pag={'titulos':tit,'descricao':f"Quiz de {ts.lower()} com {n} perguntas, 4 alternativas e {seg} segundos para responder cada uma. Conte nos comentários quantas você acertou e marque um amigo para tentar também."+('\n\n{capitulos}' if lg else '')+('\n\nBandeiras: projeto flag-icons.' if pais else ''),'hashtags':['#quiz','#desafio',{'bandeiras':'#bandeiras','capitais':'#geografia'}.get(modo,'#'+re.sub(r'\W','',ts.lower())),'#curiosidades','#perguntaserespostas' if lg else '#shorts'],'busca':['quiz','quiz de '+ts.lower(),f'{n} perguntas' if lg else 'teste rápido','perguntas e respostas','conhecimentos gerais','quiz brasil','teste de conhecimento'],'fixado':f'Quantas você acertou de {n}? Seja sincero.','respostas':[{'cliente':'Acertei todas','resposta':'Muito bom! Qual tema você quer no próximo quiz?'},{'cliente':'Errei a última','resposta':'Ela era a mais difícil mesmo. '+d5}]}
-    salva(P,f'Quiz {nq}: {n} perguntas de {ts.lower()}' if lg else f'Quiz {nq}: {ts}','curiosidades','quiz',falas,{'qs':qs,'tema':ts,'seg':seg},js,pag,random.choice(CORES),f'Quiz prende até o fim e gera comentário. Tema: {ts}.'+(' Vídeo longo soma muitas horas assistidas.' if lg else ''),[{'fato':q['fato'],'fonte':'lista de países' if q.get('img') else 'conferida por 2 robôs','url':''} for q in qs],capa={'cena':'abre','em':2.5} if lg else {'cena':'q0','em':1.6},efeitos=ef,sem=['abre','fim']+[f'q{i}' for i in range(n)],bpm=100 if lg else 116,emojis=''.join(''.join(q.get('emojis',[])) for q in qs)+'🏆🤔🔥🧠😅🎯',longo=lg)
+        tit={'bandeiras':[f'Você acerta as {n} BANDEIRAS? A última é a mais difícil','Quiz de bandeiras: de que país é esta?',f'Teste rápido: {n} bandeiras'],'capitais':[f'Você sabe estas {n} CAPITAIS? A última é difícil','Quiz de capitais: quantas você acerta?',f'Teste rápido: {n} capitais do mundo'],'emojis':['Adivinhe só pelos EMOJIS: quantos você acerta?','Quiz de emojis: a última é difícil',f'Você decifra estes {n} desafios de emojis?']}.get(modo,[f'Quiz: {ts}. Você acerta as {n}?',f'{n} perguntas de {ts.lower()}: quantas você ACERTA?','Teste rápido: a última pergunta é difícil']);random.shuffle(tit)
+    pag={'titulos':tit,'descricao':f"Quiz de {ts.lower()} com {n} perguntas, 4 alternativas e {seg} segundos para responder cada uma. Conte nos comentários quantas você acertou e marque um amigo para tentar também."+('\n\n{capitulos}' if n>=40 else '')+('\n\nBandeiras: projeto flag-icons.' if pais else ''),'hashtags':['#quiz','#desafio',{'bandeiras':'#bandeiras','capitais':'#geografia'}.get(modo,'#'+re.sub(r'\W','',ts.lower())),'#curiosidades','#perguntaserespostas' if medida.deitado() or s>180 else '#shorts'],'busca':['quiz','quiz de '+ts.lower(),f'{n} perguntas' if lg else 'teste rápido','perguntas e respostas','conhecimentos gerais','quiz brasil','teste de conhecimento'],'fixado':f'Quantas você acertou de {n}? Seja sincero.','respostas':[{'cliente':'Acertei todas','resposta':'Muito bom! Qual tema você quer no próximo quiz?'},{'cliente':'Errei a última','resposta':'Ela era a mais difícil mesmo. '+d5}]}
+    salva(P,f'Quiz {nq}: {n} perguntas de {ts.lower()}' if lg else f'Quiz {nq}: {ts}','curiosidades','quiz',falas,{'qs':qs,'tema':ts,'seg':seg},js,pag,random.choice(CORES),f'Quiz prende até o fim e gera comentário. Tema: {ts}.'+(' Vídeo longo soma muitas horas assistidas.' if lg else ''),[{'fato':q['fato'],'fonte':'lista de países' if q.get('img') else 'conferida por 2 robôs','url':''} for q in qs],capa={'cena':'abre','em':2.2} if medida.deitado() else {'cena':'q0','em':1.6},efeitos=ef,sem=['abre','fim']+[f'q{i}' for i in range(n)],bpm=100 if lg else 116,emojis=''.join(''.join(q.get('emojis',[])) for q in qs)+'🏆🤔🔥🧠😅🎯')
 # ---------- isso ou aquilo ----------
 DIL='''Viajar para o passado|🏛️|Viajar para o futuro|🚀;Nunca mais comer doce|🍫|Nunca mais comer salgado|🍟;Falar todas as línguas|💬|Falar com os animais|🐶;Morar na praia|🏖️|Morar na montanha|🏔️;Ter dinheiro infinito|💰|Ter tempo infinito|⏳;Voar|🦅|Ficar invisível|👻;Viver sem internet|📵|Viver sem música|🔇;Só pizza para sempre|🍕|Só hambúrguer para sempre|🍔;Verão o ano todo|☀️|Inverno o ano todo|❄️;Ler pensamentos|🧠|Ver o futuro|🔮;Ter um dragão|🐉|Ter um dinossauro|🦖;Acordar cedo sempre|🌅|Dormir tarde sempre|🌙;Ser famoso|🌟|Ser anônimo e rico|🕶️;Viver no espaço|🛸|Viver no fundo do mar|🐙;Perder o celular|📱|Perder a carteira|👛;Um milhão agora|💵|Mil por dia para sempre|📈;Nunca mais ver filmes|🎬|Nunca mais ver séries|📺;Ter 10 cachorros|🐕|Ter 10 gatos|🐈;Ser super forte|💪|Ser super rápido|⚡;Café para sempre|☕|Refrigerante para sempre|🥤;Nunca sentir frio|🧊|Nunca sentir calor|🔥;Saber tudo|📚|Ter tudo|🎁;Chocolate|🍫|Sorvete|🍦;Carro voador|🚗|Teletransporte|🌀;Rir em hora errada|😂|Chorar em hora errada|😭;Viver 200 anos|🎂|Voltar aos 10 anos|🧒;Férias em Paris|🗼|Férias na Disney|🎢;Nunca mais pegar fila|🚶|Nunca mais pegar trânsito|🚦'''
 def escolha(P,modo,aj):
-    diz(5,'assunto',['escolhendo os dilemas'],ja=True);ps=[]
-    if len(aj)>3:
+    n=max(3,min(48,round((medida.segundos()-6)/6.1)));diz(5,'assunto',[f'escolhendo {n} dilemas'],ja=True);ps=[];b=[d.strip().split('|') for d in DIL.split(';')];b=[d for d in b if figuras.nome(d[1]) and figuras.nome(d[3])];random.shuffle(b)
+    for _ in range(1+(n>20)+(n>38) if len(aj)>3 or n>len(b) else 0):
         g=_g()
-        try:j=dic(g.ia(f"""Crie 9 dilemas divertidos de "o que você prefere" para um Short brasileiro{f' sobre: {aj}' if aj else ''}. As duas opções precisam ser igualmente tentadoras ou igualmente ruins, para dividir os comentários. Nada de política, religião, corpo, sexo, violência, crianças ou marca. Cada opção com até 26 letras e 1 emoji comum que a represente. JSON: {{"dilemas":[{{"a":"","ea":"","b":"","eb":""}}]}}""",1),'dilemas')
+        try:j=dic(g.ia(f"""Crie {min(26,n+4)} dilemas divertidos de "o que você prefere" para um Short brasileiro{f' sobre: {aj}' if aj else ''}. As duas opções precisam ser igualmente tentadoras ou igualmente ruins, para dividir os comentários. Nada de política, religião, corpo, sexo, violência, crianças ou marca. Cada opção com até 26 letras e 1 emoji comum que a represente. Não repita: {json.dumps([p[0] for p in ps][:40],ensure_ascii=False)}. JSON: {{"dilemas":[{{"a":"","ea":"","b":"","eb":""}}]}}""",1),'dilemas')
         except Exception as e:print('  dilemas:',e);j={}
         for d in j.get('dilemas') or []:
             try:
                 e=[next(x for x in figuras.RE.findall(str(d[k])) if figuras.nome(x)) for k in('ea','eb')];t=[g.limpo(re.sub(figuras.RE,'',str(d[k])))[:30] for k in('a','b')]
-                if all(2<len(x) for x in t):ps.append([t[0],e[0],t[1],e[1]])
+                if all(2<len(x) for x in t) and not any(t[0].lower()==p[0].lower() for p in ps):ps.append([t[0],e[0],t[1],e[1]])
             except (KeyError,StopIteration):continue
         if ps:
             import agentes
             try:pr=agentes.guardiao(g.ia,g.dados,{'dilemas':ps})
             except Exception:pr=None
             if pr and pr[1]:ps=[p for p in ps if not any(p[0].lower() in x.lower() or p[2].lower() in x.lower() for x in pr[1])]
-    if len(ps)<6:
-        b=[d.strip().split('|') for d in DIL.split(';')];b=[d for d in b if figuras.nome(d[1]) and figuras.nome(d[3])];random.shuffle(b);ps+=[d for d in b if d not in ps][:6-len(ps)]
-    ps=ps[:6];falas=[{'cena':'abre','texto':random.choice(['O que você prefere? Você só tem três segundos.','Isso ou aquilo? Responda sem pensar.']),'pausa':.25}];ef=[{'cena':'abre','som':'tcham','em':.1,'vol':.35}];js='CENAS.abre=abreEscolha;CENAS.fim=fimEscolha;'
+    if len(ps)<n:ps+=[d for d in b if d not in ps][:n-len(ps)]
+    ps=ps[:n];n=len(ps);falas=[{'cena':'abre','texto':random.choice(['O que você prefere? Você só tem três segundos.','Isso ou aquilo? Responda sem pensar.']),'pausa':.25}];ef=[{'cena':'abre','som':'tcham','em':.1,'vol':.35}];js='CENAS.abre=abreEscolha;CENAS.fim=fimEscolha;'
     for i,(a,_,b,_) in enumerate(ps):
         c=f'q{i}';falas+=[{'cena':c,'texto':a+'...','pausa':.18},{'cena':c,'texto':'ou '+b[0].lower()+b[1:]+'?','pausa':2.7}];js+=f"CENAS.{c}=(x,u,d)=>dilema(x,u,d,{i});";ef+=[{'cena':c,'som':'baque','fala':1,'em':0,'vol':.35}]+[{'cena':c,'som':'tique','fim':1,'em':.4+k*.75,'vol':.45} for k in range(3)]
-    falas.append({'cena':'fim','texto':'Comente suas seis escolhas. Vamos ver se a gente combina.'});ef.append({'cena':'fim','som':'tcham','em':.05,'vol':.4});a,b=ps[0][0],ps[0][2];n=sum('Isso ou aquilo' in str(t) for t in usados())
-    tit=[f'{a} ou {b[0].lower()+b[1:]}? Responda em 3 SEGUNDOS','O que você prefere? 6 dilemas para responder rápido','Isso ou aquilo: 6 escolhas IMPOSSÍVEIS']
-    pag={'titulos':tit,'descricao':'Seis dilemas, três segundos para cada um. Comente suas escolhas na ordem e veja quem pensa igual a você.','hashtags':['#issoouaquilo','#oquevoceprefere','#desafio','#quiz','#shorts'],'busca':['o que você prefere','isso ou aquilo','dilemas','desafio de escolhas','você prefere'],'fixado':f'Primeira: {a} ou {b[0].lower()+b[1:]}?','respostas':[{'cliente':'Difícil demais','resposta':'Qual foi o mais difícil para você?'}]}
-    salva(P,f'Isso ou aquilo {n+1}: {a} ou {b[0].lower()+b[1:]}','curiosidades','escolha',falas,{'ds':ps},js,pag,random.choice(CORES),'Dilema rápido divide opiniões e enche os comentários.',capa={'cena':'q0','em':1.9},efeitos=ef,sem=['abre','fim']+[f'q{i}' for i in range(6)],bpm=120,emojis=''.join(p[1]+p[3] for p in ps)+'🤔🔥💬')
+    falas.append({'cena':'fim','texto':'Comente suas escolhas. Vamos ver se a gente combina.' if n<=6 else 'Qual foi a escolha mais difícil? Comente o número dela.'});ef.append({'cena':'fim','som':'tcham','em':.05,'vol':.4});a,b=ps[0][0],ps[0][2];nq=sum('Isso ou aquilo' in str(t) for t in usados())
+    tit=[f'{a} ou {b[0].lower()+b[1:]}? Responda em 3 SEGUNDOS','O que você prefere? dilemas para responder rápido',f'Isso ou aquilo: {n} escolhas IMPOSSÍVEIS']
+    pag={'titulos':tit,'descricao':f'{n} dilemas, três segundos para cada um. Comente suas escolhas na ordem e veja quem pensa igual a você.','hashtags':['#issoouaquilo','#oquevoceprefere','#desafio','#quiz',*(['#shorts'] if not medida.deitado() and medida.segundos()<=180 else ['#desafiobrasil'])],'busca':['o que você prefere','isso ou aquilo','dilemas','desafio de escolhas','você prefere'],'fixado':f'Primeira: {a} ou {b[0].lower()+b[1:]}?','respostas':[{'cliente':'Difícil demais','resposta':'Qual foi o mais difícil para você?'}]}
+    salva(P,f'Isso ou aquilo {nq+1}: {a} ou {b[0].lower()+b[1:]}','curiosidades','escolha',falas,{'ds':ps},js,pag,random.choice(CORES),'Dilema rápido divide opiniões e enche os comentários.',capa={'cena':'q0','em':1.9},efeitos=ef,sem=['abre','fim']+[f'q{i}' for i in range(n)],bpm=120,emojis=''.join(p[1]+p[3] for p in ps)+'🤔🔥💬')
 # ---------- corrida de dados ----------
 IND={'populacao':('SP.POP.TOTL','População','pessoas','Os países com mais gente','quem tem mais gente',1960),'pib':('NY.GDP.MKTP.CD','Economia (PIB)','dólares','As maiores economias','quem produz mais riqueza',1970),'exporta':('TX.VAL.MRCH.CD.WT','Exportações','dólares','Os maiores exportadores','quem mais exporta',1970),'voos':('IS.AIR.PSGR','Viajantes de avião','passageiros','Os campeões de viagens de avião','quem mais transporta gente de avião',1973),'cidades':('SP.URB.TOTL','População nas cidades','pessoas','As maiores populações urbanas','quem tem mais gente morando em cidades',1960),'celular':('IT.CEL.SETS','Linhas de celular','linhas','Os países com mais celulares','quem tem mais celulares',1995)}
 REG={'mundo':('','do mundo'),'latina':('LCN','da América Latina'),'africa':('SSF','da África Subsaariana'),'europa':('ECS','da Europa e Ásia Central')}
@@ -207,23 +207,25 @@ def corrida(P,modo,aj,fonte=None):
             # só conta ultrapassagem que se mantém nos 2 anos seguintes, contra um país que já tinha dado
             b=next((x for x in T[n-1][:pos+1] if x in T[n] and T[n].index(x)>pos),None)
             if b and T[n+1][:pos+1].count(a) and T[n+2][:pos+1].count(a):ev.append((n,(60 if pos==0 else 22-pos*3)+(18 if 'BR' in(a,b) else 0)+random.random()*3,a,b,pos))
-    ev.sort(key=lambda e:-e[1]);esc=[];mn=max(3,(y1-y0)//9)
+    ev.sort(key=lambda e:-e[1]);esc=[];sg=medida.segundos();qe=max(1,min(26,round((sg-19)/5.2)));mn=max(1,min((y1-y0)//9 if qe<6 else 99,round((y1-y0)/(qe*1.5+1))))
     for e in ev:
-        if len(esc)<5 and all(abs(e[0]-x[0])>=mn for x in esc) and mn<=e[0]<=len(T)-1-mn//2 and not any({e[2],e[3]}=={x[2],x[3]} for x in esc):esc.append(e)
+        if len(esc)<qe and all(abs(e[0]-x[0])>=mn for x in esc) and mn<=e[0]<=len(T)-1-mn//2 and not any({e[2],e[3]}=={x[2],x[3]} for x in esc):esc.append(e)
     esc.sort();pl=lambda k,v:v+('m' if k in('US','NL','PH','AE','MV','SC','KM') else '');l0=T[0][0];l1=T[-1][0];F=[(0,f'Em {y0}, {N[l0]} {pl(l0,'lidera')} com {valor(S[l0][0],un)}.')]
     for n,_,a,b,pos in esc:F.append((n,f'{y0+n}: {N[a]} {pl(a,'passa')} {N[b]} e {pl(a,'assume')} a liderança!' if pos==0 else random.choice([f'{y0+n}: {N[a]} {pl(a,'ultrapassa')} {N[b]} e {pl(a,'chega')} ao {ORD[pos]} lugar.',f'Em {y0+n}, {N[a]} {pl(a,'deixa')} {N[b]} para trás.'])))
-    if len(F)<4:
-        for n in(len(T)//3,len(T)*2//3):
-            if all(abs(n-x[0])>=mn for x in F):F.append((n,f'Em {y0+n}, o top 3 é {N[T[n][0]]}, {N[T[n][1]]} e {N[T[n][2]]}.'))
+    if len(F)<qe+1:
+        k=max(3,min(12,qe))
+        for n in [len(T)*i//k for i in range(1,k)]:
+            if len(F)<qe+1 and all(abs(n-x[0])>=max(2,mn) for x in F) and n<len(T)-2:F.append((n,f'Em {y0+n}, o top 3 é {N[T[n][0]]}, {N[T[n][1]]} e {N[T[n][2]]}.'))
         F.sort()
     F.append((len(T)-1,f'{y1}: {N[l1]} {pl(l1,'termina')} em primeiro, com {valor(S[l1][-1],un)}.'))
     br=T[-1].index('BR')+1 if 'BR' in T[-1] and r!='europa' and r!='africa' else 0;falas=[{'cena':'abre','texto':f"{oq[0].upper()+oq[1:]}? A corrida {'do mundo todo' if r=='mundo' else lug}, ano a ano.",'pausa':.2}]
-    for k,(n,t) in enumerate(F):falas.append({'cena':'corre','texto':t,'dito':t.replace(':',','),'pausa':1.5 if k<len(F)-1 else 1.1})
+    falado=sum(len(t) for _,t in F)/14.5+8;pz=max(.9,min(6,(sg-falado)/len(F)))
+    for k,(n,t) in enumerate(F):falas.append({'cena':'corre','texto':t,'dito':t.replace(':',','),'pausa':round(pz,2) if k<len(F)-1 else 1.1})
     fim=(f'O Brasil terminou em {ORD[br-1]}. ' if 1<br<=10 else ''  if br==1 else f'O Brasil terminou em {br}º. ' if 0<br<=100 else '')+'Qual país te surpreendeu?';falas.append({'cena':'fim','texto':fim,'dito':re.sub(r'(\d+)º',lambda m:ordinal(int(m[1])),fim)})
     dados={'tit':f'{tit} {lug}','nm':nm,'un':un,'y0':y0,'y1':y1,'v':{k:[None if v is None else float(f'{v:.5g}') for v in S[k]] for k in quem},'n':{k:N[k] for k in quem},'f':{k:pa.bandeira(k.lower()) for k in quem},'anc':[n for n,_ in F],'br':br,'fim':T[-1][:10]}
     ef=[{'cena':'abre','som':'tcham','em':.1,'vol':.35}]+[{'cena':'corre','som':'sino' if k else 'pop','fala':k,'em':-.05,'vol':.4} for k in range(1,len(F))]+[{'cena':'fim','som':'tcham','em':.05,'vol':.4}]
-    pag={'titulos':[f'{tit} {lug}: {y0} a {y1}, a VIRADA surpreende',f'{y0} a {y1}: {tit.lower()} {lug}',f'Quem lidera? {tit} {lug} ano a ano'],'descricao':f"A corrida de {nm.lower()} {lug}, de {y0} a {y1}, com dados abertos do Banco Mundial. {N[l0]} {pl(l0,'começa')} na frente e {N[l1]} {pl(l1,'termina')} em primeiro."+f"\n\nFonte: Banco Mundial, indicador {cod}.",'hashtags':['#dados','#curiosidades','#geografia','#ranking','#shorts'],'busca':[nm.lower()+' por país','ranking de países','corrida de barras','maiores países','dados do banco mundial'],'fixado':'Qual país mais te surpreendeu nesta corrida?','respostas':[{'cliente':'De onde são os dados?','resposta':f'Do Banco Mundial, indicador {cod}. São dados abertos.'}]}
-    salva(P,f'{tit} {lug}: {y0} a {y1}','curiosidades','corrida',falas,dados,'CENAS.abre=abreCorrida;CENAS.corre=corrida;CENAS.fim=fimCorrida;',pag,random.choice(CORES[:2]+CORES[3:4]),f'Ranking em movimento, com dados do Banco Mundial de {y0} a {y1}.',[{'fato':t,'fonte':'Banco Mundial','url':'https://data.worldbank.org/indicator/'+cod} for _,t in F],capa={'cena':'corre','em':2.2},efeitos=ef,legy=1530,sem=['abre','fim'],bpm=122,emojis='🏆🌎')
+    pag={'titulos':[f'{tit} {lug}: {y0} a {y1}, a VIRADA surpreende',f'{y0} a {y1}: {tit.lower()} {lug}',f'Quem lidera? {tit} {lug} ano a ano'],'descricao':f"A corrida de {nm.lower()} {lug}, de {y0} a {y1}, com dados abertos do Banco Mundial. {N[l0]} {pl(l0,'começa')} na frente e {N[l1]} {pl(l1,'termina')} em primeiro."+f"\n\nFonte: Banco Mundial, indicador {cod}.",'hashtags':['#dados','#curiosidades','#geografia','#ranking',*(['#shorts'] if not medida.deitado() and medida.segundos()<=180 else ['#desafiobrasil'])],'busca':[nm.lower()+' por país','ranking de países','corrida de barras','maiores países','dados do banco mundial'],'fixado':'Qual país mais te surpreendeu nesta corrida?','respostas':[{'cliente':'De onde são os dados?','resposta':f'Do Banco Mundial, indicador {cod}. São dados abertos.'}]}
+    salva(P,f'{tit} {lug}: {y0} a {y1}','curiosidades','corrida',falas,dados,'CENAS.abre=abreCorrida;CENAS.corre=corrida;CENAS.fim=fimCorrida;',pag,random.choice(CORES[:2]+CORES[3:4]),f'Ranking em movimento, com dados do Banco Mundial de {y0} a {y1}.',[{'fato':t,'fonte':'Banco Mundial','url':'https://data.worldbank.org/indicator/'+cod} for _,t in F],capa={'cena':'corre','em':2.2},efeitos=ef,legy=1015 if medida.deitado() else 1530,sem=['abre','fim'],bpm=122,emojis='🏆🌎')
 def monta(P):
     import agentes
     t=os.environ['TIPO'];m=os.environ.get('UNIVERSO','').strip();aj=_g().limpo(os.environ.get('AJUDA',''))[:300]
