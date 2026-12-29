@@ -1,0 +1,106 @@
+Tue Dec 29 22:44:38 UTC 2026
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  IA: gemini-4-hydrogen erro 429 0s
+  IA: gemini-4-hydrogen erro 429 0s
+  IA: gemini-3.8-flash erro 429 0s
+  IA: gemini-3.6-flash erro 429 0s
+  IA: gemini-flash-latest erro 429 0s
+  IA: gemini-3-flash-preview 15s
+  IA: gemini-3-flash-preview 3s
+  IA: gemini-4-hydrogen 22s
+  IA: gemini-4-hydrogen erro 429 0s
+  IA: gemini-3.8-flash 24s
+  IA: gemini-3.8-flash erro 429 0s
+  IA: gemini-3-flash-preview erro 429 0s
+  IA: gemini-3.5-flash-lite 2s
+  IA: gemini-flash-lite-latest 1s
+  IA: gemini-2.5-flash-lite erro 404 0s
+  IA: gemini-3-flash-preview 9s
+  IA: gemini-3-flash-preview 3s
+  IA: gemini-3.6-flash 22s
+  IA: gemini-3.6-flash erro 429 0s
+  IA: gemini-3-flash-preview erro 429 0s
+  IA: gemini-3.5-flash-lite 1s
+  IA: gemini-flash-lite-latest 3s
+  IA: gemini-3.5-flash-lite 2s
+  andamento: CalledProcessError
+  IA: gemini-4-hydrogen 21s
+  IA: gemini-flash-latest erro 429 0s
+  IA: gemini-flash-lite-latest 2s
+  IA: gemini-4-hydrogen erro 429 0s
+  IA: gemini-3.5-flash-lite 2s
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  jogo: Quiz 1: 100 perguntas de conhecimentos gerais 202 falas
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+Tue Dec 29 22:47:26 UTC 2026
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+[0;93m2026-12-29 22:47:27.612329157 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+ensaio 102 []
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+Tue Dec 29 22:49:52 UTC 2026
+  andamento: CalledProcessError
+  IA: gemini-flash-lite-latest 3s
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+-rw-r--r-- 1 runner runner 31981616 Dec 29 22:56 /tmp/w/video.mp4
