@@ -1,22 +1,49 @@
-name: Teste dos atores
-on:
+name: Teste de ligar
+'on':
   push:
-    branches: [teste-atores]
+    branches:
+    - teste-atores
 permissions:
-  contents: write
+  contents: read
 jobs:
-  ver:
+  l:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 16
     steps:
-      - uses: actions/checkout@v4
-      - env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: |
-          pip install -q --break-system-packages gradio_client pillow numpy 2>&1 | tail -1
-          python3 t.py
-      - if: always()
-        env:
-          TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p /tmp/o && cd /tmp/o && echo ok > ok.txt && git init -q -b teste-atores-saida && git config user.name teste && git config user.email teste@users.noreply.github.com && git add -A && git commit -qm teste && git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" teste-atores-saida
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Ligando os robôs
+      timeout-minutes: 14
+      env:
+        TOKEN: ${{ github.token }}
+      run: 'git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf
+        "https://github.com/"
+
+        # cada instalação tem prazo e até 3 tentativas, para nunca ficar presa em
+        um servidor lento
+
+        tenta() { for i in 1 2 3; do timeout -k 10 "$1" bash -c "$2" && return 0;
+        echo "tentativa $i não terminou: $2"; sudo pkill -9 apt-get || true; sudo
+        dpkg --configure -a || true; sleep 5; done; return 1; }
+
+        tenta 60 "pip install -q pillow"
+
+        tenta 150 "pip install -q kokoro-onnx soundfile playwright numpy gradio_client"
+
+        tenta 150 "playwright install chromium > /dev/null"
+
+        tenta 150 "sudo env PATH=$PATH playwright install-deps chromium > /dev/null"
+
+        which ffmpeg || tenta 150 "sudo apt-get update -qq; sudo apt-get install -yqq
+        ffmpeg"
+
+        [ -d ~/.cache/figuras/node_modules ] || tenta 90 "npm i --silent --prefix
+        ~/.cache/figuras @iconify-json/fluent-emoji-flat@1"
+
+        '
+    - run: 'python3 -c "from playwright.sync_api import sync_playwright as s
+
+        with s() as p:b=p.chromium.launch();print(''NAVEGADOR ok'',b.version);b.close()";
+        ffmpeg -version | head -1; ls ~/.cache/figuras/node_modules | head -3'
