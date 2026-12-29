@@ -10,7 +10,7 @@ function recebe(s){monta();if(!el)return;el.hidden=false;el.classList.toggle('de
  const cart=(s.falas||[]).map(([q,f])=>({q,f})),man=(s.linhas||[]).map(l=>l[1]).filter(l=>/^(em alta|escolhido): /.test(l)).map(l=>({q:l.startsWith('em')?'Em alta agora':'Escolhido',f:l.replace(/^[^:]+: /,'')}));
  const m=im.length?'cenas':cart.length?'falas':man.length?'manchetes':'espera';fila=im.length?im.map(x=>({a:x.a,q:x.q,f:x.t})):cart.length?cart:man;if(m!=modo){modo=m;i=m=='cenas'?Math.max(0,fila.length-1):0;clearTimeout(t);passa()}}
 async function passa(){if(!el||!GE||modo=='clipe')return;const x=fila.length?fila[i%fila.length]:null;i++;let q;if(!x)q=h('div',{className:'pq esp'},icone('estudio','vez'),h('p',{className:'pf'},'Preparando a primeira cena'));
- else if(x.a){const u=await arq(x.a);if(modo!='cenas')return;q=h('div',{className:'pq'},u?h('img',{src:u,alt:'',className:'k'+i%4}):null,h('span',{className:'ptag'},`Cena ${(i-1)%fila.length+1} de ${fila.length}`),h('div',{className:'pl'},x.q?h('b',{},x.q):null,x.f?palavras(x.f,'pf'):null))}
+ else if(x.a){const u=await arq(x.a);if(modo!='cenas')return;if(u)Cidade.cena(u);q=h('div',{className:'pq'},u?h('img',{src:u,alt:'',className:'k'+i%4}):null,h('span',{className:'ptag'},`Cena ${(i-1)%fila.length+1} de ${fila.length}`),h('div',{className:'pl'},x.q?h('b',{},x.q):null,x.f?palavras(x.f,'pf'):null))}
  else q=h('div',{className:'pq cart c'+i%4},h('span',{className:'ptag'},modo=='falas'?'Roteiro':'Radar'),h('div',{className:'pl'},x.q?h('b',{},x.q):null,palavras(x.f,'pf')));
  el.append(q);while(el.children.length>2)el.firstChild.remove();t=setTimeout(passa,x?Math.max(2600,900+x.f.split(' ').length*230):3000)}
 return{recebe,zera}})();

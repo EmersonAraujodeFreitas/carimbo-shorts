@@ -1,5 +1,5 @@
 // Login com Google. A lista de quem entra fica no servidor (regras do Firestore), não neste arquivo.
-import config from './firebase-config.js?v=202612282055';
+import config from './firebase-config.js?v=202612282115';
 const V='13.4.0',B=`https://www.gstatic.com/firebasejs/${V}/`,porta=document.getElementById('porta'),app=document.getElementById('app');
 const el=(t,p={},...k)=>{const e=document.createElement(t);Object.assign(e,p);e.append(...k.filter(Boolean));return e};
 const arte=()=>{const a=el('div',{className:'arte trio'});a.innerHTML='<svg id="portaf" aria-hidden="true"></svg>';setTimeout(()=>Mapa.vitrine(document.getElementById('portaf')));return a};
