@@ -67,7 +67,7 @@ JSON: {{"titulo":"tema em até 26 letras","perguntas":[{{"pergunta":"","emojis":
         except (KeyError,ValueError,TypeError):continue
     if not qs:return [],''
     def prova(n):
-        r=dic(g.ia(f"Responda este quiz. {'Desconfie de pegadinha.' if n else ''} Se a pergunta tiver mais de uma resposta certa, nenhuma, ou se você não tiver certeza absoluta, use -1. Confira também o detalhe: \"detalhe_ok\" é false se ele não for comprovadamente verdadeiro.\n"+json.dumps([{'n':i,'pergunta':q['pergunta'],'emojis':q['emojis'] if modo=='emojis' else '','opcoes':q['op'],'detalhe':q['curta']} for i,q in enumerate(qs)],ensure_ascii=False)+'\nJSON: {"respostas":[{"n":0,"opcao":0,"detalhe_ok":true}]}',.1),'respostas');return {int(x['n']):(int(x['opcao']),x.get('detalhe_ok') is not False) for x in r.get('respostas') or [] if str(x.get('n')).isdigit()}
+        r=dic(g.ia(f"Responda este quiz. {'Desconfie de pegadinha.' if n else ''} Se a pergunta tiver mais de uma resposta certa, nenhuma, ou se você não tiver certeza absoluta, use -1. Confira também o detalhe: \"detalhe_ok\" é false se ele não for comprovadamente verdadeiro.\n"+json.dumps([{'n':i,'pergunta':q['pergunta'],'emojis':q['emojis'] if modo=='emojis' else '','opcoes':q['op'],'detalhe':q['curta']} for i,q in enumerate(qs)],ensure_ascii=False)+'\nJSON: {"respostas":[{"n":0,"opcao":0,"detalhe_ok":true}]}',.1),'respostas');return {int(x['n']):(int(x.get('opcao',-1)),x.get('detalhe_ok') is not False) for x in r.get('respostas') or [] if str(x.get('n')).isdigit()}
     a,b=prova(0),prova(1);ok=[]
     for i,q in enumerate(qs):
         x,y=a.get(i,(-1,0)),b.get(i,(-1,0))
