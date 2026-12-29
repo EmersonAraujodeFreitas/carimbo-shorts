@@ -7,7 +7,7 @@ from PIL import Image,ImageFilter
 C='https://api.cloudflare.com/client/v4/accounts/';MODELO='@cf/black-forest-labs/flux-2-klein-4b'
 class ErroImagem(Exception):pass
 def chaves():lim=lambda k:os.environ.get(k,'').strip().strip('"\'');return lim('CLOUDFLARE_ACCOUNT_ID'),lim('CLOUDFLARE_API_TOKEN')
-def tem():return all(chaves())
+def tem():return all(chaves()) and os.environ.get('DESENHO')!='sim'
 def _multi(campos,arqs):
     b=uuid.uuid4().hex;o=b''
     for k,v in campos.items():o+=f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
@@ -26,7 +26,7 @@ def cota():
     """Imagem minúscula, só para saber já no começo se ainda há cota ou se a chave falhou. Outros erros não param nada."""
     try:_gera('a plain grey stone on a table',(),256,256,1,MODELO,1)
     except ErroImagem as e:
-        if 'acabaram' in str(e) or 'Confira' in str(e):raise
+        if 'imagens grátis' in str(e) or 'Confira' in str(e):raise
         print('  teste de imagem:',e)
 def _gera(prompt,refs,w,h,seed,modelo,vezes):
     ac,tk=chaves()
@@ -40,7 +40,7 @@ def _gera(prompt,refs,w,h,seed,modelo,vezes):
         except urllib.error.HTTPError as e:
             t=e.read(600).decode('utf-8','replace');ult=f'{e.code} {t[:160]}'
             if e.code in(401,403) or 'uthentication' in t:raise ErroImagem('A Cloudflare não aceitou a chave. Confira CLOUDFLARE_API_TOKEN (permissão Workers AI) e CLOUDFLARE_ACCOUNT_ID.')
-            if '4006' in t or 'daily free allocation' in t:raise ErroImagem('As imagens grátis de hoje acabaram. Elas voltam às 21:00, no horário de Brasília.')
+            if '4006' in t or 'daily free allocation' in t:raise ErroImagem('A Cloudflare ainda não liberou as imagens grátis. Elas acabaram e podem levar até 24 horas depois do último uso para voltar.')
             if e.code==404:raise ErroImagem('A Cloudflare não achou a conta. Confira CLOUDFLARE_ACCOUNT_ID.')
             if e.code==400:raise ErroImagem('recusada: '+t[:200])
         except (KeyError,ValueError,OSError) as e:ult=type(e).__name__

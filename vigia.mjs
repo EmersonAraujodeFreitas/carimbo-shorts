@@ -36,6 +36,12 @@ export function licoes(vs, radar, agora = Date.now()) {
   }
   return { lista: o, medidos: P.length, precisa: 6, geral, em: agora };
 }
+// Estado real da cota de imagens: ok, fim ou erro.
+async function cota() {
+  const c = (await readFile('/tmp/ia.cod', 'utf8').catch(() => '')).trim(), t = await readFile('/tmp/ia.json', 'utf8').catch(() => '');
+  const e = c === '200' ? 'ok' : /4006|3036|daily free allocation/.test(t) ? 'fim' : 'erro';
+  console.log(`cota de imagens: ${e} (${c})`); return { e, em: Date.now() };
+}
 export async function rodar({ chave, f = fetch, agora = Date.now(), antigo = {}, radar = {}, fila = [], semente = '' }) {
   const api = async (rota, p) => { const r = await f('https://www.googleapis.com/youtube/v3/' + rota + '?' + new URLSearchParams(p), { headers: { 'X-Goog-Api-Key': chave } }), j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(`${rota}: ${j.error?.errors?.[0]?.reason || r.status}`); return j; };
   let id = antigo.canal?.id;
@@ -63,5 +69,5 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const le = async p => JSON.parse(await readFile(p, 'utf8').catch(() => 'null')), chave = (process.env.YOUTUBE_API_KEY || '').trim();
   if (!chave) { console.error('Falta o segredo YOUTUBE_API_KEY no repositório.'); process.exit(1); }
   const pub = Object.values(await le('publicados.json') || {}).map(x => x.yt).filter(Boolean);
-  try { const r = await rodar({ chave, antigo: await le('/tmp/dados/canal.json') || {}, radar: await le('radar.json') || {}, fila: await le('/tmp/fila.json') || [], semente: pub[0] }); await writeFile('/tmp/dados/canal.json', JSON.stringify(r)); console.log(`${r.canal.nome}: ${r.canal.inscritos} inscritos, ${r.videos.length} vídeos, ${r.licoes.lista.length} lições`); } catch (e) { console.error(e.message); process.exit(1); }
+  try { const r = await rodar({ chave, antigo: await le('/tmp/dados/canal.json') || {}, radar: await le('radar.json') || {}, fila: await le('/tmp/fila.json') || [], semente: pub[0] }); r.imagens = await cota(); await writeFile('/tmp/dados/canal.json', JSON.stringify(r)); console.log(`${r.canal.nome}: ${r.canal.inscritos} inscritos, ${r.videos.length} vídeos, ${r.licoes.lista.length} lições`); } catch (e) { console.error(e.message); process.exit(1); }
 }
