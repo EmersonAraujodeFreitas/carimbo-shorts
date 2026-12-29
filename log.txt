@@ -1,0 +1,72 @@
+  andamento: CalledProcessError
+  jogo: Os países com mais gente do mundo: 1960 a 2025 9 falas
+OK populacao mundo ['Quem tem mais gente? A corrida do mundo todo, ano a ano.', 'Em 1960, China lidera com 667 milhões de pessoas.', '1978: Brasil ultrapassa Japão e chega ao sexto lugar.', 'Em 1990, Brasil deixa Rússia para trás.', 'Em 1999, Paquistão deixa Rússia para trás.', '2009: Paquistão ultrapassa Brasil e chega ao quinto lugar.', '2021: Índia passa China e assume a liderança!', '2025: Índia termina em primeiro, com 1,46 bilhão de pessoas.', 'O Brasil terminou em sétimo. Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: Os países com mais gente da América Latina: 1960 a 2025 8 falas
+OK populacao latina ['Quem tem mais gente? A corrida da América Latina, ano a ano.', 'Em 1960, Brasil lidera com 72 milhões de pessoas.', 'Em 1982, o top 3 é Brasil, México e Argentina.', '1992: Colômbia ultrapassa Argentina e chega ao terceiro lugar.', 'Em 2004, o top 3 é Brasil, México e Colômbia.', '2012: Venezuela ultrapassa Peru e chega ao quinto lugar.', '2025: Brasil termina em primeiro, com 213 milhões de pessoas.', 'Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: Os países com mais gente da África Subsaariana: 1960 a 2025 7 falas
+OK populacao africa ['Quem tem mais gente? A corrida da África Subsaariana, ano a ano.', 'Em 1960, Nigéria lidera com 45 milhões de pessoas.', 'Em 1988, Quênia deixa Sudão para trás.', '1996: RD do Congo ultrapassa África do Sul e chega ao terceiro lugar.', 'Em 2020, Tanzânia deixa África do Sul para trás.', '2025: Nigéria termina em primeiro, com 238 milhões de pessoas.', 'Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: Os países com mais gente da Europa e Ásia Central: 1960 a 2025 7 falas
+OK populacao europa ['Quem tem mais gente? A corrida da Europa e Ásia Central, ano a ano.', 'Em 1960, Rússia lidera com 120 milhões de pessoas.', 'Em 1985, França deixa Itália para trás.', '1994: Turquia ultrapassa França e chega ao terceiro lugar.', 'Em 2020, Turquia deixa Alemanha para trás.', '2025: Rússia termina em primeiro, com 144 milhões de pessoas.', 'Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: As maiores economias do mundo: 1987 a 2025 9 falas
+OK pib mundo ['Quem produz mais riqueza? A corrida do mundo todo, ano a ano.', 'Em 1987, Estados Unidos lideram com 4,86 trilhões de dólares.', '1997: Reino Unido ultrapassa França e chega ao quarto lugar.', '2006: China ultrapassa Reino Unido e chega ao quarto lugar.', 'Em 2010, China deixa Japão para trás.', 'Em 2019, Índia deixa França para trás.', 'Em 2023, Alemanha deixa Japão para trás.', '2025: Estados Unidos terminam em primeiro, com 31 trilhões de dólares.', 'O Brasil terminou em 11º. Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: As maiores economias da América Latina: 1977 a 2025 9 falas
+OK pib latina ['Quem produz mais riqueza? A corrida da América Latina, ano a ano.', 'Em 1977, Brasil lidera com 176 bilhões de dólares.', '1983: Cuba ultrapassa Peru e chega ao sexto lugar.', 'Em 1988, Colômbia deixa Peru para trás.', '1995: Brasil passa México e assume a liderança!', '2003: Argentina ultrapassa Colômbia e chega ao terceiro lugar.', 'Em 2013, Colômbia deixa Venezuela para trás.', '2025: Brasil termina em primeiro, com 2,28 trilhões de dólares.', 'Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: As maiores economias da África Subsaariana: 1980 a 2025 8 falas
+OK pib africa ['Quem produz mais riqueza? A corrida da África Subsaariana, ano a ano.', 'Em 1980, África do Sul lidera com 89 bilhões de dólares.', '1988: Sudão ultrapassa Camarões e chega ao terceiro lugar.', '1996: Nigéria passa África do Sul e assume a liderança!', '2004: Angola ultrapassa Sudão e chega ao terceiro lugar.', '2018: Quênia ultrapassa Angola e chega ao terceiro lugar.', '2025: África do Sul termina em primeiro, com 450 bilhões de dólares.', 'Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: As maiores economias da Europa e Ásia Central: 1990 a 2025 8 falas
+OK pib europa ['Quem produz mais riqueza? A corrida da Europa e Ásia Central, ano a ano.', 'Em 1990, Alemanha lidera com 1,78 trilhão de dólares.', '1994: Reino Unido ultrapassa Itália e chega ao terceiro lugar.', 'Em 2005, Rússia deixa Países Baixos para trás.', 'Em 2010, Rússia deixa Espanha para trás.', 'Em 2014, Reino Unido deixa França para trás.', '2025: Alemanha termina em primeiro, com 5,12 trilhões de dólares.', 'Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: Os maiores exportadores do mundo: 1986 a 2025 8 falas
+OK exporta mundo ['Quem mais exporta? A corrida do mundo todo, ano a ano.', 'Em 1986, Alemanha lidera com 243 bilhões de dólares.', '1991: Estados Unidos passam Alemanha e assumem a liderança!', 'Em 2004, China deixa Japão para trás.', '2009: China passa Alemanha e assume a liderança!', 'Em 2019, Países Baixos deixam Japão para trás.', '2025: China termina em primeiro, com 3,77 trilhões de dólares.', 'O Brasil terminou em 23º. Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: Os maiores exportadores da América Latina: 1970 a 2025 8 falas
+OK exporta latina ['Quem mais exporta? A corrida da América Latina, ano a ano.', 'Em 1970, Venezuela lidera com 3,17 bilhões de dólares.', '1981: México passa Brasil e assume a liderança!', 'Em 1988, Chile deixa Cuba para trás.', 'Em 2000, Venezuela deixa Argentina para trás.', '2011: Venezuela ultrapassa Chile e chega ao terceiro lugar.', '2025: México termina em primeiro, com 665 bilhões de dólares.', 'O Brasil terminou em segundo. Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: Os maiores exportadores da África Subsaariana: 1970 a 2025 9 falas
+OK exporta africa ['Quem mais exporta? A corrida da África Subsaariana, ano a ano.', 'Em 1970, África do Sul lidera com 3,34 bilhões de dólares.', 'Em 1976, Gabão deixa Angola para trás.', '1987: Angola ultrapassa RD do Congo e chega ao quarto lugar.', 'Em 1999, Angola deixa Costa do Marfim para trás.', '2015: África do Sul passa Nigéria e assume a liderança!', '2021: Costa do Marfim ultrapassa Gana e chega ao quinto lugar.', '2025: África do Sul termina em primeiro, com 116 bilhões de dólares.', 'Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: Os maiores exportadores da Europa e Ásia Central: 1992 a 2025 9 falas
+OK exporta europa ['Quem mais exporta? A corrida da Europa e Ásia Central, ano a ano.', 'Em 1992, Alemanha lidera com 430 bilhões de dólares.', '2004: Países Baixos ultrapassam Reino Unido e chegam ao terceiro lugar.', '2008: Países Baixos ultrapassam França e chegam ao segundo lugar.', '2016: Itália ultrapassa Reino Unido e chega ao quarto lugar.', '2020: Itália ultrapassa França e chega ao terceiro lugar.', '2023: França ultrapassa Bélgica e chega ao quarto lugar.', '2025: Alemanha termina em primeiro, com 1,77 trilhão de dólares.', 'Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: Os campeões de viagens de avião do mundo: 1976 a 2023 9 falas
+OK voos mundo ['Quem mais transporta gente de avião? A corrida do mundo todo, ano a ano.', 'Em 1976, Estados Unidos lideram com 223 milhões de passageiros.', 'Em 1988, Espanha deixa Brasil para trás.', 'Em 1993, Reino Unido deixa Rússia para trás.', 'Em 2004, China deixa Japão para trás.', '2012: Brasil ultrapassa Irlanda e chega ao sexto lugar.', '2021: Estados Unidos passam China e assumem a liderança!', '2023: Estados Unidos terminam em primeiro, com 942 milhões de passageiros.', 'O Brasil terminou em décimo. Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: Os campeões de viagens de avião da América Latina: 1973 a 2023 9 falas
+OK voos latina ['Quem mais transporta gente de avião? A corrida da América Latina, ano a ano.', 'Em 1973, Brasil lidera com 5,8 milhões de passageiros.', 'Em 1982, Colômbia deixa Venezuela para trás.', '1995: Brasil passa México e assume a liderança!', '2001: Colômbia ultrapassa Argentina e chega ao terceiro lugar.', '2007: Chile ultrapassa Argentina e chega ao quarto lugar.', 'Em 2017, Argentina deixa Peru para trás.', '2023: Brasil termina em primeiro, com 95 milhões de passageiros.', 'Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: Os campeões de viagens de avião da África Subsaariana: 1976 a 2013 9 falas
+OK voos africa ['Quem mais transporta gente de avião? A corrida da África Subsaariana, ano a ano.', 'Em 1976, África do Sul lidera com 3 milhões de passageiros.', '1980: Angola ultrapassa RD do Congo e chega ao terceiro lugar.', '1989: Quênia ultrapassa Angola e chega ao terceiro lugar.', '1996: Quênia ultrapassa Etiópia e chega ao segundo lugar.', '2001: Etiópia ultrapassa Maurício e chega ao terceiro lugar.', 'Em 2006, Nigéria deixa Maurício para trás.', '2013: África do Sul termina em primeiro, com 16 milhões de passageiros.', 'Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: Os campeões de viagens de avião da Europa e Ásia Central: 1993 a 2022 9 falas
+OK voos europa ['Quem mais transporta gente de avião? A corrida da Europa e Ásia Central, ano a ano.', 'Em 1993, Reino Unido lidera com 50 milhões de passageiros.', 'Em 1997, Alemanha deixa França para trás.', '2005: Irlanda ultrapassa Itália e chega ao quinto lugar.', '2010: Reino Unido passa Alemanha e assume a liderança!', 'Em 2013, Turquia deixa França para trás.', '2017: Irlanda passa Reino Unido e assume a liderança!', '2022: Irlanda termina em primeiro, com 169 milhões de passageiros.', 'Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: As maiores populações urbanas do mundo: 1960 a 2025 8 falas
+OK cidades mundo ['Quem tem mais gente morando em cidades? A corrida do mundo todo, ano a ano.', 'Em 1960, China lidera com 132 milhões de pessoas.', '1976: China passa Estados Unidos e assume a liderança!', 'Em 1989, Brasil deixa Rússia para trás.', '2007: Indonésia ultrapassa Japão e chega ao quinto lugar.', 'Em 2018, Nigéria deixa Japão para trás.', '2025: China termina em primeiro, com 933 milhões de pessoas.', 'O Brasil terminou em quarto. Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: As maiores populações urbanas da América Latina: 1960 a 2025 8 falas
+OK cidades latina ['Quem tem mais gente morando em cidades? A corrida da América Latina, ano a ano.', 'Em 1960, Brasil lidera com 32 milhões de pessoas.', '1968: Peru ultrapassa Chile e chega ao sexto lugar.', 'Em 1982, o top 3 é Brasil, México e Argentina.', 'Em 2004, o top 3 é Brasil, México e Argentina.', '2019: Peru ultrapassa Venezuela e chega ao quinto lugar.', '2025: Brasil termina em primeiro, com 188 milhões de pessoas.', 'Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: As maiores populações urbanas da África Subsaariana: 1960 a 2025 9 falas
+OK cidades africa ['Quem tem mais gente morando em cidades? A corrida da África Subsaariana, ano a ano.', 'Em 1960, África do Sul lidera com 7,7 milhões de pessoas.', '1968: Nigéria passa África do Sul e assume a liderança!', 'Em 1983, Etiópia deixa Gana para trás.', '1995: Etiópia ultrapassa Sudão e chega ao quarto lugar.', '2004: Angola ultrapassa Gana e chega ao quinto lugar.', '2017: RD do Congo ultrapassa África do Sul e chega ao segundo lugar.', '2025: Nigéria termina em primeiro, com 151 milhões de pessoas.', 'Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: As maiores populações urbanas da Europa e Ásia Central: 1960 a 2025 7 falas
+OK cidades europa ['Quem tem mais gente morando em cidades? A corrida da Europa e Ásia Central, ano a ano.', 'Em 1960, Rússia lidera com 65 milhões de pessoas.', 'Em 2000, Turquia deixa Itália para trás.', 'Em 2007, Reino Unido deixa França para trás.', 'Em 2015, Turquia deixa Alemanha para trás.', '2025: Rússia termina em primeiro, com 108 milhões de pessoas.', 'Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: Os países com mais celulares do mundo: 1995 a 2023 9 falas
+OK celular mundo ['Quem tem mais celulares? A corrida do mundo todo, ano a ano.', 'Em 1995, Estados Unidos lideram com 34 milhões de linhas.', '2001: China passa Estados Unidos e assume a liderança!', 'Em 2006, Brasil deixa Japão para trás.', '2010: Indonésia ultrapassa Brasil e chega ao quinto lugar.', 'Em 2013, Indonésia deixa Estados Unidos para trás.', 'Em 2017, Rússia deixa Brasil para trás.', '2023: China termina em primeiro, com 1,82 bilhão de linhas.', 'O Brasil terminou em oitavo. Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: Os países com mais celulares da América Latina: 1995 a 2022 9 falas
+OK celular latina ['Quem tem mais celulares? A corrida da América Latina, ano a ano.', 'Em 1995, Brasil lidera com 1,3 milhão de linhas.', 'Em 1998, México deixa Argentina para trás.', '2004: Colômbia ultrapassa Chile e chega ao quarto lugar.', 'Em 2007, Peru deixa Chile para trás.', 'Em 2014, Peru deixa Venezuela para trás.', 'Em 2017, Colômbia deixa Argentina para trás.', '2022: Brasil termina em primeiro, com 213 milhões de linhas.', 'Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: Os países com mais celulares da África Subsaariana: 1995 a 2024 9 falas
+OK celular africa ['Quem tem mais celulares? A corrida da África Subsaariana, ano a ano.', 'Em 1995, África do Sul lidera com 535 mil linhas.', 'Em 1998, Costa do Marfim deixa Maurício para trás.', '2002: Nigéria ultrapassa Costa do Marfim e chega ao segundo lugar.', '2008: Nigéria passa África do Sul e assume a liderança!', '2017: Quênia ultrapassa Etiópia e chega ao terceiro lugar.', 'Em 2021, Etiópia deixa Tanzânia para trás.', '2024: Nigéria termina em primeiro, com 165 milhões de linhas.', 'Qual país te surpreendeu?']
+  andamento: CalledProcessError
+  jogo: Os países com mais celulares da Europa e Ásia Central: 1995 a 2025 7 falas
+OK celular europa ['Quem tem mais celulares? A corrida da Europa e Ásia Central, ano a ano.', 'Em 1995, Reino Unido lidera com 5,7 milhões de linhas.', '2000: Alemanha passa Itália e assume a liderança!', '2004: Rússia passa Alemanha e assume a liderança!', 'Em 2019, Turquia deixa Itália para trás.', '2025: Rússia termina em primeiro, com 278 milhões de linhas.', 'Qual país te surpreendeu?']
