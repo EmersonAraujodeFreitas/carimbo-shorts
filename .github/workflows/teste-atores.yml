@@ -1,0 +1,20 @@
+name: Teste dos atores
+on:
+  push:
+    branches: [teste-atores]
+permissions:
+  contents: write
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q --break-system-packages gradio_client pillow numpy 2>&1 | tail -1
+          python3 t.py
+      - if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/o && cd /tmp/o && echo ok > ok.txt && git init -q -b teste-atores-saida && git config user.name teste && git config user.email teste@users.noreply.github.com && git add -A && git commit -qm teste && git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" teste-atores-saida
