@@ -15,6 +15,7 @@ TEMAS={'gerais':('Conhecimentos gerais','🧠',['natureza e animais','geografia 
 'cinema':('Filmes e desenhos','🎬',['filmes clássicos','animações famosas','personagens e objetos marcantes','super-heróis','contos de fadas','como se faz um filme','trilogias e sagas']),
 'comida':('Comidas','🍕',['frutas','pratos do mundo','pratos do Brasil','doces','temperos e grãos','bebidas','origem dos alimentos']),
 'brasil':('Brasil','🥁',['estados e capitais','rios e natureza','bichos brasileiros','comidas regionais','história','festas e folclore','cidades e monumentos'])}
+TEMAS['atual']=('Atualidades','📰',['notícias da semana'])
 NOMES={'bandeiras':'Bandeiras','capitais':'Capitais','emojis':'Emojis',**{k:v[0] for k,v in TEMAS.items()}}
 CORES=[['#2a0f6b','#7a1fa2','#ffd72e','#29e0c4'],['#062b6f','#0a78c9','#ffd72e','#ff5a8a'],['#5b0b3a','#c2255c','#ffe066','#4dd4ff'],['#04423c','#0b8a6f','#ffd72e','#ff7a45'],['#3b1206','#c2410c','#ffe066','#5fe0ff']]
 ORD=['primeiro','segundo','terceiro','quarto','quinto','sexto','sétimo','oitavo','nono','décimo']
@@ -54,10 +55,24 @@ def _paises(modo,n):
             if len(er)<3 and not any(pa.parecido(x['iso'],y['iso']) for y in er):er.append(x)
         op,c=_opcoes(p[k],[x[k] for x in er]);r.append({'img':pa.bandeira(p['iso']),'texto':'' if modo=='bandeiras' else p['nome'],'op':op,'certa':c,'dif':max(1,p['dif']),'res':p[k]+'!','fato':f"A bandeira é {pa.de(p['nome'])} {p['nome']}." if modo=='bandeiras' else f"A capital {pa.de(p['nome'])} {p['nome']} é {p['cap']}."})
     return r
+_at=None
+def base_atual():
+    'Trechos de matérias desta semana, lidas de verdade.'
+    global _at
+    if _at is None:
+        from concurrent.futures import ThreadPoolExecutor
+        g=_g();ns=[]
+        for m in ('espaco','ciencia','animais','cinema','esportes','brasil','historia'):
+            ns+=g.quente(m)[0][:4]
+        with ThreadPoolExecutor(6) as ex:ps=[p for p in ex.map(g.pagina,ns) if p][:18]
+        if len(ps)<4:raise g.Erro('O noticiário não respondeu agora. Tente de novo em alguns minutos ou escolha outro tema.')
+        _at=g.AVISO+'\n'+g.dados([{'fonte':p['fonte'],'titulo':p['titulo'],'texto':p['texto'][:900]} for p in ps]);g.diz(9,None,[f'{len(ps)} matérias desta semana lidas para o quiz'],ja=True)
+    return _at
 def _lote(modo,sub,aj,n,evita):
     """Uma leva de perguntas. Só passa a que dois robôs acertam sem ver o gabarito."""
-    g=_g();nm=NOMES[modo];ped='adivinhas com emojis. Cada pergunta tem "emojis": 3 ou 4 emojis comuns que representam a resposta. Misture ditados populares brasileiros, filmes muito famosos, comidas e expressões. "pergunta" é curta, ex.: Que filme é esse?' if modo=='emojis' else f'perguntas de {nm.lower()}{f", só sobre: {sub}" if sub else ""}. Cada resposta é única, estável e fácil de conferir. Nada que mude com o tempo, recorde disputado, política, religião, conselho de saúde ou pessoa viva. "emojis": 1 emoji do assunto, que não entregue a resposta'
+    g=_g();nm=NOMES[modo];ctx=base_atual() if modo=='atual' else '';ped='perguntas sobre as notícias desta semana. Use só fatos escritos nas matérias abaixo; cada resposta precisa estar no texto. Nada de morte, crime, tragédia, política eleitoral ou vida íntima. "emojis": 1 emoji do assunto' if ctx else 'adivinhas com emojis. Cada pergunta tem "emojis": 3 ou 4 emojis comuns que representam a resposta. Misture ditados populares brasileiros, filmes muito famosos, comidas e expressões. "pergunta" é curta, ex.: Que filme é esse?' if modo=='emojis' else f'perguntas de {nm.lower()}{f", só sobre: {sub}" if sub else ""}. Cada resposta é única, estável e fácil de conferir. Nada que mude com o tempo, recorde disputado, política, religião, conselho de saúde ou pessoa viva. "emojis": 1 emoji do assunto, que não entregue a resposta'
     j=dic(g.ia(f"""Crie um quiz brasileiro com {n} {ped}.
+{ctx}
 {('O dono do canal pediu este assunto: '+aj) if aj else ''}
 Pergunta com até 65 letras, clara e curiosa. Exatamente 4 opções com até 22 letras: só uma certa, e três claramente erradas, porém plausíveis e do mesmo tipo. Vá do fácil ao difícil, sem repetir a mesma resposta. Não repita estes assuntos: {json.dumps(evita[:60],ensure_ascii=False)}
 "curta": a resposta em até 5 palavras, seguida de um detalhe verdadeiro curto de até 6 palavras, para ser dita em voz alta.
@@ -69,7 +84,7 @@ JSON: {{"titulo":"tema em até 26 letras","perguntas":[{{"pergunta":"","emojis":
         except (KeyError,ValueError,TypeError):continue
     if not qs:return [],''
     def prova(n):
-        r=dic(g.ia(f"Responda este quiz. {'Desconfie de pegadinha.' if n else ''} Se a pergunta tiver mais de uma resposta certa, nenhuma, ou se você não tiver certeza absoluta, use -1. Confira também o detalhe: \"detalhe_ok\" é false se ele não for comprovadamente verdadeiro.\n"+json.dumps([{'n':i,'pergunta':q['pergunta'],'emojis':q['emojis'] if modo=='emojis' else '','opcoes':q['op'],'detalhe':q['curta']} for i,q in enumerate(qs)],ensure_ascii=False)+'\nJSON: {"respostas":[{"n":0,"opcao":0,"detalhe_ok":true}]}',.1),'respostas');return {int(x['n']):(int(x.get('opcao',-1)),x.get('detalhe_ok') is not False) for x in r.get('respostas') or [] if str(x.get('n')).isdigit()}
+        r=dic(g.ia(f"Responda este quiz. {'Desconfie de pegadinha.' if n else ''} Se a pergunta tiver mais de uma resposta certa, nenhuma, ou se você não tiver certeza absoluta, use -1. Confira também o detalhe: \"detalhe_ok\" é false se ele não for comprovadamente verdadeiro.\n"+json.dumps([{'n':i,'pergunta':q['pergunta'],'emojis':q['emojis'] if modo=='emojis' else '','opcoes':q['op'],'detalhe':q['curta']} for i,q in enumerate(qs)],ensure_ascii=False)+(('\nResponda só com base nestas matérias, que são de hoje e desta semana:\n'+ctx) if ctx else '')+'\nJSON: {"respostas":[{"n":0,"opcao":0,"detalhe_ok":true}]}',.1),'respostas');return {int(x['n']):(int(x.get('opcao',-1)),x.get('detalhe_ok') is not False) for x in r.get('respostas') or [] if str(x.get('n')).isdigit()}
     a,b=prova(0),prova(1);ok=[]
     for i,q in enumerate(qs):
         x,y=a.get(i,(-1,0)),b.get(i,(-1,0))
@@ -111,6 +126,7 @@ def _ia(modo,aj,n=5,curto=True):
 def quiz(P,modo,aj):
     if modo not in NOMES:modo=random.choice(['bandeiras','capitais'])
     s=medida.segundos();pais=modo in('bandeiras','capitais');lg=s>75;n=100 if s>=720 else min(100,round((s-12)/(6.9 if modo=='bandeiras' else 8.1))) if lg else max(3,round((s-6)/(6.3 if pais else 8.2)));diz(5,'assunto',[f'montando o quiz: {NOMES[modo]}, {n} perguntas'],ja=True);ts=NOMES[modo]
+    if modo=='atual':n=min(n,18)
     if pais:qs=_paises(modo,n)
     else:
         qs,ts=_ia(modo,aj,n,not lg)
@@ -134,7 +150,7 @@ def quiz(P,modo,aj):
     if lg:tit=[f'{n} PERGUNTAS de {ts} com 4 alternativas: quantas você acerta?',f'Quiz de {ts}: {n} perguntas e respostas',f'Você acerta metade? {n} perguntas de {ts.lower()}']
     else:
         tit={'bandeiras':[f'Você acerta as {n} BANDEIRAS? A última é a mais difícil','Quiz de bandeiras: de que país é esta?',f'Teste rápido: {n} bandeiras'],'capitais':[f'Você sabe estas {n} CAPITAIS? A última é difícil','Quiz de capitais: quantas você acerta?',f'Teste rápido: {n} capitais do mundo'],'emojis':['Adivinhe só pelos EMOJIS: quantos você acerta?','Quiz de emojis: a última é difícil',f'Você decifra estes {n} desafios de emojis?']}.get(modo,[f'Quiz: {ts}. Você acerta as {n}?',f'{n} perguntas de {ts.lower()}: quantas você ACERTA?','Teste rápido: a última pergunta é difícil']);random.shuffle(tit)
-    pag={'titulos':tit,'descricao':f"Quiz de {ts.lower()} com {n} perguntas, 4 alternativas e {seg} segundos para responder cada uma. Conte nos comentários quantas você acertou e marque um amigo para tentar também."+('\n\n{capitulos}' if n>=40 else '')+('\n\nBandeiras: projeto flag-icons.' if pais else ''),'hashtags':['#quiz','#desafio',{'bandeiras':'#bandeiras','capitais':'#geografia'}.get(modo,'#'+re.sub(r'\W','',ts.lower())),'#curiosidades','#perguntaserespostas' if medida.deitado() or s>180 else '#shorts'],'busca':['quiz','quiz de '+ts.lower(),f'{n} perguntas' if lg else 'teste rápido','perguntas e respostas','conhecimentos gerais','quiz brasil','teste de conhecimento'],'fixado':f'Quantas você acertou de {n}? Seja sincero.','respostas':[{'cliente':'Acertei todas','resposta':'Muito bom! Qual tema você quer no próximo quiz?'},{'cliente':'Errei a última','resposta':'Ela era a mais difícil mesmo. '+d5}]}
+    pag={'titulos':tit,'descricao':(f'Fatos das notícias até {time.strftime("%d/%m/%Y")}. ' if modo=='atual' else '')+f"Quiz de {ts.lower()} com {n} perguntas, 4 alternativas e {seg} segundos para responder cada uma. Conte nos comentários quantas você acertou e marque um amigo para tentar também."+('\n\n{capitulos}' if n>=40 else '')+('\n\nBandeiras: projeto flag-icons.' if pais else ''),'hashtags':['#quiz','#desafio',{'bandeiras':'#bandeiras','capitais':'#geografia'}.get(modo,'#'+re.sub(r'\W','',ts.lower())),'#curiosidades','#perguntaserespostas' if medida.deitado() or s>180 else '#shorts'],'busca':['quiz','quiz de '+ts.lower(),f'{n} perguntas' if lg else 'teste rápido','perguntas e respostas','conhecimentos gerais','quiz brasil','teste de conhecimento'],'fixado':f'Quantas você acertou de {n}? Seja sincero.','respostas':[{'cliente':'Acertei todas','resposta':'Muito bom! Qual tema você quer no próximo quiz?'},{'cliente':'Errei a última','resposta':'Ela era a mais difícil mesmo. '+d5}]}
     salva(P,f'Quiz {nq}: {n} perguntas de {ts.lower()}' if lg else f'Quiz {nq}: {ts}','curiosidades','quiz',falas,{'qs':qs,'tema':ts,'seg':seg},js,pag,random.choice(CORES),f'Quiz prende até o fim e gera comentário. Tema: {ts}.'+(' Vídeo longo soma muitas horas assistidas.' if lg else ''),[{'fato':q['fato'],'fonte':'lista de países' if q.get('img') else 'conferida por 2 robôs','url':''} for q in qs],capa={'cena':'abre','em':2.2} if medida.deitado() else {'cena':'q0','em':1.6},efeitos=ef,sem=['abre','fim']+[f'q{i}' for i in range(n)],bpm=100 if lg else 116,emojis=''.join(''.join(q.get('emojis',[])) for q in qs)+'🏆🤔🔥🧠😅🎯')
 # ---------- isso ou aquilo ----------
 DIL='''Viajar para o passado|🏛️|Viajar para o futuro|🚀;Nunca mais comer doce|🍫|Nunca mais comer salgado|🍟;Falar todas as línguas|💬|Falar com os animais|🐶;Morar na praia|🏖️|Morar na montanha|🏔️;Ter dinheiro infinito|💰|Ter tempo infinito|⏳;Voar|🦅|Ficar invisível|👻;Viver sem internet|📵|Viver sem música|🔇;Só pizza para sempre|🍕|Só hambúrguer para sempre|🍔;Verão o ano todo|☀️|Inverno o ano todo|❄️;Ler pensamentos|🧠|Ver o futuro|🔮;Ter um dragão|🐉|Ter um dinossauro|🦖;Acordar cedo sempre|🌅|Dormir tarde sempre|🌙;Ser famoso|🌟|Ser anônimo e rico|🕶️;Viver no espaço|🛸|Viver no fundo do mar|🐙;Perder o celular|📱|Perder a carteira|👛;Um milhão agora|💵|Mil por dia para sempre|📈;Nunca mais ver filmes|🎬|Nunca mais ver séries|📺;Ter 10 cachorros|🐕|Ter 10 gatos|🐈;Ser super forte|💪|Ser super rápido|⚡;Café para sempre|☕|Refrigerante para sempre|🥤;Nunca sentir frio|🧊|Nunca sentir calor|🔥;Saber tudo|📚|Ter tudo|🎁;Chocolate|🍫|Sorvete|🍦;Carro voador|🚗|Teletransporte|🌀;Rir em hora errada|😂|Chorar em hora errada|😭;Viver 200 anos|🎂|Voltar aos 10 anos|🧒;Férias em Paris|🗼|Férias na Disney|🎢;Nunca mais pegar fila|🚶|Nunca mais pegar trânsito|🚦'''

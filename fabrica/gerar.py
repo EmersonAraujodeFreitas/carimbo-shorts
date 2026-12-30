@@ -54,7 +54,7 @@ def ia(pedido,calor=.8,imgs=()):
             gc={'temperature':calor,'responseMimeType':'application/json',**({'thinkingConfig':{'thinkingLevel':'low'}} if magro else {})}
             try:
                 r=json.loads(baixa(G+f'models/{m}:generateContent',json.dumps({'contents':[{'role':'user','parts':partes}],'generationConfig':gc}).encode(),H,t=110))
-                t=''.join(p.get('text','') for p in r['candidates'][0]['content']['parts'] if not p.get('thought'));t=re.sub(r'^```\w*|```$','',t.strip()).strip();return fila.put((m,t0,json.loads(t),None))
+                t=''.join(p.get('text','') for p in r['candidates'][0]['content']['parts'] if not p.get('thought'));t=re.sub(r'^```\w*|```$','',t.strip()).strip();j=json.loads(t);j=j[0] if isinstance(j,list) and len(j)==1 and isinstance(j[0],dict) else j;return fila.put((m,t0,j,None))
             except urllib.error.HTTPError as e:
                 if e.code==400 and magro:_cheio.add(m);continue
                 return fila.put((m,t0,None,e.code))
@@ -168,21 +168,84 @@ Só use o que os dados mostram ou o que é fato conhecido. Deixe vazio o que nã
 def acha_pedido(t):
     j=ia(f"""O dono de um canal brasileiro pediu um vídeo sobre: {dados(t)}
 JSON: {{"titulo":"tema em até 90 letras","cat":"uma de {'|'.join(CATS)}","angulo":"o ponto mais surpreendente e verdadeiro sobre isso, com uma virada","wiki":["3 termos de busca na Wikipédia, do mais específico ao mais geral"]}}""",.5)
-    _,nt,_=coleta();ks=pal(t);ev=[w for w in (wiki(str(q)) for q in (j.get('wiki') or [t])[:3]) if w]+[p for p in(pagina(n) for n in [n for n in nt if ks and len(ks&pal(n['titulo']))>=max(1,len(ks)*.5)][:3]) if p];ev=list({p['url']:p for p in ev}.values())
+    _,nt,_=coleta();ks=pal(t);j=j if isinstance(j,dict) else {};nb=noticias(str(j.get('titulo') or t),30)[:4]+noticias(t[:80],30)[:3];ev=[p for p in map(pagina,nb) if p][:3]+[w for w in (wiki(str(q)) for q in (j.get('wiki') or [t])[:3]) if w]+[p for p in(pagina(n) for n in [n for n in nt if ks and len(ks&pal(n['titulo']))>=max(1,len(ks)*.5)][:3]) if p];ev=list({p['url']:p for p in ev}.values())
     if not ev:raise Erro('Não achei fonte confiável sobre este tema. Escreva de outro jeito.')
     return {'tema':{'titulo':limpo(str(j.get('titulo') or t))[:150],'cat':j['cat'] if j.get('cat') in CATS else 'geral','tipo':'tema pedido'},'angulo':str(j.get('angulo',''))[:500],'porque':'Tema pedido por você.','provas':ev}
+# ---------- assunto em alta dentro de um tema ----------
+G1='https://g1.globo.com/rss/g1/'
+# termos de busca no noticiário, veículos do tema e assuntos de reserva
+ALTA={'animais':(['animal curioso','espécie descoberta','animais zoológico'],[G1+'natureza/','https://super.abril.com.br/feed/'],['Polvo','Axolote','Tardígrado','Coruja','Capivara','Beija-flor']),
+'espaco':(['nasa descoberta','planeta telescópio','lua missão espacial','eclipse meteoro'],['https://olhardigital.com.br/ciencia-e-espaco/feed/','https://super.abril.com.br/feed/'],['Titã (satélite)','Buraco negro','Estação Espacial Internacional','Vénus (planeta)','Anéis de Saturno']),
+'corpo':(['cientistas cérebro estudo','corpo humano curiosidade','estudo sono memória'],['https://super.abril.com.br/feed/','https://revistagalileu.globo.com/rss/galileu'],['Cérebro humano','Impressão digital','Bocejo','Sonho','Soluço']),
+'geografia':(['ilha vulcão','cidade turismo recorde','rio montanha descoberta','país curiosidade'],[G1+'turismo-e-viagem/','https://super.abril.com.br/feed/'],['Deserto do Atacama','Rio Amazonas','Islândia','Mar Morto','Fossa das Marianas']),
+'historia':(['arqueólogos descobrem','descoberta arqueológica','objeto antigo encontrado','museu história'],['https://aventurasnahistoria.com.br/feed','https://super.abril.com.br/feed/'],['Pirâmide de Quéops','Biblioteca de Alexandria','Exército de terracota','Máquina de Anticítera','Santos Dumont']),
+'ciencia':(['cientistas descobrem','estudo revela','nova tecnologia cientistas'],['https://revistagalileu.globo.com/rss/galileu','https://olhardigital.com.br/ciencia-e-espaco/feed/',G1+'ciencia-e-saude/'],['Grafeno','Fotossíntese','Raio (meteorologia)','Bioluminescência','Supercondutividade']),
+'esportes':(['recorde esporte','futebol brasileiro hoje','atleta brasileiro conquista'],['https://ge.globo.com/rss/ge/'],['Copa do Mundo FIFA','Maratona','Voleibol','Maracanã','Jogos Olímpicos']),
+'cinema':(['filme estreia','bilheteria filme','série streaming lançamento','trailer filme'],[G1+'pop-arte/'],['História do cinema','Efeitos especiais','Dublagem','Óscar','Animação']),
+'comida':(['receita viral','comida curiosidade','prato típico','chocolate café preço'],['https://super.abril.com.br/feed/'],['Pão de queijo','Chocolate','Café','Pizza','Brigadeiro','Coxinha']),
+'brasil':(['brasil recorde','cidade brasileira curiosidade','festa tradicional brasil','brasileiro inventa'],[G1+'natureza/','https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml'],['Pantanal','Lençóis Maranhenses','Fernando de Noronha','Elevador Lacerda','Jericoacoara'])}
+def _quando(t):
+    from email.utils import parsedate_to_datetime
+    try:d=parsedate_to_datetime(t);return d if d.tzinfo else d.replace(tzinfo=datetime.timezone.utc)
+    except Exception:return None
+def noticias(q,dias=10):
+    'Notícias recentes sobre um termo, com o endereço real da matéria.'
+    r=[]
+    for i in xml('https://www.bing.com/news/search?format=rss&setlang=pt-BR&cc=BR&mkt=pt-BR&qft=sortbydate%3d%221%22&q='+urllib.parse.quote(q)):
+        d={tag(c).lower():limpo(c.text) for c in i};u=d.get('link','');v=urllib.parse.parse_qs(urllib.parse.urlparse(u).query).get('url',[u])[0];w=_quando(d.get('pubdate',''))
+        if v.startswith('https://') and 'bing.com' not in v and w and (datetime.datetime.now(datetime.timezone.utc)-w).days<=dias:r.append({'titulo':d.get('title',''),'url':v,'fonte':d.get('source','') or urllib.parse.urlparse(v).netloc.replace('www.',''),'resumo':d.get('description','')[:300],'dia':w})
+    return r
+def recentes(u,dias=10):
+    r=[]
+    for i in xml(u)[:30]:
+        d={tag(c).lower():limpo(c.text) for c in i};w=_quando(d.get('pubdate',''))
+        if d.get('link','').startswith('https://') and w and (datetime.datetime.now(datetime.timezone.utc)-w).days<=dias:r.append({'titulo':d.get('title',''),'url':d['link'],'fonte':urllib.parse.urlparse(u).netloc.replace('www.','').replace('rss.',''),'resumo':d.get('description','')[:300],'dia':w})
+    return r
+def quente(m):
+    'Tudo que saiu nos últimos dias sobre o tema, do mais novo para o mais velho, e os vídeos em alta dele.'
+    qs,fs,_=ALTA[m]
+    with ThreadPoolExecutor(7) as ex:a=list(ex.map(noticias,qs));b=list(ex.map(recentes,fs))
+    ns=list({n['url']:n for x in a+[y[:12//len(fs)+2] for y in b] for n in x}.values());ns.sort(key=lambda n:n['dia'],reverse=True)
+    try:rd=json.loads((RAIZ/'radar.json').read_text()).get('alta',{}).get(m,[])
+    except Exception:rd=[]
+    tr=[{'assunto':limpo(next((c.text for c in i if tag(c)=='title'),'')),'buscas':limpo(next((c.text for c in i if tag(c)=='approx_traffic'),''))} for i in xml('https://trends.google.com/trending/rss?geo=BR')]
+    print(f'  {m}: {len(ns)} notícias, {len(rd)} vídeos em alta, {len(tr)} buscas');return ns[:70],rd[:15],tr
 def acha_tema(m):
-    'Tema fixo escolhido no site: a IA propõe um fato surpreendente ainda não feito, e a Wikipédia precisa confirmar.'
-    import jogo,random;nm,_,subs=jogo.TEMAS[m];er=None
-    for s in random.sample(subs,min(3,len(subs))):
-        j=ia(f"""Você é o editor de um canal brasileiro de curiosidades no YouTube. Tema: {nm}, parte: {s}.
-Proponha 5 assuntos específicos, verdadeiros e muito surpreendentes, que qualquer pessoa entende e que têm artigo na Wikipédia. Nada de morte, crime, violência, doença, política ou pessoa viva. Não repita o que o canal já fez.
-{dados({'o_canal_ja_fez':historico()[:60]})}
-JSON: {{"assuntos":["assunto com o fato surpreendente, em até 110 letras"]}}""",1);xs=j.get('assuntos') if isinstance(j,dict) else j
-        for x in [limpo(str(x))[:200] for x in xs or [] if isinstance(x,str)][:3]:
-            try:b=acha_pedido(x);b['porque']=f'Tema {nm}, escolhido por você.';b['tema']['tipo']='tema '+nm.lower();return b
-            except Erro as e:er=e
-    raise er or Erro('Não achei assunto com fonte confiável neste tema. Toque em Gerar de novo.')
+    'Tema escolhido no site: primeiro o que está em alta agora; se nada servir, um fato de reserva com fonte.'
+    import jogo,random;nm=jogo.TEMAS[m][0];ns,rd,tr=quente(m);hoje=datetime.date.today();ja=historico()[:80]
+    diz(8,None,[f'{len(ns)} notícias recentes de {nm.lower()}',f'{len(rd)} vídeos em alta no tema']+[f"{n['dia']:%d/%m}: {n['titulo']}" for n in ns[:5]],ja=True)
+    if ns:
+        try:
+            j=ia(f"""Você é o editor de um canal brasileiro no YouTube. Hoje é {hoje:%d/%m/%Y}. Tema do vídeo: {nm}.
+{licoes()}
+Escolha 7 assuntos deste tema entre as notícias recentes, do mais forte para o mais fraco. Prefira: o que aparece em mais de um veículo, o que combina com os vídeos em alta e com as buscas do Google, o mais novo, e fato concreto e surpreendente que qualquer pessoa entende.
+Tem de ser mesmo do tema {nm}. Descarte: {FORA}. Descarte também o que o canal já fez.
+{AVISO}
+{dados({'noticias':[{'n':i,'dia':f"{n['dia']:%d/%m}",'fonte':n['fonte'],'titulo':n['titulo'],'resumo':n['resumo'][:160]} for i,n in enumerate(ns)],'videos_em_alta_no_tema':rd,'buscas_no_google':tr[:20],'o_canal_ja_fez':ja})}
+JSON: {{"escolhas":[{{"n":[0],"titulo":"tema em até 90 letras","cat":"uma de {'|'.join(CATS)}","angulo":"o fato mais surpreendente e a virada","wiki":"termo para achar contexto na Wikipédia"}}]}}
+Em "n", liste todas as notícias sobre o mesmo assunto.""",.6)
+            for e in (j.get('escolhas') if isinstance(j,dict) else j) or []:
+                try:xs=[ns[int(k)] for k in (e['n'] if isinstance(e['n'],list) else [e['n']])][:4];t=limpo(str(e['titulo']))[:150]
+                except (KeyError,ValueError,IndexError,TypeError):continue
+                # mais matérias do mesmo assunto, para conferir em mais de um veículo
+                xs+=[n for n in ns if n not in xs and len(pal(n['titulo'])&pal(xs[0]['titulo']))>=3][:2]
+                with ThreadPoolExecutor(4) as ex:pg=[p for p in ex.map(pagina,xs) if p][:3]
+                if not t or not pg:continue
+                w=wiki(str(e.get('wiki') or ''));d=max(n['dia'] for n in xs)
+                return {'tema':{'titulo':t,'cat':e['cat'] if e.get('cat') in CATS else 'geral','tipo':'tema '+nm.lower()},'angulo':str(e.get('angulo',''))[:500],'porque':f"Em alta em {nm}: {pg[0]['fonte']}, {d:%d/%m/%Y}.",'provas':pg+([w] if w else [])}
+        except Erro:raise
+        except Exception as e:print('  tema em alta:',type(e).__name__,e)
+    print('  nada recente serviu, indo para a reserva')
+    for s in random.sample(jogo.TEMAS[m][2],min(2,len(jogo.TEMAS[m][2]))):
+        j=ia(f"""Proponha 6 assuntos específicos, verdadeiros e muito surpreendentes para um Short brasileiro. Tema: {nm}, parte: {s}. Precisam ter artigo na Wikipédia. Descarte: {FORA}. Não repita: {json.dumps(ja[:50],ensure_ascii=False)}
+JSON: {{"assuntos":[{{"fato":"assunto com o fato surpreendente, em até 110 letras","wiki":"título provável do artigo na Wikipédia"}}]}}""",1);xs=j.get('assuntos') if isinstance(j,dict) else j
+        for x in (xs or [])[:6]:
+            f,w=(x.get('fato') or x.get('titulo') or '',x.get('wiki') or '') if isinstance(x,dict) else (str(x),str(x));p=wiki(str(w)) or wiki(str(f)) if f else None
+            if p:return {'tema':{'titulo':limpo(str(f))[:150],'cat':'curiosidades','tipo':'tema '+nm.lower()},'angulo':str(f)[:500],'porque':f'Curiosidade de {nm}, com fonte na Wikipédia.','provas':[p]}
+    for t in random.sample(ALTA[m][2],len(ALTA[m][2])):
+        p=wiki(t)
+        if p and not any(t.lower() in str(x).lower() for x in ja):return {'tema':{'titulo':f"O que quase ninguém sabe sobre {p['titulo']}"[:150],'cat':'curiosidades','tipo':'tema '+nm.lower()},'angulo':'o fato mais surpreendente do artigo','porque':f'Curiosidade de {nm}, com fonte na Wikipédia.','provas':[p]}
+    raise Erro('Nem o noticiário nem a Wikipédia responderam agora. Tente de novo em alguns minutos.')
 # ---------- escolha do assunto ----------
 def candidatos():
     tr,nt,rd=coleta();ja=historico()
