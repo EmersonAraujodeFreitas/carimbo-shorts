@@ -171,6 +171,18 @@ JSON: {{"titulo":"tema em até 90 letras","cat":"uma de {'|'.join(CATS)}","angul
     _,nt,_=coleta();ks=pal(t);ev=[w for w in (wiki(str(q)) for q in (j.get('wiki') or [t])[:3]) if w]+[p for p in(pagina(n) for n in [n for n in nt if ks and len(ks&pal(n['titulo']))>=max(1,len(ks)*.5)][:3]) if p];ev=list({p['url']:p for p in ev}.values())
     if not ev:raise Erro('Não achei fonte confiável sobre este tema. Escreva de outro jeito.')
     return {'tema':{'titulo':limpo(str(j.get('titulo') or t))[:150],'cat':j['cat'] if j.get('cat') in CATS else 'geral','tipo':'tema pedido'},'angulo':str(j.get('angulo',''))[:500],'porque':'Tema pedido por você.','provas':ev}
+def acha_tema(m):
+    'Tema fixo escolhido no site: a IA propõe um fato surpreendente ainda não feito, e a Wikipédia precisa confirmar.'
+    import jogo,random;nm,_,subs=jogo.TEMAS[m];er=None
+    for s in random.sample(subs,min(3,len(subs))):
+        j=ia(f"""Você é o editor de um canal brasileiro de curiosidades no YouTube. Tema: {nm}, parte: {s}.
+Proponha 5 assuntos específicos, verdadeiros e muito surpreendentes, que qualquer pessoa entende e que têm artigo na Wikipédia. Nada de morte, crime, violência, doença, política ou pessoa viva. Não repita o que o canal já fez.
+{dados({'o_canal_ja_fez':historico()[:60]})}
+JSON: {{"assuntos":["assunto com o fato surpreendente, em até 110 letras"]}}""",1);xs=j.get('assuntos') if isinstance(j,dict) else j
+        for x in [limpo(str(x))[:200] for x in xs or [] if isinstance(x,str)][:3]:
+            try:b=acha_pedido(x);b['porque']=f'Tema {nm}, escolhido por você.';b['tema']['tipo']='tema '+nm.lower();return b
+            except Erro as e:er=e
+    raise er or Erro('Não achei assunto com fonte confiável neste tema. Toque em Gerar de novo.')
 # ---------- escolha do assunto ----------
 def candidatos():
     tr,nt,rd=coleta();ja=historico()
@@ -447,7 +459,7 @@ if __name__=='__main__':
             if longo() or os.environ.get('TIPO')=='dia':
                 import imagem
                 if not imagem.tem():raise Erro('Faltam as chaves da Cloudflare para criar as imagens do vídeo.')
-            l=os.environ.get('LINK','').strip();aj=limpo(os.environ.get('AJUDA',''))[:600];b=acha_react(l[:600],aj) if l else acha_dia() if os.environ.get('TIPO')=='dia' else acha_pedido(aj) if len(aj)>3 else acha_assunto();(P/'assunto.json').write_text(json.dumps(b,ensure_ascii=False,indent=1));print('Assunto:',b['tema']['titulo']);agentes.agente('pauta','ok',b['tema']['titulo']);diz(14,None,['escolhido: '+b['tema']['titulo'],b['porque']]+[f"fonte: {p['fonte']}" for p in b['provas']],ja=True,titulo=b['tema']['titulo'])
+            l=os.environ.get('LINK','').strip();aj=limpo(os.environ.get('AJUDA',''))[:600];b=acha_react(l[:600],aj) if l else acha_dia() if os.environ.get('TIPO')=='dia' else acha_pedido(aj) if len(aj)>3 else acha_tema(os.environ['UNIVERSO'][5:]) if os.environ.get('UNIVERSO','').startswith('tema-') else acha_assunto();(P/'assunto.json').write_text(json.dumps(b,ensure_ascii=False,indent=1));print('Assunto:',b['tema']['titulo']);agentes.agente('pauta','ok',b['tema']['titulo']);diz(14,None,['escolhido: '+b['tema']['titulo'],b['porque']]+[f"fonte: {p['fonte']}" for p in b['provas']],ja=True,titulo=b['tema']['titulo'])
         elif sys.argv[1]=='roteiro':
             if os.environ.get('TIPO')=='novela' or os.environ.get('TIPO') in JOGOS:sys.exit()
             diz(15,'roteiro',['escrevendo o gancho e as falas'],ja=True);roteiro(P);R=json.loads((P/'roteiro.json').read_text());diz(26,None,[f['texto'] for f in R['falas']],ja=True,falas=[['',f['texto']] for f in R['falas']])

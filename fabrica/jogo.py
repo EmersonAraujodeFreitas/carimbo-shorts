@@ -110,7 +110,7 @@ def _ia(modo,aj,n=5,curto=True):
     return r,(tit if aj and tit else NOMES[modo])
 def quiz(P,modo,aj):
     if modo not in NOMES:modo=random.choice(['bandeiras','capitais'])
-    s=medida.segundos();pais=modo in('bandeiras','capitais');lg=s>75;n=100 if s>=720 else min(100,round((s-12)/(6.9 if modo=='bandeiras' else 7.7))) if lg else max(3,round((s-6)/(6.3 if pais else 8.2)));diz(5,'assunto',[f'montando o quiz: {NOMES[modo]}, {n} perguntas'],ja=True);ts=NOMES[modo]
+    s=medida.segundos();pais=modo in('bandeiras','capitais');lg=s>75;n=100 if s>=720 else min(100,round((s-12)/(6.9 if modo=='bandeiras' else 8.1))) if lg else max(3,round((s-6)/(6.3 if pais else 8.2)));diz(5,'assunto',[f'montando o quiz: {NOMES[modo]}, {n} perguntas'],ja=True);ts=NOMES[modo]
     if pais:qs=_paises(modo,n)
     else:
         qs,ts=_ia(modo,aj,n,not lg)
@@ -139,7 +139,7 @@ def quiz(P,modo,aj):
 # ---------- isso ou aquilo ----------
 DIL='''Viajar para o passado|🏛️|Viajar para o futuro|🚀;Nunca mais comer doce|🍫|Nunca mais comer salgado|🍟;Falar todas as línguas|💬|Falar com os animais|🐶;Morar na praia|🏖️|Morar na montanha|🏔️;Ter dinheiro infinito|💰|Ter tempo infinito|⏳;Voar|🦅|Ficar invisível|👻;Viver sem internet|📵|Viver sem música|🔇;Só pizza para sempre|🍕|Só hambúrguer para sempre|🍔;Verão o ano todo|☀️|Inverno o ano todo|❄️;Ler pensamentos|🧠|Ver o futuro|🔮;Ter um dragão|🐉|Ter um dinossauro|🦖;Acordar cedo sempre|🌅|Dormir tarde sempre|🌙;Ser famoso|🌟|Ser anônimo e rico|🕶️;Viver no espaço|🛸|Viver no fundo do mar|🐙;Perder o celular|📱|Perder a carteira|👛;Um milhão agora|💵|Mil por dia para sempre|📈;Nunca mais ver filmes|🎬|Nunca mais ver séries|📺;Ter 10 cachorros|🐕|Ter 10 gatos|🐈;Ser super forte|💪|Ser super rápido|⚡;Café para sempre|☕|Refrigerante para sempre|🥤;Nunca sentir frio|🧊|Nunca sentir calor|🔥;Saber tudo|📚|Ter tudo|🎁;Chocolate|🍫|Sorvete|🍦;Carro voador|🚗|Teletransporte|🌀;Rir em hora errada|😂|Chorar em hora errada|😭;Viver 200 anos|🎂|Voltar aos 10 anos|🧒;Férias em Paris|🗼|Férias na Disney|🎢;Nunca mais pegar fila|🚶|Nunca mais pegar trânsito|🚦'''
 def escolha(P,modo,aj):
-    n=max(3,min(48,round((medida.segundos()-6)/6.1)));diz(5,'assunto',[f'escolhendo {n} dilemas'],ja=True);ps=[];b=[d.strip().split('|') for d in DIL.split(';')];b=[d for d in b if figuras.nome(d[1]) and figuras.nome(d[3])];random.shuffle(b)
+    modo=modo.replace('tema-','');aj=aj or (TEMAS[modo][0] if modo in TEMAS else '');n=max(3,min(48,round((medida.segundos()-6)/6.1)));diz(5,'assunto',[f'escolhendo {n} dilemas'],ja=True);ps=[];b=[d.strip().split('|') for d in DIL.split(';')];b=[d for d in b if figuras.nome(d[1]) and figuras.nome(d[3])];random.shuffle(b)
     for _ in range(1+(n>20)+(n>38) if len(aj)>3 or n>len(b) else 0):
         g=_g()
         try:j=dic(g.ia(f"""Crie {min(26,n+4)} dilemas divertidos de "o que você prefere" para um Short brasileiro{f' sobre: {aj}' if aj else ''}. As duas opções precisam ser igualmente tentadoras ou igualmente ruins, para dividir os comentários. Nada de política, religião, corpo, sexo, violência, crianças ou marca. Cada opção com até 26 letras e 1 emoji comum que a represente. Não repita: {json.dumps([p[0] for p in ps][:40],ensure_ascii=False)}. JSON: {{"dilemas":[{{"a":"","ea":"","b":"","eb":""}}]}}""",1),'dilemas')

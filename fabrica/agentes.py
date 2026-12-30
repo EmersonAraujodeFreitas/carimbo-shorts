@@ -83,7 +83,15 @@ JSON: {{"nota":0 a 10,"quadros":[{{"n":1,"defeito":"ok","motivo":""}}]}}""",.1,f
     if ruins or mexe:ens()
 def jogo(P):
     """Formatos animados: grava as vozes, tira uma foto de cada cena e deixa pronto para o RH."""
-    agente('monta','vez','montando as animações');subprocess.run([sys.executable,str(Path(__file__).parent/'filmar.py'),str(P),'--ensaio'],check=True);
+    agente('monta','vez','montando as animações');subprocess.run([sys.executable,str(Path(__file__).parent/'filmar.py'),str(P),'--ensaio'],check=True)
+    # Short tem limite de 3 minutos: se a voz passou, encurta os tempos de espera e refaz.
+    import medida;R=json.loads((P/'roteiro.json').read_text())
+    for _ in range(3):
+        d=max(c['fim'] for c in json.loads((P/'tempo.json').read_text())['cenas'])
+        if medida.deitado() or d<=176:break
+        ps=[f for f in R['falas'] if f.get('pausa',0)>=.9];tot=sum(f['pausa'] for f in ps) or 1;k=max(.55,1-(d-171)/tot)
+        for f in ps:f['pausa']=round(f['pausa']*k,2)
+        (P/'roteiro.json').write_text(json.dumps(R,ensure_ascii=False,indent=1));subprocess.run([sys.executable,str(Path(__file__).parent/'filmar.py'),str(P),'--ensaio'],check=True)
     F=json.loads((P/'ficha.json').read_text());T=json.loads((P/'tempo.json').read_text());de=F['pagina']['descricao']
     if '{capitulos}' in de:
         qs=[c for c in T['cenas'] if c['id'][0]=='q'];n=len(qs);mm=lambda s:f'{int(s)//60}:{int(s)%60:02d}';F['pagina']['descricao']=de.replace('{capitulos}','\n'.join([f'0:00 Perguntas 1 a {min(20,n)}']+[f"{mm(qs[i]['ini'])} Perguntas {i+1} a {min(i+20,n)}" for i in range(20,n,20)]));(P/'ficha.json').write_text(json.dumps(F,ensure_ascii=False,indent=1))
