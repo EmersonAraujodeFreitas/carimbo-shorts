@@ -174,8 +174,8 @@ Só use o que os dados mostram ou o que é fato conhecido. Deixe vazio o que nã
 # ---------- assunto pedido pelo dono ----------
 def acha_pedido(t):
     j=ia(f"""O dono de um canal brasileiro pediu um vídeo sobre: {dados(t)}
-JSON: {{"titulo":"tema em até 90 letras","cat":"uma de {'|'.join(CATS)}","angulo":"o ponto mais surpreendente e verdadeiro sobre isso, com uma virada","wiki":["3 termos de busca na Wikipédia, do mais específico ao mais geral"]}}""",.5)
-    _,nt,_=coleta();ks=pal(t);j=j if isinstance(j,dict) else {};nb=noticias(str(j.get('titulo') or t),30)[:4]+noticias(t[:80],30)[:3];ev=[p for p in map(pagina,nb) if p][:3]+[w for w in (wiki(str(q)) for q in (j.get('wiki') or [t])[:3]) if w]+[p for p in(pagina(n) for n in [n for n in nt if ks and len(ks&pal(n['titulo']))>=max(1,len(ks)*.5)][:3]) if p];ev=list({p['url']:p for p in ev}.values())
+JSON: {{"titulo":"tema em até 90 letras","cat":"uma de {'|'.join(CATS)}","angulo":"o ponto mais surpreendente e verdadeiro sobre isso, com uma virada","wiki":["3 termos de busca na Wikipédia, do mais específico ao mais geral"],"wiki_en":"título do artigo principal na Wikipédia em inglês"}}""",.5)
+    _,nt,_=coleta();ks=pal(t);j=j if isinstance(j,dict) else {};nb=noticias(str(j.get('titulo') or t),30)[:4]+noticias(t[:80],30)[:3];ev=[p for p in map(pagina,nb) if p][:3]+[w for w in (wiki(str(q)) for q in (j.get('wiki') or [t])[:3]) if w]+[w for w in [wiki(str(j.get('wiki_en') or ''),'en')] if w]+[p for p in(pagina(n) for n in [n for n in nt if ks and len(ks&pal(n['titulo']))>=max(1,len(ks)*.5)][:3]) if p];ev=list({p['url']:p for p in ev}.values())
     if not ev:raise Erro('Não achei fonte confiável sobre este tema. Escreva de outro jeito.')
     return {'tema':{'titulo':limpo(str(j.get('titulo') or t))[:150],'cat':j['cat'] if j.get('cat') in CATS else 'geral','tipo':'tema pedido'},'angulo':str(j.get('angulo',''))[:500],'porque':'Tema pedido por você.','provas':ev}
 # ---------- assunto em alta dentro de um tema ----------
