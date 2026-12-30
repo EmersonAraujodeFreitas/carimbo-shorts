@@ -61,11 +61,12 @@ export async function rodar({ chave, f = fetch, agora = Date.now(), antigo = {},
     const ref = [...o.r].reverse().find(x => agora - x[0] >= 5 * H) || [em, 0]; o.ritmo = Math.max(0, Math.round((n - ref[1]) / Math.max(1, (agora - ref[0]) / H) * 10) / 10);
     const p = a.v24 ?? primeiroDia(o); if (p != null) o.v24 = p; return o;
   }).sort((a, b) => b.em - a.em);
-  const d = new Date(agora - 3 * H).toISOString().slice(0, 10), ins = +c.statistics.subscriberCount || 0, tot = +c.statistics.viewCount || 0;
+  const d = new Date(agora - 3 * H).toISOString().slice(0, 10), ins = +c.statistics.subscriberCount || 0, tot = Math.max(+c.statistics.viewCount || 0, videos.reduce((s, v) => s + v.v, 0)); // o total do canal demora a atualizar no YouTube
+  const curva = [...(antigo.curva || []), [agora, tot, ins, videos.length]].slice(-900);
   const hist = Object.fromEntries(Object.entries({ ...(antigo.hist || {}), [d]: [ins, tot] }).sort().slice(-90)), lic = licoes(videos, radar, agora);
   // Diário: uma entrada por dia, com o que mudou de lição.
   const di = [...(antigo.diario || [])], txt = lic.lista.map(x => x.t); if (di[0]?.d === d) di[0] = { d, t: txt }; else di.unshift({ d, t: txt });
-  return { em: agora, canal: { id, nome: c.snippet.title, inscritos: ins, views: tot }, videos, hist, licoes: lic, diario: di.slice(0, 30), leituras: (antigo.leituras || 0) + 1 };
+  return { em: agora, canal: { id, nome: c.snippet.title, inscritos: ins, views: tot }, videos, hist, curva, licoes: lic, diario: di.slice(0, 30), leituras: (antigo.leituras || 0) + 1 };
 }
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const le = async p => JSON.parse(await readFile(p, 'utf8').catch(() => 'null')), chave = (process.env.YOUTUBE_API_KEY || '').trim();

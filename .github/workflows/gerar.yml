@@ -37,7 +37,7 @@ on:
 permissions:
   contents: write
   actions: write
-concurrency: gerar
+concurrency: gerar-${{ inputs.pedido || github.run_id }}
 env:
   PYTHONUNBUFFERED: '1'
   PEDIDO: ${{ inputs.pedido }}

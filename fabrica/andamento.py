@@ -20,7 +20,7 @@ def _diz(pct=None,etapa=None,linhas=(),img=None,ja=False,fala='',quem='',clipe=N
             t=img.convert('RGB').copy();t.thumbnail((640,640));D.mkdir(exist_ok=True);a=f"c{len(s['imgs'])}.jpg";t.save(D/a,'JPEG',quality=74);s['imgs'].append({'a':a,'t':str(fala)[:200],'q':str(quem)[:30]})
         if clipe:D.mkdir(exist_ok=True);s['nc']=s.get('nc',0)+1;s['clipe']=f"t{s['nc']}.mp4";(D/s['clipe']).write_bytes(Path(clipe).read_bytes())
         s.update(k);s['em']=int(time.time());D.mkdir(exist_ok=True);E.write_text(json.dumps(s,ensure_ascii=False))
-        if not os.environ.get('GITHUB_ACTIONS') or (not ja and time.time()-_u<7):return
+        if not os.environ.get('GITHUB_ACTIONS') or s['pedido'].startswith('lote') or (not ja and time.time()-_u<7):return
         _u=time.time();g=lambda *a:subprocess.run(['git',*a],cwd=D,check=True,capture_output=True,timeout=40)
         if not (D/'.git').exists():g('init','-q','-b','andamento');g('config','user.name','Fabrica');g('config','user.email','fabrica@users.noreply.github.com')
         g('add','-A');subprocess.run(['git','commit','-q','--amend','-m','ao vivo'] if (D/'.git/refs/heads/andamento').exists() else ['git','commit','-q','-m','ao vivo'],cwd=D,capture_output=True)

@@ -1,7 +1,7 @@
 // Roda no GitHub Actions: busca os Shorts em alta e grava radar.json.
 import { createRequire } from 'node:module';
 import { readFile, writeFile } from 'node:fs/promises';
-const { buscar } = createRequire(import.meta.url)('./radar.js');
+const { buscar, seg } = createRequire(import.meta.url)('./radar.js');
 const chave = process.env.YOUTUBE_API_KEY;
 if (!chave) { console.error('Falta o segredo YOUTUBE_API_KEY no repositório.'); process.exit(1); }
 const CATS = ['geral', 'fofoca', 'politica', 'futebol', 'humor', 'curiosidades', 'games', 'musica', 'tv', 'noticias', 'familia'];
@@ -13,6 +13,19 @@ for (const cat of CATS) {
   } catch (e) { erros++; console.error(cat, e.motivo || '', e.message); }
 }
 if (!vistos.size) { console.error('Nenhum vídeo encontrado. O radar anterior foi mantido.'); process.exit(erros ? 1 : 0); }
+// Vídeos longos em alta no Brasil (lista oficial, 1 unidade de cota por página).
+const longos = []; let pg = '';
+for (let i = 0; i < 4; i++) {
+  try {
+    const r = await fetch('https://www.googleapis.com/youtube/v3/videos?' + new URLSearchParams({ part: 'snippet,statistics,contentDetails', chart: 'mostPopular', regionCode: 'BR', maxResults: '50', ...(pg ? { pageToken: pg } : {}) }), { headers: { 'X-Goog-Api-Key': chave } }), j = await r.json();
+    if (!r.ok) throw new Error(j.error?.message || r.status);
+    for (const v of j.items || []) { const d = seg(v.contentDetails?.duration), h = Math.max(1, (Date.now() - Date.parse(v.snippet.publishedAt)) / 36e5), n = +v.statistics?.viewCount || 0; if (d > 180 && v.snippet.liveBroadcastContent !== 'live') longos.push({ id: v.id, titulo: v.snippet.title, canal: v.snippet.channelTitle, dur: d, publicado: v.snippet.publishedAt, total: n, hora: Math.round(n / h) }); }
+    pg = j.nextPageToken; if (!pg) break;
+  } catch (e) { console.error('longos', e.message); break; }
+}
 const antigo = JSON.parse(await readFile('radar.json', 'utf8').catch(() => '{}'));
-await writeFile('radar.json', JSON.stringify({ at: Date.now(), fonte: 'Números da API oficial do YouTube.', videos: [...vistos.values()].sort((a, b) => b.hora - a.hora), temas: antigo.temas || [] }, null, 1));
-console.log(`${vistos.size} Shorts gravados.`);
+const m = new Map((antigo.horas || []).map(x => [x[0], x])), ini = Date.now() - 21 * 864e5;
+for (const [f, xs] of [['s', [...vistos.values()]], ['v', longos]]) for (const v of xs) m.set(v.id, [v.id, f, Date.parse(v.publicado), Math.max(v.hora, m.get(v.id)?.[3] || 0)]);
+const horas = [...m.values()].filter(x => x[2] > ini).sort((a, b) => b[2] - a[2]).slice(0, 2500);
+await writeFile('radar.json', JSON.stringify({ at: Date.now(), fonte: 'Números da API oficial do YouTube.', videos: [...vistos.values()].sort((a, b) => b.hora - a.hora), longos, horas, temas: antigo.temas || [] }, null, 1));
+console.log(`${vistos.size} Shorts e ${longos.length} vídeos gravados, ${horas.length} horários.`);

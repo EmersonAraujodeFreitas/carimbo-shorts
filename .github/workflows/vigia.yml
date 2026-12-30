@@ -4,8 +4,11 @@ on:
   push:
     branches: [main]
     paths: [vigia.mjs, .github/workflows/vigia.yml]
+  workflow_run:
+    workflows: [Gerar Short, Radar de virais]
+    types: [completed]
   schedule:
-    - cron: '7,37 * * * *'
+    - cron: '7,22,37,52 * * * *'
 permissions:
   contents: write
 concurrency: vigia
