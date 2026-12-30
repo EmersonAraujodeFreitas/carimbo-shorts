@@ -1,7 +1,19 @@
 {
- "at": 1798593733162,
+ "at": 1798596262854,
  "fonte": "Números da API oficial do YouTube.",
  "videos": [
+  {
+   "id": "fz6ArFLBu7c",
+   "titulo": "Colgate e Coca-Cola humilharam a Pepsi 💀😭",
+   "canal": "KanoteXP",
+   "cat": "humor",
+   "dur": 6,
+   "publicado": "2026-12-28T21:48:06Z",
+   "total": 1228608,
+   "hora": 43460,
+   "vezes": 5.6,
+   "origem": "youtube"
+  },
   {
    "id": "1j06OIVpqjI",
    "titulo": "Nessa cidade, todo mundo era FLAMENGO... menos EU 😱🐷 #shorts #flamengo #humor",
@@ -9,9 +21,21 @@
    "cat": "futebol",
    "dur": 72,
    "publicado": "2026-12-28T13:00:02Z",
-   "total": 1405528,
-   "hora": 38647,
+   "total": 1414091,
+   "hora": 38146,
    "vezes": 3.1,
+   "origem": "youtube"
+  },
+  {
+   "id": "LTejiquSZQo",
+   "titulo": "Ele tem CINCO mães e a águia não sabia 😳🦅",
+   "canal": "Fiquei encucado!",
+   "cat": "curiosidades",
+   "dur": 27,
+   "publicado": "2026-12-29T13:00:10Z",
+   "total": 355810,
+   "hora": 27225,
+   "vezes": 33.9,
    "origem": "youtube"
   },
   {
@@ -21,9 +45,9 @@
    "cat": "humor",
    "dur": 5,
    "publicado": "2026-12-28T20:47:19Z",
-   "total": 614961,
-   "hora": 21517,
-   "vezes": 24,
+   "total": 624239,
+   "hora": 21317,
+   "vezes": 24.3,
    "origem": "youtube"
   },
   {
@@ -33,9 +57,9 @@
    "cat": "humor",
    "dur": 19,
    "publicado": "2026-12-29T16:00:36Z",
-   "total": 133951,
-   "hora": 14312,
-   "vezes": 0.5,
+   "total": 143495,
+   "hora": 14261,
+   "vezes": 0.6,
    "origem": "youtube"
   },
   {
@@ -45,8 +69,8 @@
    "cat": "geral",
    "dur": 25,
    "publicado": "2026-12-28T21:20:43Z",
-   "total": 328751,
-   "hora": 11731,
+   "total": 336069,
+   "hora": 11699,
    "vezes": 0.1,
    "origem": "youtube"
   },
@@ -57,9 +81,21 @@
    "cat": "geral",
    "dur": 26,
    "publicado": "2026-12-29T14:00:19Z",
-   "total": 110833,
-   "hora": 9754,
-   "vezes": 4.2,
+   "total": 115691,
+   "hora": 9588,
+   "vezes": 4.4,
+   "origem": "youtube"
+  },
+  {
+   "id": "00VsCOSJXUc",
+   "titulo": "Qual é o nome mais popular em cada estado do Brasil? 🗺️",
+   "canal": "Olha o Mapa",
+   "cat": "geral",
+   "dur": 60,
+   "publicado": "2026-12-28T15:30:38Z",
+   "total": 278057,
+   "hora": 8046,
+   "vezes": 6.5,
    "origem": "youtube"
   },
   {
@@ -69,9 +105,9 @@
    "cat": "geral",
    "dur": 11,
    "publicado": "2026-12-29T00:36:38Z",
-   "total": 183767,
-   "hora": 7423,
-   "vezes": 243.4,
+   "total": 186895,
+   "hora": 7341,
+   "vezes": 246.6,
    "origem": "youtube"
   },
   {
@@ -81,8 +117,8 @@
    "cat": "humor",
    "dur": 11,
    "publicado": "2026-12-28T22:00:14Z",
-   "total": 196841,
-   "hora": 7193,
+   "total": 199528,
+   "hora": 7109,
    "vezes": 0.6,
    "origem": "youtube"
   },
@@ -93,8 +129,8 @@
    "cat": "humor",
    "dur": 61,
    "publicado": "2026-12-28T20:00:08Z",
-   "total": 202411,
-   "hora": 6892,
+   "total": 203757,
+   "hora": 6776,
    "vezes": 1.5,
    "origem": "youtube"
   },
@@ -105,8 +141,8 @@
    "cat": "humor",
    "dur": 43,
    "publicado": "2026-12-28T16:10:09Z",
-   "total": 215549,
-   "hora": 6492,
+   "total": 218859,
+   "hora": 6456,
    "vezes": 0,
    "origem": "youtube"
   },
@@ -117,9 +153,9 @@
    "cat": "geral",
    "dur": 18,
    "publicado": "2026-12-28T14:45:12Z",
-   "total": 219127,
-   "hora": 6330,
-   "vezes": 5.9,
+   "total": 223113,
+   "hora": 6317,
+   "vezes": 6,
    "origem": "youtube"
   },
   {
@@ -129,9 +165,9 @@
    "cat": "futebol",
    "dur": 60,
    "publicado": "2026-12-29T13:12:50Z",
-   "total": 72741,
-   "hora": 5984,
-   "vezes": 1,
+   "total": 78182,
+   "hora": 6081,
+   "vezes": 1.1,
    "origem": "youtube"
   },
   {
@@ -141,9 +177,9 @@
    "cat": "curiosidades",
    "dur": 28,
    "publicado": "2026-12-28T16:00:13Z",
-   "total": 180092,
-   "hora": 5398,
-   "vezes": 232.4,
+   "total": 180727,
+   "hora": 5305,
+   "vezes": 231.7,
    "origem": "youtube"
   },
   {
@@ -153,9 +189,9 @@
    "cat": "humor",
    "dur": 21,
    "publicado": "2026-12-28T16:48:07Z",
-   "total": 172644,
-   "hora": 5301,
-   "vezes": 25.1,
+   "total": 174796,
+   "hora": 5254,
+   "vezes": 25.4,
    "origem": "youtube"
   },
   {
@@ -165,8 +201,8 @@
    "cat": "humor",
    "dur": 13,
    "publicado": "2026-12-28T18:22:37Z",
-   "total": 162509,
-   "hora": 5244,
+   "total": 165180,
+   "hora": 5212,
    "vezes": 1.9,
    "origem": "youtube"
   },
@@ -177,9 +213,9 @@
    "cat": "futebol",
    "dur": 91,
    "publicado": "2026-12-29T01:58:46Z",
-   "total": 115226,
-   "hora": 4926,
-   "vezes": 1.2,
+   "total": 122006,
+   "hora": 5064,
+   "vezes": 1.3,
    "origem": "youtube"
   },
   {
@@ -189,8 +225,8 @@
    "cat": "humor",
    "dur": 18,
    "publicado": "2026-12-28T21:56:49Z",
-   "total": 124995,
-   "hora": 4558,
+   "total": 127587,
+   "hora": 4536,
    "vezes": 0.5,
    "origem": "youtube"
   },
@@ -201,8 +237,8 @@
    "cat": "geral",
    "dur": 8,
    "publicado": "2026-12-28T17:11:18Z",
-   "total": 142151,
-   "hora": 4417,
+   "total": 142281,
+   "hora": 4327,
    "vezes": 3.8,
    "origem": "youtube"
   },
@@ -213,8 +249,8 @@
    "cat": "geral",
    "dur": 128,
    "publicado": "2026-12-28T18:36:47Z",
-   "total": 127939,
-   "hora": 4160,
+   "total": 131250,
+   "hora": 4172,
    "vezes": 0,
    "origem": "youtube"
   },
@@ -225,9 +261,21 @@
    "cat": "futebol",
    "dur": 35,
    "publicado": "2026-12-28T15:00:20Z",
-   "total": 132690,
-   "hora": 3861,
-   "vezes": 109.7,
+   "total": 133084,
+   "hora": 3795,
+   "vezes": 109.1,
+   "origem": "youtube"
+  },
+  {
+   "id": "zoqovJQXA7A",
+   "titulo": "O Brasil realmente tem as piores frutas? 🇧🇷😳#curiosidades #shorts",
+   "canal": "Nagi O Curioso",
+   "cat": "geral",
+   "dur": 22,
+   "publicado": "2026-12-28T21:15:16Z",
+   "total": 105373,
+   "hora": 3657,
+   "vezes": 7.7,
    "origem": "youtube"
   },
   {
@@ -237,9 +285,9 @@
    "cat": "politica",
    "dur": 54,
    "publicado": "2026-12-29T21:45:33Z",
-   "total": 12948,
-   "hora": 3587,
-   "vezes": 0.1,
+   "total": 15397,
+   "hora": 3571,
+   "vezes": 0.2,
    "origem": "youtube"
   },
   {
@@ -249,9 +297,21 @@
    "cat": "futebol",
    "dur": 142,
    "publicado": "2026-12-28T18:36:56Z",
-   "total": 102120,
-   "hora": 3321,
+   "total": 104549,
+   "hora": 3324,
    "vezes": 0,
+   "origem": "youtube"
+  },
+  {
+   "id": "8g0rNNy05bc",
+   "titulo": "Carla Diaz ganhou parafusadeira de Natal e riu ao dizer: \"Amei, amei\" #CarlaDiaz",
+   "canal": "DigSousa",
+   "cat": "fofoca",
+   "dur": 5,
+   "publicado": "2026-12-29T10:40:43Z",
+   "total": 50083,
+   "hora": 3254,
+   "vezes": 6,
    "origem": "youtube"
   },
   {
@@ -261,8 +321,8 @@
    "cat": "humor",
    "dur": 16,
    "publicado": "2026-12-28T21:00:18Z",
-   "total": 91522,
-   "hora": 3227,
+   "total": 93289,
+   "hora": 3209,
    "vezes": 0.4,
    "origem": "youtube"
   },
@@ -273,21 +333,9 @@
    "cat": "humor",
    "dur": 32,
    "publicado": "2026-12-28T16:00:27Z",
-   "total": 105965,
-   "hora": 3176,
-   "vezes": 14.4,
-   "origem": "youtube"
-  },
-  {
-   "id": "8g0rNNy05bc",
-   "titulo": "Carla Diaz ganhou parafusadeira de Natal e riu ao dizer: \"Amei, amei\" #CarlaDiaz",
-   "canal": "DigSousa",
-   "cat": "fofoca",
-   "dur": 5,
-   "publicado": "2026-12-29T10:40:43Z",
-   "total": 45725,
-   "hora": 3113,
-   "vezes": 5.5,
+   "total": 106593,
+   "hora": 3129,
+   "vezes": 14.5,
    "origem": "youtube"
   },
   {
@@ -297,8 +345,8 @@
    "cat": "geral",
    "dur": 78,
    "publicado": "2026-12-28T22:51:20Z",
-   "total": 80540,
-   "hora": 3038,
+   "total": 81269,
+   "hora": 2986,
    "vezes": 9,
    "origem": "youtube"
   },
@@ -309,8 +357,8 @@
    "cat": "geral",
    "dur": 19,
    "publicado": "2026-12-28T17:00:04Z",
-   "total": 90949,
-   "hora": 2810,
+   "total": 91919,
+   "hora": 2780,
    "vezes": 0.1,
    "origem": "youtube"
   },
@@ -321,9 +369,9 @@
    "cat": "futebol",
    "dur": 28,
    "publicado": "2026-12-28T21:30:02Z",
-   "total": 76754,
-   "hora": 2754,
-   "vezes": 12.8,
+   "total": 78947,
+   "hora": 2763,
+   "vezes": 13.2,
    "origem": "youtube"
   },
   {
@@ -333,8 +381,8 @@
    "cat": "futebol",
    "dur": 157,
    "publicado": "2026-12-28T22:00:11Z",
-   "total": 73821,
-   "hora": 2698,
+   "total": 74936,
+   "hora": 2670,
    "vezes": 5.4,
    "origem": "youtube"
   },
@@ -345,9 +393,9 @@
    "cat": "futebol",
    "dur": 87,
    "publicado": "2026-12-28T20:53:09Z",
-   "total": 68525,
-   "hora": 2406,
-   "vezes": 3.1,
+   "total": 71435,
+   "hora": 2448,
+   "vezes": 3.3,
    "origem": "youtube"
   },
   {
@@ -357,8 +405,8 @@
    "cat": "geral",
    "dur": 90,
    "publicado": "2026-12-28T21:00:05Z",
-   "total": 66708,
-   "hora": 2352,
+   "total": 67061,
+   "hora": 2307,
    "vezes": 9.5,
    "origem": "youtube"
   },
@@ -369,9 +417,33 @@
    "cat": "curiosidades",
    "dur": 126,
    "publicado": "2026-12-28T20:02:16Z",
-   "total": 68088,
-   "hora": 2321,
+   "total": 69133,
+   "hora": 2302,
    "vezes": 12,
+   "origem": "youtube"
+  },
+  {
+   "id": "UHBPd3Cn4a4",
+   "titulo": "Flow Podcast: Boi de 800 quilos e 400 quilos de carne",
+   "canal": "CortesPodsFlow",
+   "cat": "tv",
+   "dur": 36,
+   "publicado": "2026-12-29T13:52:38Z",
+   "total": 27880,
+   "hora": 2286,
+   "vezes": 39.9,
+   "origem": "youtube"
+  },
+  {
+   "id": "0tPRkxkI6Lg",
+   "titulo": "Goleiro saiu do gol: deu ruim? 💀 #shorts",
+   "canal": "Top 5 da resenha",
+   "cat": "futebol",
+   "dur": 6,
+   "publicado": "2026-12-29T15:00:16Z",
+   "total": 24917,
+   "hora": 2251,
+   "vezes": 118.7,
    "origem": "youtube"
   },
   {
@@ -381,8 +453,8 @@
    "cat": "futebol",
    "dur": 103,
    "publicado": "2026-12-28T16:43:44Z",
-   "total": 73275,
-   "hora": 2245,
+   "total": 73667,
+   "hora": 2209,
    "vezes": 6.2,
    "origem": "youtube"
   },
@@ -393,21 +465,9 @@
    "cat": "curiosidades",
    "dur": 20,
    "publicado": "2026-12-28T15:00:20Z",
-   "total": 76571,
-   "hora": 2228,
+   "total": 76788,
+   "hora": 2190,
    "vezes": 5.7,
-   "origem": "youtube"
-  },
-  {
-   "id": "UHBPd3Cn4a4",
-   "titulo": "Flow Podcast: Boi de 800 quilos e 400 quilos de carne",
-   "canal": "CortesPodsFlow",
-   "cat": "tv",
-   "dur": 36,
-   "publicado": "2026-12-29T13:52:38Z",
-   "total": 25278,
-   "hora": 2200,
-   "vezes": 36.2,
    "origem": "youtube"
   },
   {
@@ -417,9 +477,9 @@
    "cat": "futebol",
    "dur": 12,
    "publicado": "2026-12-29T13:01:52Z",
-   "total": 26670,
-   "hora": 2162,
-   "vezes": 6.5,
+   "total": 27574,
+   "hora": 2115,
+   "vezes": 6.7,
    "origem": "youtube"
   },
   {
@@ -429,8 +489,8 @@
    "cat": "geral",
    "dur": 6,
    "publicado": "2026-12-28T13:17:54Z",
-   "total": 74703,
-   "hora": 2071,
+   "total": 74948,
+   "hora": 2038,
    "vezes": 0,
    "origem": "youtube"
   },
@@ -441,21 +501,9 @@
    "cat": "fofoca",
    "dur": 5,
    "publicado": "2026-12-28T02:44:32Z",
-   "total": 95259,
-   "hora": 2043,
-   "vezes": 11.4,
-   "origem": "youtube"
-  },
-  {
-   "id": "0tPRkxkI6Lg",
-   "titulo": "Goleiro saiu do gol: deu ruim? 💀 #shorts",
-   "canal": "Top 5 da resenha",
-   "cat": "futebol",
-   "dur": 6,
-   "publicado": "2026-12-29T15:00:16Z",
-   "total": 20701,
-   "hora": 1997,
-   "vezes": 98.6,
+   "total": 96024,
+   "hora": 2029,
+   "vezes": 11.5,
    "origem": "youtube"
   },
   {
@@ -465,8 +513,8 @@
    "cat": "futebol",
    "dur": 83,
    "publicado": "2026-12-29T13:00:02Z",
-   "total": 23431,
-   "hora": 1894,
+   "total": 24207,
+   "hora": 1852,
    "vezes": 1.1,
    "origem": "youtube"
   },
@@ -477,8 +525,8 @@
    "cat": "familia",
    "dur": 24,
    "publicado": "2026-12-28T21:00:35Z",
-   "total": 46726,
-   "hora": 1648,
+   "total": 48358,
+   "hora": 1664,
    "vezes": 0.1,
    "origem": "youtube"
   },
@@ -489,21 +537,21 @@
    "cat": "fofoca",
    "dur": 5,
    "publicado": "2026-12-29T14:50:40Z",
-   "total": 14896,
-   "hora": 1415,
-   "vezes": 1.8,
+   "total": 16347,
+   "hora": 1456,
+   "vezes": 2,
    "origem": "youtube"
   },
   {
-   "id": "7R1aVS2y21o",
-   "titulo": "TRABALHA? ENTÃO NÃO TEM GÁS! 😡 #comedia #humor #historia #brasil #shorts",
-   "canal": "Palma",
-   "cat": "geral",
-   "dur": 94,
-   "publicado": "2026-12-28T20:30:30Z",
-   "total": 37665,
-   "hora": 1305,
-   "vezes": 53.9,
+   "id": "TeTNQRJHNvE",
+   "titulo": "Nasceu Mariah, terceira filha de Neymar e Bruna Biancardi 😍 #shorts",
+   "canal": "Anderson Famosos Em Foco",
+   "cat": "fofoca",
+   "dur": 61,
+   "publicado": "2026-12-29T22:35:48Z",
+   "total": 4969,
+   "hora": 1430,
+   "vezes": 3.3,
    "origem": "youtube"
   },
   {
@@ -513,8 +561,8 @@
    "cat": "familia",
    "dur": 20,
    "publicado": "2026-12-28T19:00:10Z",
-   "total": 34453,
-   "hora": 1135,
+   "total": 34663,
+   "hora": 1116,
    "vezes": 17.4,
    "origem": "youtube"
   },
@@ -525,8 +573,8 @@
    "cat": "musica",
    "dur": 40,
    "publicado": "2026-12-28T22:00:33Z",
-   "total": 30246,
-   "hora": 1105,
+   "total": 31086,
+   "hora": 1108,
    "vezes": 0,
    "origem": "youtube"
   },
@@ -537,21 +585,9 @@
    "cat": "fofoca",
    "dur": 14,
    "publicado": "2026-12-28T21:00:05Z",
-   "total": 29101,
-   "hora": 1026,
-   "vezes": 323.3,
-   "origem": "youtube"
-  },
-  {
-   "id": "hZUjKvWR_ZI",
-   "titulo": "⚽️ VOCÊ SABIA QUE YAMAL TEM TRÊS HÁBITOS ESTRANHOS? 😱🔥 #LamineYamal #Futebol #Shorts",
-   "canal": "Fut Curioso",
-   "cat": "curiosidades",
-   "dur": 24,
-   "publicado": "2026-12-28T17:00:11Z",
-   "total": 30737,
-   "hora": 950,
-   "vezes": 0.5,
+   "total": 29499,
+   "hora": 1015,
+   "vezes": 320.6,
    "origem": "youtube"
   },
   {
@@ -561,45 +597,21 @@
    "cat": "politica",
    "dur": 29,
    "publicado": "2026-12-29T04:00:30Z",
-   "total": 19017,
-   "hora": 890,
-   "vezes": 226.4,
+   "total": 20958,
+   "hora": 950,
+   "vezes": 240.9,
    "origem": "youtube"
   },
   {
-   "id": "CnY__-REd5o",
-   "titulo": "BRASIL FORA DE CONTROLE  #trump",
-   "canal": "Palanque Suíno",
-   "cat": "familia",
-   "dur": 173,
-   "publicado": "2026-12-28T11:00:37Z",
-   "total": 31766,
-   "hora": 828,
-   "vezes": 0.2,
-   "origem": "youtube"
-  },
-  {
-   "id": "Hgd49Uc6yRI",
-   "titulo": "Gisele Bündchen casou com Joaquim Valente em 2025 depois de serem amigos #GiseleBundchen",
-   "canal": "DigSousa",
-   "cat": "fofoca",
-   "dur": 5,
-   "publicado": "2026-12-28T01:49:52Z",
-   "total": 39197,
-   "hora": 825,
-   "vezes": 4.7,
-   "origem": "youtube"
-  },
-  {
-   "id": "R-IbE2PmEsg",
-   "titulo": "Flow Podcast: Competir com abóbora no Instagram",
-   "canal": "CortesPodsFlow",
-   "cat": "tv",
-   "dur": 39,
-   "publicado": "2026-12-28T13:52:12Z",
-   "total": 28663,
-   "hora": 807,
-   "vezes": 41.1,
+   "id": "hZUjKvWR_ZI",
+   "titulo": "⚽️ VOCÊ SABIA QUE YAMAL TEM TRÊS HÁBITOS ESTRANHOS? 😱🔥 #LamineYamal #Futebol #Shorts",
+   "canal": "Fut Curioso",
+   "cat": "curiosidades",
+   "dur": 24,
+   "publicado": "2026-12-28T17:00:11Z",
+   "total": 30739,
+   "hora": 930,
+   "vezes": 0.5,
    "origem": "youtube"
   },
   {
@@ -609,9 +621,9 @@
    "cat": "tv",
    "dur": 75,
    "publicado": "2026-12-29T15:30:33Z",
-   "total": 7684,
-   "hora": 779,
-   "vezes": 2.5,
+   "total": 8686,
+   "hora": 822,
+   "vezes": 2.9,
    "origem": "youtube"
   },
   {
@@ -621,9 +633,33 @@
    "cat": "fofoca",
    "dur": 31,
    "publicado": "2026-12-28T21:15:35Z",
-   "total": 21030,
-   "hora": 748,
-   "vezes": 25.8,
+   "total": 23546,
+   "hora": 817,
+   "vezes": 28.3,
+   "origem": "youtube"
+  },
+  {
+   "id": "CnY__-REd5o",
+   "titulo": "BRASIL FORA DE CONTROLE  #trump",
+   "canal": "Palanque Suíno",
+   "cat": "familia",
+   "dur": 173,
+   "publicado": "2026-12-28T11:00:37Z",
+   "total": 31926,
+   "hora": 817,
+   "vezes": 0.2,
+   "origem": "youtube"
+  },
+  {
+   "id": "R-IbE2PmEsg",
+   "titulo": "Flow Podcast: Competir com abóbora no Instagram",
+   "canal": "CortesPodsFlow",
+   "cat": "tv",
+   "dur": 39,
+   "publicado": "2026-12-28T13:52:12Z",
+   "total": 28933,
+   "hora": 799,
+   "vezes": 41.5,
    "origem": "youtube"
   },
   {
@@ -633,9 +669,9 @@
    "cat": "fofoca",
    "dur": 17,
    "publicado": "2026-12-28T15:00:12Z",
-   "total": 25522,
-   "hora": 743,
-   "vezes": 283.6,
+   "total": 26135,
+   "hora": 745,
+   "vezes": 284.1,
    "origem": "youtube"
   },
   {
@@ -645,9 +681,9 @@
    "cat": "fofoca",
    "dur": 18,
    "publicado": "2026-12-28T21:00:02Z",
-   "total": 20248,
-   "hora": 714,
-   "vezes": 281.2,
+   "total": 20612,
+   "hora": 709,
+   "vezes": 286.3,
    "origem": "youtube"
   },
   {
@@ -657,9 +693,9 @@
    "cat": "curiosidades",
    "dur": 142,
    "publicado": "2026-12-28T22:00:20Z",
-   "total": 19052,
-   "hora": 696,
-   "vezes": 41.6,
+   "total": 19257,
+   "hora": 686,
+   "vezes": 41.4,
    "origem": "youtube"
   },
   {
@@ -669,9 +705,9 @@
    "cat": "tv",
    "dur": 46,
    "publicado": "2026-12-29T15:00:23Z",
-   "total": 6498,
-   "hora": 627,
-   "vezes": 3.8,
+   "total": 7209,
+   "hora": 651,
+   "vezes": 4.1,
    "origem": "youtube"
   },
   {
@@ -681,21 +717,9 @@
    "cat": "curiosidades",
    "dur": 29,
    "publicado": "2026-12-28T21:00:58Z",
-   "total": 17162,
-   "hora": 605,
+   "total": 17404,
+   "hora": 599,
    "vezes": 0.1,
-   "origem": "youtube"
-  },
-  {
-   "id": "5Y4yIH55DLw",
-   "titulo": "Tebet × Flávio: quem vence para presidente em 2030? (simulação) #shorts",
-   "canal": "História Pelos Anos",
-   "cat": "politica",
-   "dur": 12,
-   "publicado": "2026-12-29T15:30:22Z",
-   "total": 5955,
-   "hora": 604,
-   "vezes": 6.2,
    "origem": "youtube"
   },
   {
@@ -705,9 +729,21 @@
    "cat": "fofoca",
    "dur": 5,
    "publicado": "2026-12-28T22:53:17Z",
-   "total": 15824,
-   "hora": 598,
+   "total": 16066,
+   "hora": 591,
    "vezes": 1.9,
+   "origem": "youtube"
+  },
+  {
+   "id": "5Y4yIH55DLw",
+   "titulo": "Tebet × Flávio: quem vence para presidente em 2030? (simulação) #shorts",
+   "canal": "História Pelos Anos",
+   "cat": "politica",
+   "dur": 12,
+   "publicado": "2026-12-29T15:30:22Z",
+   "total": 6127,
+   "hora": 580,
+   "vezes": 6.4,
    "origem": "youtube"
   },
   {
@@ -718,20 +754,20 @@
    "dur": 5,
    "publicado": "2026-12-28T14:33:08Z",
    "total": 20431,
-   "hora": 587,
+   "hora": 575,
    "vezes": 2.4,
    "origem": "youtube"
   },
   {
-   "id": "PIgvJXFj6Ns",
-   "titulo": "Como os Marotos viraram animagos? 🐺 #shorts",
-   "canal": "Kairon View",
-   "cat": "curiosidades",
-   "dur": 147,
-   "publicado": "2026-12-28T01:23:34Z",
-   "total": 27453,
-   "hora": 572,
-   "vezes": 742,
+   "id": "9FxpG3pv1Zs",
+   "titulo": "Nasceu Mariah, filha do Neymar! | Bafônica #Shorts",
+   "canal": "Bafônica",
+   "cat": "fofoca",
+   "dur": 43,
+   "publicado": "2026-12-29T20:41:45Z",
+   "total": 2834,
+   "hora": 527,
+   "vezes": 24.6,
    "origem": "youtube"
   },
   {
@@ -741,8 +777,8 @@
    "cat": "politica",
    "dur": 47,
    "publicado": "2026-12-29T14:00:07Z",
-   "total": 6127,
-   "hora": 539,
+   "total": 6313,
+   "hora": 523,
    "vezes": 0,
    "origem": "youtube"
   },
@@ -753,9 +789,9 @@
    "cat": "politica",
    "dur": 38,
    "publicado": "2026-12-28T18:00:16Z",
-   "total": 15830,
-   "hora": 505,
-   "vezes": 39.1,
+   "total": 16149,
+   "hora": 504,
+   "vezes": 39.7,
    "origem": "youtube"
   },
   {
@@ -765,9 +801,9 @@
    "cat": "politica",
    "dur": 12,
    "publicado": "2026-12-28T22:30:39Z",
-   "total": 13369,
-   "hora": 498,
-   "vezes": 13.9,
+   "total": 13450,
+   "hora": 488,
+   "vezes": 14,
    "origem": "youtube"
   },
   {
@@ -777,9 +813,9 @@
    "cat": "fofoca",
    "dur": 5,
    "publicado": "2026-12-29T00:15:52Z",
-   "total": 11664,
-   "hora": 465,
-   "vezes": 1.4,
+   "total": 12294,
+   "hora": 476,
+   "vezes": 1.5,
    "origem": "youtube"
   },
   {
@@ -789,21 +825,9 @@
    "cat": "tv",
    "dur": 52,
    "publicado": "2026-12-29T17:00:26Z",
-   "total": 3699,
-   "hora": 442,
-   "vezes": 1.2,
-   "origem": "youtube"
-  },
-  {
-   "id": "zjQWYtYmY4Q",
-   "titulo": "ELE FICA! 🐋 #shorts",
-   "canal": "ESPN Brasil",
-   "cat": "noticias",
-   "dur": 92,
-   "publicado": "2026-12-29T15:57:22Z",
-   "total": 4092,
-   "hora": 435,
-   "vezes": 0,
+   "total": 4302,
+   "hora": 475,
+   "vezes": 1.4,
    "origem": "youtube"
   },
   {
@@ -813,9 +837,9 @@
    "cat": "curiosidades",
    "dur": 12,
    "publicado": "2026-12-28T22:11:05Z",
-   "total": 11769,
-   "hora": 433,
-   "vezes": 11.3,
+   "total": 12224,
+   "hora": 438,
+   "vezes": 11.8,
    "origem": "youtube"
   },
   {
@@ -825,21 +849,21 @@
    "cat": "politica",
    "dur": 52,
    "publicado": "2026-12-28T18:30:05Z",
-   "total": 13169,
-   "hora": 427,
-   "vezes": 13.7,
+   "total": 13237,
+   "hora": 419,
+   "vezes": 13.8,
    "origem": "youtube"
   },
   {
-   "id": "aoY22R9uXv0",
-   "titulo": "\"Conta uma piada\" em NOVA YORK 😂 #shorts",
-   "canal": "Fuxicast | Fofoca dos Famosos",
-   "cat": "fofoca",
-   "dur": 47,
-   "publicado": "2026-12-28T02:00:36Z",
-   "total": 19956,
-   "hora": 421,
-   "vezes": 24.5,
+   "id": "zjQWYtYmY4Q",
+   "titulo": "ELE FICA! 🐋 #shorts",
+   "canal": "ESPN Brasil",
+   "cat": "noticias",
+   "dur": 92,
+   "publicado": "2026-12-29T15:57:22Z",
+   "total": 4159,
+   "hora": 411,
+   "vezes": 0,
    "origem": "youtube"
   },
   {
@@ -849,9 +873,9 @@
    "cat": "politica",
    "dur": 43,
    "publicado": "2026-12-29T13:30:05Z",
-   "total": 4967,
-   "hora": 419,
-   "vezes": 5.2,
+   "total": 5115,
+   "hora": 407,
+   "vezes": 5.3,
    "origem": "youtube"
   },
   {
@@ -861,8 +885,8 @@
    "cat": "curiosidades",
    "dur": 14,
    "publicado": "2026-12-28T22:26:17Z",
-   "total": 10393,
-   "hora": 386,
+   "total": 10507,
+   "hora": 380,
    "vezes": 1.9,
    "origem": "youtube"
   },
@@ -873,9 +897,9 @@
    "cat": "politica",
    "dur": 173,
    "publicado": "2026-12-29T14:30:22Z",
-   "total": 3331,
-   "hora": 307,
-   "vezes": 8.9,
+   "total": 3659,
+   "hora": 316,
+   "vezes": 9.7,
    "origem": "youtube"
   },
   {
@@ -885,9 +909,9 @@
    "cat": "tv",
    "dur": 16,
    "publicado": "2026-12-28T23:56:50Z",
-   "total": 7739,
-   "hora": 304,
-   "vezes": 24.9,
+   "total": 7888,
+   "hora": 302,
+   "vezes": 25.4,
    "origem": "youtube"
   },
   {
@@ -897,9 +921,9 @@
    "cat": "tv",
    "dur": 45,
    "publicado": "2026-12-29T13:00:07Z",
-   "total": 3578,
-   "hora": 289,
-   "vezes": 87.3,
+   "total": 3815,
+   "hora": 292,
+   "vezes": 90.8,
    "origem": "youtube"
   },
   {
@@ -909,9 +933,9 @@
    "cat": "tv",
    "dur": 16,
    "publicado": "2026-12-28T23:26:34Z",
-   "total": 7152,
+   "total": 7341,
    "hora": 276,
-   "vezes": 9.2,
+   "vezes": 9.5,
    "origem": "youtube"
   },
   {
@@ -921,9 +945,9 @@
    "cat": "politica",
    "dur": 166,
    "publicado": "2026-12-28T16:35:21Z",
-   "total": 8466,
-   "hora": 258,
-   "vezes": 143.5,
+   "total": 8506,
+   "hora": 254,
+   "vezes": 144.2,
    "origem": "youtube"
   },
   {
@@ -933,8 +957,8 @@
    "cat": "curiosidades",
    "dur": 14,
    "publicado": "2026-12-28T16:35:03Z",
-   "total": 8064,
-   "hora": 246,
+   "total": 8089,
+   "hora": 242,
    "vezes": 0.1,
    "origem": "youtube"
   },
@@ -945,21 +969,9 @@
    "cat": "politica",
    "dur": 12,
    "publicado": "2026-12-28T15:30:38Z",
-   "total": 8301,
-   "hora": 245,
-   "vezes": 8.6,
-   "origem": "youtube"
-  },
-  {
-   "id": "bDZgcf-cE5A",
-   "titulo": "Anvisa manda recolher lote de água Indaiá | Notícias de hoje",
-   "canal": "GIRO 18H",
-   "cat": "noticias",
-   "dur": 45,
-   "publicado": "2026-12-29T22:04:37Z",
-   "total": 793,
+   "total": 8322,
    "hora": 241,
-   "vezes": 99.1,
+   "vezes": 8.7,
    "origem": "youtube"
   },
   {
@@ -969,9 +981,9 @@
    "cat": "politica",
    "dur": 24,
    "publicado": "2026-12-28T17:57:48Z",
-   "total": 7430,
-   "hora": 237,
-   "vezes": 15.6,
+   "total": 7563,
+   "hora": 236,
+   "vezes": 15.8,
    "origem": "youtube"
   },
   {
@@ -981,8 +993,8 @@
    "cat": "curiosidades",
    "dur": 12,
    "publicado": "2026-12-28T20:20:17Z",
-   "total": 6856,
-   "hora": 236,
+   "total": 6939,
+   "hora": 233,
    "vezes": 0.2,
    "origem": "youtube"
   },
@@ -993,9 +1005,21 @@
    "cat": "tv",
    "dur": 63,
    "publicado": "2026-12-29T01:00:26Z",
-   "total": 5750,
-   "hora": 236,
+   "total": 5839,
+   "hora": 233,
    "vezes": 0.3,
+   "origem": "youtube"
+  },
+  {
+   "id": "bDZgcf-cE5A",
+   "titulo": "Anvisa manda recolher lote de água Indaiá | Notícias de hoje",
+   "canal": "GIRO 18H",
+   "cat": "noticias",
+   "dur": 45,
+   "publicado": "2026-12-29T22:04:37Z",
+   "total": 874,
+   "hora": 219,
+   "vezes": 145.7,
    "origem": "youtube"
   },
   {
@@ -1005,21 +1029,9 @@
    "cat": "musica",
    "dur": 11,
    "publicado": "2026-12-29T02:35:51Z",
-   "total": 4870,
-   "hora": 214,
-   "vezes": 2,
-   "origem": "youtube"
-  },
-  {
-   "id": "PFH669IPpZ8",
-   "titulo": "Meu pai disse que a obra era rapidinho. Eu tinha 2 anos",
-   "canal": "Brasil Bugado",
-   "cat": "familia",
-   "dur": 52,
-   "publicado": "2026-12-29T15:00:16Z",
-   "total": 2200,
-   "hora": 212,
-   "vezes": 220,
+   "total": 5004,
+   "hora": 213,
+   "vezes": 2.1,
    "origem": "youtube"
   },
   {
@@ -1029,9 +1041,21 @@
    "cat": "tv",
    "dur": 66,
    "publicado": "2026-12-29T10:00:07Z",
-   "total": 3208,
-   "hora": 209,
+   "total": 3347,
+   "hora": 208,
    "vezes": 1.1,
+   "origem": "youtube"
+  },
+  {
+   "id": "PFH669IPpZ8",
+   "titulo": "Meu pai disse que a obra era rapidinho. Eu tinha 2 anos",
+   "canal": "Brasil Bugado",
+   "cat": "familia",
+   "dur": 52,
+   "publicado": "2026-12-29T15:00:16Z",
+   "total": 2214,
+   "hora": 200,
+   "vezes": 221.4,
    "origem": "youtube"
   },
   {
@@ -1042,7 +1066,7 @@
    "dur": 7,
    "publicado": "2026-12-28T19:00:17Z",
    "total": 6017,
-   "hora": 198,
+   "hora": 194,
    "vezes": 2,
    "origem": "youtube"
   },
@@ -1053,8 +1077,8 @@
    "cat": "curiosidades",
    "dur": 12,
    "publicado": "2026-12-28T16:00:11Z",
-   "total": 6338,
-   "hora": 190,
+   "total": 6335,
+   "hora": 186,
    "vezes": 5.7,
    "origem": "youtube"
   },
@@ -1065,8 +1089,44 @@
    "cat": "familia",
    "dur": 19,
    "publicado": "2026-12-29T02:31:13Z",
-   "total": 4162,
-   "hora": 182,
+   "total": 4195,
+   "hora": 178,
+   "vezes": 0,
+   "origem": "youtube"
+  },
+  {
+   "id": "VePjN_Yia4Q",
+   "titulo": "AGORA CHEGOU O REFRIGERANTE E PIPOCA 😱 BLEACH TYBW DUBLADO 🇧🇷 #bleach #shorts #anime #ichigokurosaki",
+   "canal": "São Paulo Animes",
+   "cat": "games",
+   "dur": 5,
+   "publicado": "2026-12-29T22:00:28Z",
+   "total": 701,
+   "hora": 172,
+   "vezes": 0.7,
+   "origem": "youtube"
+  },
+  {
+   "id": "sU1TFo8I-Pg",
+   "titulo": "Emerson Ceará reencontra o filho de uma ex-ficante 15 anos depois",
+   "canal": "Escapou na Live",
+   "cat": "tv",
+   "dur": 46,
+   "publicado": "2026-12-28T13:00:13Z",
+   "total": 6222,
+   "hora": 168,
+   "vezes": 148.1,
+   "origem": "youtube"
+  },
+  {
+   "id": "9qrx7peKSXI",
+   "titulo": "Quando pego o celular da minha mãe escondido!! #shorts #fyp #brasil #youtubeshorts",
+   "canal": "Edgar & Sophia",
+   "cat": "familia",
+   "dur": 16,
+   "publicado": "2026-12-28T23:00:00Z",
+   "total": 4503,
+   "hora": 166,
    "vezes": 0,
    "origem": "youtube"
   },
@@ -1077,33 +1137,9 @@
    "cat": "games",
    "dur": 32,
    "publicado": "2026-12-29T15:00:23Z",
-   "total": 1754,
-   "hora": 169,
-   "vezes": 116.9,
-   "origem": "youtube"
-  },
-  {
-   "id": "9qrx7peKSXI",
-   "titulo": "Quando pego o celular da minha mãe escondido!! #shorts #fyp #brasil #youtubeshorts",
-   "canal": "Edgar & Sophia",
-   "cat": "familia",
-   "dur": 16,
-   "publicado": "2026-12-28T23:00:00Z",
-   "total": 4446,
-   "hora": 169,
-   "vezes": 0,
-   "origem": "youtube"
-  },
-  {
-   "id": "sU1TFo8I-Pg",
-   "titulo": "Emerson Ceará reencontra o filho de uma ex-ficante 15 anos depois",
-   "canal": "Escapou na Live",
-   "cat": "tv",
-   "dur": 46,
-   "publicado": "2026-12-28T13:00:13Z",
-   "total": 6008,
-   "hora": 165,
-   "vezes": 146.5,
+   "total": 1772,
+   "hora": 160,
+   "vezes": 118.1,
    "origem": "youtube"
   },
   {
@@ -1113,21 +1149,21 @@
    "cat": "familia",
    "dur": 142,
    "publicado": "2026-12-28T19:00:01Z",
-   "total": 4905,
-   "hora": 162,
-   "vezes": 41.2,
+   "total": 4953,
+   "hora": 159,
+   "vezes": 41.6,
    "origem": "youtube"
   },
   {
-   "id": "hxkbFz-4WsM",
-   "titulo": "Balestrin trocando ovo de galinha por codorna = 60 OVOS pra descascar 😳 #flowpodcast #cortes #shorts",
-   "canal": "CariocaFuzil",
+   "id": "qGZE25xzvfs",
+   "titulo": "Por que ele comeu o ovo com casca de tanta raiva?",
+   "canal": "CortesPodsFlow",
    "cat": "tv",
-   "dur": 40,
-   "publicado": "2026-12-29T02:12:49Z",
-   "total": 3707,
-   "hora": 160,
-   "vezes": 11.9,
+   "dur": 34,
+   "publicado": "2026-12-28T14:54:21Z",
+   "total": 5530,
+   "hora": 157,
+   "vezes": 7.9,
    "origem": "youtube"
   },
   {
@@ -1138,7 +1174,7 @@
    "dur": 39,
    "publicado": "2026-12-29T18:00:33Z",
    "total": 1127,
-   "hora": 153,
+   "hora": 140,
    "vezes": 26.2,
    "origem": "youtube"
   },
@@ -1150,7 +1186,7 @@
    "dur": 70,
    "publicado": "2026-12-29T14:59:01Z",
    "total": 1202,
-   "hora": 116,
+   "hora": 108,
    "vezes": 50.1,
    "origem": "youtube"
   },
@@ -1162,7 +1198,7 @@
    "dur": 101,
    "publicado": "2026-12-29T14:59:20Z",
    "total": 1171,
-   "hora": 113,
+   "hora": 106,
    "vezes": 0.2,
    "origem": "youtube"
   },
@@ -1173,9 +1209,9 @@
    "cat": "familia",
    "dur": 44,
    "publicado": "2026-12-29T14:00:17Z",
-   "total": 1184,
-   "hora": 104,
-   "vezes": 20.1,
+   "total": 1198,
+   "hora": 99,
+   "vezes": 20.3,
    "origem": "youtube"
   },
   {
@@ -1185,21 +1221,21 @@
    "cat": "familia",
    "dur": 56,
    "publicado": "2026-12-29T04:12:00Z",
-   "total": 2079,
+   "total": 2140,
    "hora": 98,
    "vezes": 0.8,
    "origem": "youtube"
   },
   {
-   "id": "rZeW-Tj3ZHg",
-   "titulo": "A palavra que uma criança inventou e a família inteira usa até hoje | #shorts",
-   "canal": "Quarta Parede Quebrada",
+   "id": "U7lFmCeCT5o",
+   "titulo": "Você abriu a LATA DE COSTURA da sua mãe e NÃO tinha linha 🧵😱 #shorts",
+   "canal": "Pergunta Pequena",
    "cat": "familia",
-   "dur": 92,
-   "publicado": "2026-12-28T23:00:39Z",
-   "total": 1741,
+   "dur": 52,
+   "publicado": "2026-12-28T22:30:06Z",
+   "total": 1823,
    "hora": 66,
-   "vezes": 0.5,
+   "vezes": 0.9,
    "origem": "youtube"
   },
   {
@@ -1209,8 +1245,8 @@
    "cat": "noticias",
    "dur": 37,
    "publicado": "2026-12-29T01:34:59Z",
-   "total": 1416,
-   "hora": 60,
+   "total": 1430,
+   "hora": 58,
    "vezes": 8.2,
    "origem": "youtube"
   },
@@ -1222,7 +1258,7 @@
    "dur": 30,
    "publicado": "2026-12-28T17:24:32Z",
    "total": 1702,
-   "hora": 53,
+   "hora": 52,
    "vezes": 0.7,
    "origem": "youtube"
   },
@@ -1234,7 +1270,7 @@
    "dur": 36,
    "publicado": "2026-12-29T00:00:37Z",
    "total": 1249,
-   "hora": 49,
+   "hora": 48,
    "vezes": 0.1,
    "origem": "youtube"
   },
@@ -1246,7 +1282,7 @@
    "dur": 7,
    "publicado": "2026-12-29T03:00:09Z",
    "total": 1026,
-   "hora": 46,
+   "hora": 44,
    "vezes": 0.7,
    "origem": "youtube"
   },
@@ -1258,7 +1294,7 @@
    "dur": 34,
    "publicado": "2026-12-28T14:21:59Z",
    "total": 1537,
-   "hora": 44,
+   "hora": 43,
    "vezes": 1.5,
    "origem": "youtube"
   },
@@ -1269,8 +1305,8 @@
    "cat": "games",
    "dur": 8,
    "publicado": "2026-12-28T22:00:22Z",
-   "total": 1213,
-   "hora": 44,
+   "total": 1220,
+   "hora": 43,
    "vezes": 1.2,
    "origem": "youtube"
   },
@@ -1282,7 +1318,7 @@
    "dur": 95,
    "publicado": "2026-12-28T22:31:09Z",
    "total": 1149,
-   "hora": 43,
+   "hora": 42,
    "vezes": 383,
    "origem": "youtube"
   },
@@ -1299,27 +1335,27 @@
    "origem": "youtube"
   },
   {
-   "id": "_6m3dLMt768",
-   "titulo": "URGENTE: Cuba não revidou #shorts",
-   "canal": "Planeta Agora News",
-   "cat": "noticias",
-   "dur": 16,
-   "publicado": "2026-12-28T20:30:28Z",
-   "total": 1056,
-   "hora": 37,
-   "vezes": 55.6,
-   "origem": "youtube"
-  },
-  {
    "id": "la2dcto4WCA",
    "titulo": "EUA BOMBARDEARAM CUBA: o que se sabe até agora 🚨 #guerra #shorts",
    "canal": "Arquivo de guerra",
    "cat": "noticias",
    "dur": 44,
    "publicado": "2026-12-28T19:58:13Z",
-   "total": 993,
-   "hora": 34,
-   "vezes": 76.4,
+   "total": 1074,
+   "hora": 36,
+   "vezes": 82.6,
+   "origem": "youtube"
+  },
+  {
+   "id": "_6m3dLMt768",
+   "titulo": "URGENTE: Cuba não revidou #shorts",
+   "canal": "Planeta Agora News",
+   "cat": "noticias",
+   "dur": 16,
+   "publicado": "2026-12-28T20:30:28Z",
+   "total": 1063,
+   "hora": 36,
+   "vezes": 55.9,
    "origem": "youtube"
   },
   {
@@ -1341,9 +1377,9 @@
    "cat": "musica",
    "dur": 18,
    "publicado": "2026-12-28T09:00:39Z",
-   "total": 1308,
+   "total": 1314,
    "hora": 32,
-   "vezes": 0.1,
+   "vezes": 0.2,
    "origem": "youtube"
   },
   {
@@ -1354,7 +1390,7 @@
    "dur": 18,
    "publicado": "2026-12-28T18:00:38Z",
    "total": 997,
-   "hora": 32,
+   "hora": 31,
    "vezes": 4.9,
    "origem": "youtube"
   },
@@ -1366,7 +1402,7 @@
    "dur": 45,
    "publicado": "2026-12-28T19:00:09Z",
    "total": 902,
-   "hora": 30,
+   "hora": 29,
    "vezes": 8.6,
    "origem": "youtube"
   },
@@ -1377,7 +1413,7 @@
    "cat": "musica",
    "dur": 21,
    "publicado": "2026-12-29T03:30:14Z",
-   "total": 635,
+   "total": 649,
    "hora": 29,
    "vezes": 0,
    "origem": "youtube"
@@ -1390,7 +1426,7 @@
    "dur": 18,
    "publicado": "2026-12-28T09:00:24Z",
    "total": 1113,
-   "hora": 28,
+   "hora": 27,
    "vezes": 5.5,
    "origem": "youtube"
   },
@@ -1414,7 +1450,7 @@
    "dur": 19,
    "publicado": "2026-12-28T03:00:27Z",
    "total": 1058,
-   "hora": 23,
+   "hora": 22,
    "vezes": 0.7,
    "origem": "youtube"
   },
@@ -1437,33 +1473,9 @@
    "cat": "noticias",
    "dur": 57,
    "publicado": "2026-12-28T17:42:05Z",
-   "total": 609,
+   "total": 611,
    "hora": 19,
    "vezes": 0.3,
-   "origem": "youtube"
-  },
-  {
-   "id": "bTi7gfWf5yo",
-   "titulo": "Venezuelanos estão voltando: quem manda no país agora? #shorts",
-   "canal": "4USA FLORIDA",
-   "cat": "noticias",
-   "dur": 43,
-   "publicado": "2026-12-29T15:14:26Z",
-   "total": 171,
-   "hora": 17,
-   "vezes": 0,
-   "origem": "youtube"
-  },
-  {
-   "id": "91BPIWbKR8o",
-   "titulo": "Cansei de ser BOAZINHA 🔫 Deadlock dublado #shorts",
-   "canal": "CLT TAMBÉM JOGA",
-   "cat": "games",
-   "dur": 21,
-   "publicado": "2026-12-28T15:00:39Z",
-   "total": 538,
-   "hora": 16,
-   "vezes": 1.9,
    "origem": "youtube"
   },
   {
@@ -1485,9 +1497,33 @@
    "cat": "musica",
    "dur": 23,
    "publicado": "2026-12-29T02:54:15Z",
-   "total": 361,
+   "total": 376,
    "hora": 16,
-   "vezes": 2.8,
+   "vezes": 2.9,
+   "origem": "youtube"
+  },
+  {
+   "id": "bTi7gfWf5yo",
+   "titulo": "Venezuelanos estão voltando: quem manda no país agora? #shorts",
+   "canal": "4USA FLORIDA",
+   "cat": "noticias",
+   "dur": 43,
+   "publicado": "2026-12-29T15:14:26Z",
+   "total": 171,
+   "hora": 16,
+   "vezes": 0,
+   "origem": "youtube"
+  },
+  {
+   "id": "91BPIWbKR8o",
+   "titulo": "Cansei de ser BOAZINHA 🔫 Deadlock dublado #shorts",
+   "canal": "CLT TAMBÉM JOGA",
+   "cat": "games",
+   "dur": 21,
+   "publicado": "2026-12-28T15:00:39Z",
+   "total": 540,
+   "hora": 15,
+   "vezes": 1.9,
    "origem": "youtube"
   },
   {
@@ -1497,9 +1533,9 @@
    "cat": "noticias",
    "dur": 78,
    "publicado": "2026-12-28T18:09:55Z",
-   "total": 469,
+   "total": 470,
    "hora": 15,
-   "vezes": 67,
+   "vezes": 67.1,
    "origem": "youtube"
   },
   {
@@ -1509,7 +1545,7 @@
    "cat": "musica",
    "dur": 31,
    "publicado": "2026-12-28T15:00:20Z",
-   "total": 415,
+   "total": 429,
    "hora": 12,
    "vezes": 0.1,
    "origem": "youtube"
@@ -1521,9 +1557,9 @@
    "cat": "games",
    "dur": 71,
    "publicado": "2026-12-29T02:16:00Z",
-   "total": 177,
-   "hora": 8,
-   "vezes": 177,
+   "total": 178,
+   "hora": 7,
+   "vezes": 178,
    "origem": "youtube"
   },
   {
@@ -1533,23 +1569,3540 @@
    "cat": "games",
    "dur": 46,
    "publicado": "2026-12-28T21:56:07Z",
-   "total": 140,
+   "total": 141,
    "hora": 5,
-   "vezes": 23.3,
-   "origem": "youtube"
-  },
-  {
-   "id": "nEMvVYo8cSE",
-   "titulo": "vão ter que usar a arma final contra Uryu 😅 (Anime Dublado) 🇧🇷 #anime #shorts",
-   "canal": "Anime Nft",
-   "cat": "games",
-   "dur": 57,
-   "publicado": "2026-12-28T06:00:33Z",
-   "total": 122,
-   "hora": 3,
-   "vezes": 0,
+   "vezes": 23.5,
    "origem": "youtube"
   }
+ ],
+ "longos": [
+  {
+   "id": "4YuKuQdcGNg",
+   "titulo": "A CONTINUAÇÃO QUE O BRASIL PEDIU | RESENHA 085 VOLUME 2 AO VIVO",
+   "canal": "GR6 EXPLODE",
+   "dur": 797,
+   "publicado": "2026-12-29T15:00:11Z",
+   "total": 578064,
+   "hora": 52220
+  },
+  {
+   "id": "IthxLYu9SnA",
+   "titulo": "Trailer de \"O Senhor dos Anéis: A Caçada por Gollum\" | Análise e Expectativas para o Filme",
+   "canal": "Canal PeeWee",
+   "dur": 1277,
+   "publicado": "2026-12-29T21:00:37Z",
+   "total": 89438,
+   "hora": 17666
+  },
+  {
+   "id": "2G7sf9cKRAc",
+   "titulo": "ENTRAMOS por ACIDENTE nas BACKROOMS... E SÓ VOLTOU UM | ROBLOX MOVIE",
+   "canal": "BaamcitoBR",
+   "dur": 5287,
+   "publicado": "2026-12-29T20:04:55Z",
+   "total": 213515,
+   "hora": 35639
+  },
+  {
+   "id": "EjNSmVuzr5E",
+   "titulo": "Melhores Musicas 2026 🎼 Sertanejo 2026 Mais Tocadas 🎼 As Melhores Do Sertanejo Universitário",
+   "canal": "Sertanejo 2020",
+   "dur": 6107,
+   "publicado": "2026-12-29T09:57:27Z",
+   "total": 52633,
+   "hora": 3266
+  },
+  {
+   "id": "blvvjYvAx6A",
+   "titulo": "O CAVALEIRO DOS SETE REINOS – ANÁLISE DO TRAILER DA 2ª TEMPORADA",
+   "canal": "Ei Nerd",
+   "dur": 957,
+   "publicado": "2026-12-29T15:05:02Z",
+   "total": 113358,
+   "hora": 10316
+  },
+  {
+   "id": "CPfWXZjcc90",
+   "titulo": "O LABORATÓRIO BRAINROT VOLTOU… AGORA É LABORATÓRIO DO OVO!",
+   "canal": "Canal Clash War",
+   "dur": 6659,
+   "publicado": "2026-12-29T21:59:13Z",
+   "total": 249606,
+   "hora": 61089
+  },
+  {
+   "id": "xhmvBu_UmhE",
+   "titulo": "NATANZINHO LIMA NA LIGA DO BREGA 2027 - REPERTÓRIO NOVO PRA TOMAR UMA COMPLETO",
+   "canal": "Forró, Piseiro e Paredão",
+   "dur": 2936,
+   "publicado": "2026-12-29T13:00:34Z",
+   "total": 22727,
+   "hora": 1740
+  },
+  {
+   "id": "ffvzTZcmLxw",
+   "titulo": "TIAGO E LILLIAN POTTER + SNAPE VS HARRY! - ANÁLISE DO TRAILER DO EP3 DA SÉRIE HARRY POTTER HBO!",
+   "canal": "Good Nerd",
+   "dur": 2498,
+   "publicado": "2026-12-28T14:00:29Z",
+   "total": 95935,
+   "hora": 2660
+  },
+  {
+   "id": "HJTD6eWEqd0",
+   "titulo": "O NOVO HOTEL FANTASMA NO MARRETÃO! (Flee The Facility)",
+   "canal": "Julia MineGirl",
+   "dur": 1059,
+   "publicado": "2026-12-29T14:00:08Z",
+   "total": 327771,
+   "hora": 27154
+  },
+  {
+   "id": "T7C-Pph0EU8",
+   "titulo": "Gustavo Godoy  - TEM NADA A VER - Só as Melhores Vol.3",
+   "canal": "Gustavo Godoy",
+   "dur": 196,
+   "publicado": "2026-12-24T15:00:37Z",
+   "total": 62963,
+   "hora": 480
+  },
+  {
+   "id": "Qke6uXQtDNo",
+   "titulo": "Construí un AUTOBÚS contra ZOMBIES para SOBREVIVIR en Minecraft!",
+   "canal": "Dagar",
+   "dur": 1905,
+   "publicado": "2026-12-29T20:48:23Z",
+   "total": 625229,
+   "hora": 118718
+  },
+  {
+   "id": "4kdaKZnRtLQ",
+   "titulo": "SZA - Low (Official Video) ft. Travis Scott ",
+   "canal": "SZA",
+   "dur": 235,
+   "publicado": "2026-12-29T17:00:01Z",
+   "total": 617893,
+   "hora": 68105
+  },
+  {
+   "id": "snGI5QJiIKE",
+   "titulo": "I SAW THE DISGUISE COME OFF..",
+   "canal": "SpongePlays",
+   "dur": 1738,
+   "publicado": "2026-12-29T14:00:40Z",
+   "total": 306974,
+   "hora": 25450
+  },
+  {
+   "id": "5ZqJF_QcWo4",
+   "titulo": "100 Louvores Para Sentir a Presença de Deus em Sua Casa | As Mais Tocadas Gospel 2026 🙏 Fé e Oração",
+   "canal": "Hinos de Adoração",
+   "dur": 5157,
+   "publicado": "2026-12-29T20:29:44Z",
+   "total": 57656,
+   "hora": 10338
+  },
+  {
+   "id": "cDpIPs8CKHk",
+   "titulo": "Comi Toda Comida do Mundo no Minecraft!",
+   "canal": "ProbIems",
+   "dur": 1261,
+   "publicado": "2026-12-29T13:00:33Z",
+   "total": 228237,
+   "hora": 17471
+  },
+  {
+   "id": "YagxtgrUlIo",
+   "titulo": "Testing SCARY Mario Myths You Should NEVER Try...",
+   "canal": "Manx Ninja Pig",
+   "dur": 1920,
+   "publicado": "2026-12-29T14:02:03Z",
+   "total": 1069096,
+   "hora": 88805
+  },
+  {
+   "id": "5tMgd4z15_0",
+   "titulo": "MEU VULGO É 777 - MC IG, Lele JP, Brenninho VJ, Traplaudo, GH Original e Fidelis (Web Clipe)",
+   "canal": "FUNK DETONA",
+   "dur": 362,
+   "publicado": "2026-12-25T21:00:06Z",
+   "total": 66966,
+   "hora": 663
+  },
+  {
+   "id": "DP3Y5K2G524",
+   "titulo": "APENAS UM JOGO FOFINHO DE ENCAIXAR PEÇAS MAS... ELE ESCONDE ALGO TERRÍVEL.",
+   "canal": "Play Guima",
+   "dur": 1234,
+   "publicado": "2026-12-28T22:15:35Z",
+   "total": 1140374,
+   "hora": 41001
+  },
+  {
+   "id": "JBRLahsMDRM",
+   "titulo": "Nesta Cidade, Todo Mundo é de GELO... e Meu Corpo é de FOGO | Animação Roblox",
+   "canal": "Breu Quadrado",
+   "dur": 1833,
+   "publicado": "2026-12-29T20:00:03Z",
+   "total": 173233,
+   "hora": 28529
+  },
+  {
+   "id": "pjQaSSMdtp8",
+   "titulo": "SEPAREI O CASAL MANDRAKE EM BROOKHAVEN ",
+   "canal": "Amy Scarlet",
+   "dur": 612,
+   "publicado": "2026-12-29T22:00:14Z",
+   "total": 72933,
+   "hora": 17924
+  },
+  {
+   "id": "mhLZtESQ_gI",
+   "titulo": "RESENHA DO BOREL 021- Gabriel do Borel,Kevin o Chris,Bianca,Kauanzinho,Lucy,Braz,Alexia & Convidados",
+   "canal": "Doug Filmes",
+   "dur": 414,
+   "publicado": "2026-12-29T20:00:08Z",
+   "total": 13887,
+   "hora": 2288
+  },
+  {
+   "id": "1JLbRs1t1hs",
+   "titulo": "Me TRASPLANTARON Los ORGANOS De Un DIOS y Un DEMONIO",
+   "canal": "FrabyESP",
+   "dur": 1864,
+   "publicado": "2026-12-29T20:38:12Z",
+   "total": 584968,
+   "hora": 107605
+  },
+  {
+   "id": "tRQ5wzRnbMQ",
+   "titulo": "DIÁRIO DE UM CAFAJESTE - MC Lele JP, MC Meno K, MC Ryan SP, MC Tuto, MC Negão Original (DJ Oreia)",
+   "canal": "00 DA MÍDIA ",
+   "dur": 364,
+   "publicado": "2026-12-26T15:00:32Z",
+   "total": 91789,
+   "hora": 1105
+  },
+  {
+   "id": "U4QpjQs4cUA",
+   "titulo": "Fui ADOTADO pela FAMÍLIA do SONIC no minecraft",
+   "canal": "Kass & KR",
+   "dur": 1237,
+   "publicado": "2026-12-29T14:45:17Z",
+   "total": 121459,
+   "hora": 10731
+  },
+  {
+   "id": "IeTcyC9xJ_s",
+   "titulo": "Zé Vaqueiro - Mulher Segura (Ao Vivo) | Diamante 2K27",
+   "canal": "Zé Vaqueiro",
+   "dur": 183,
+   "publicado": "2026-12-25T00:00:09Z",
+   "total": 95631,
+   "hora": 783
+  },
+  {
+   "id": "XWguUSql50k",
+   "titulo": "A MISSÃO É PASSAR A NOITE NA CASA DA TIA NO ROBLOX",
+   "canal": "Amy Scarletona",
+   "dur": 1545,
+   "publicado": "2026-12-28T23:00:17Z",
+   "total": 478820,
+   "hora": 17689
+  },
+  {
+   "id": "Aq5HPhzWHLw",
+   "titulo": "Refiz meu Minecraft usando crochê",
+   "canal": "Açúcar",
+   "dur": 567,
+   "publicado": "2026-12-29T13:20:04Z",
+   "total": 233381,
+   "hora": 18321
+  },
+  {
+   "id": "nAfZK8wzAnk",
+   "titulo": "7 Minutos de Pagode só com Sorriso Maroto | Galera, Pagode, Churrasco",
+   "canal": "Nossa Galera",
+   "dur": 435,
+   "publicado": "2026-12-27T20:00:09Z",
+   "total": 17479,
+   "hora": 323
+  },
+  {
+   "id": "FFVKwlhUC0s",
+   "titulo": "11 YOUTUBERS vs APOSTAS NO MINECRAFT",
+   "canal": "Creative Squad",
+   "dur": 1955,
+   "publicado": "2026-12-29T12:30:33Z",
+   "total": 159757,
+   "hora": 11778
+  },
+  {
+   "id": "mJLLcMakyKw",
+   "titulo": "Orochi - CHAMPAGNE \"feat PL Quest, BIN) Prod. Kizzy",
+   "canal": "FUNK DE BIGODE",
+   "dur": 246,
+   "publicado": "2026-12-26T13:57:45Z",
+   "total": 22894,
+   "hora": 272
+  },
+  {
+   "id": "lOHsqY6Fs7c",
+   "titulo": "UM CLÁSSICO DA CRYTEK! - FAR CRY - Parte 1",
+   "canal": "alanzoka",
+   "dur": 6708,
+   "publicado": "2026-12-29T15:00:35Z",
+   "total": 270355,
+   "hora": 24437
+  },
+  {
+   "id": "3c4VejRx6pY",
+   "titulo": "Deus de Obras Completas",
+   "canal": "Bruninha Vieira - Topic",
+   "dur": 268,
+   "publicado": "2026-12-22T17:36:41Z",
+   "total": 18954,
+   "hora": 107
+  },
+  {
+   "id": "tzKjQnSFkRY",
+   "titulo": "Neste Mundo, 1 Desastre Absurdo Acontece a Cada 1 Minuto",
+   "canal": "Gabriel e Shirley - Games",
+   "dur": 1163,
+   "publicado": "2026-12-29T20:00:00Z",
+   "total": 59882,
+   "hora": 9861
+  },
+  {
+   "id": "xgfGCOljQKc",
+   "titulo": "Garota Nota 100",
+   "canal": "MC Marcinho - Topic",
+   "dur": 304,
+   "publicado": "2026-12-29T08:13:53Z",
+   "total": 17546,
+   "hora": 983
+  },
+  {
+   "id": "8M30SvQuMPA",
+   "titulo": "Celular de NOOB Vs PRO no Minecraft",
+   "canal": "Athos",
+   "dur": 1690,
+   "publicado": "2026-12-29T13:30:14Z",
+   "total": 245970,
+   "hora": 19570
+  },
+  {
+   "id": "KIK2L68yfgU",
+   "titulo": "Jorge & Mateus - Paredes (Letra/Legendado)",
+   "canal": "Som Livre",
+   "dur": 190,
+   "publicado": "2026-12-28T15:00:30Z",
+   "total": 12272,
+   "hora": 350
+  },
+  {
+   "id": "_llxxTfl0dc",
+   "titulo": "TODOS Os Jogos Que ZEREI Em 2026!!!",
+   "canal": "BRKsEDU",
+   "dur": 2488,
+   "publicado": "2026-12-29T17:30:16Z",
+   "total": 127514,
+   "hora": 14882
+  },
+  {
+   "id": "2JrzxxFWYac",
+   "titulo": "Grupo QDG: Brilho de Cristal / Problema Emocional / Brilho No Olhar / Já É - Ao Vivo",
+   "canal": "Grupo QDG",
+   "dur": 460,
+   "publicado": "2026-12-18T18:27:48Z",
+   "total": 62388,
+   "hora": 230
+  },
+  {
+   "id": "actmhCaKe6M",
+   "titulo": "No CONFÍES en Tus AMIGOS ANOMALÍA en Roblox",
+   "canal": "Nacho Roblox",
+   "dur": 1075,
+   "publicado": "2026-12-29T16:47:17Z",
+   "total": 461699,
+   "hora": 49726
+  },
+  {
+   "id": "9HEzA2jEpzk",
+   "titulo": "César Menotti & Fabiano, Sami Rico - A Carta (Zum - Uma Homenagem a Milionário e José Rico)",
+   "canal": "César Menotti e Fabiano",
+   "dur": 256,
+   "publicado": "2026-12-26T23:00:10Z",
+   "total": 106311,
+   "hora": 1416
+  },
+  {
+   "id": "O-rYX56siJk",
+   "titulo": "الرجل العنكبوت انقاذ باتمان Spider-Man Rescue batman vs iron man vs venom funny Game GTA 5 superhero",
+   "canal": "GTA HYPE",
+   "dur": 1319,
+   "publicado": "2026-12-29T10:00:09Z",
+   "total": 1685741,
+   "hora": 104897
+  },
+  {
+   "id": "C7I-emc3x_o",
+   "titulo": "AKON - WITH YOU - REGGAE REMIX 2027 @bilaremix",
+   "canal": "Bila Remix",
+   "dur": 219,
+   "publicado": "2026-12-24T09:00:24Z",
+   "total": 148884,
+   "hora": 1086
+  },
+  {
+   "id": "4UZR76wVAOY",
+   "titulo": "TESTEI SEGREDOS OCULTOS de RAGDOLL no ROBLOX",
+   "canal": "Pabllym GO!",
+   "dur": 1494,
+   "publicado": "2026-12-29T13:43:58Z",
+   "total": 69439,
+   "hora": 5627
+  },
+  {
+   "id": "_-7lc5HmSAs",
+   "titulo": "Caçadores VS P3DRU com SKIN HACKER no Minecraft",
+   "canal": "P3DRU",
+   "dur": 1154,
+   "publicado": "2026-12-29T18:16:24Z",
+   "total": 55754,
+   "hora": 7148
+  },
+  {
+   "id": "0fFm6BDatEU",
+   "titulo": "TÁ PEDINDO TOMA - DENTRO DO COROLLA CROSS - MC Leozinho ZS, Murilo MT, DR, RN do Capão, Pelourinho",
+   "canal": "Resumo Hits by Resumo Produtora",
+   "dur": 277,
+   "publicado": "2026-12-27T20:30:11Z",
+   "total": 31304,
+   "hora": 584
+  },
+  {
+   "id": "opCjx1ogh0A",
+   "titulo": "TIVE QUE VENDER 1.000.000.000 DE LIMONADAS... PRA PAGAR MINHAS DÍVIDAS",
+   "canal": "Apuh",
+   "dur": 1913,
+   "publicado": "2026-12-29T22:00:17Z",
+   "total": 37927,
+   "hora": 9323
+  },
+  {
+   "id": "j8DeVaHyncU",
+   "titulo": "Minecraft, mas o MUNDO VIRA o que eu minero",
+   "canal": "Geleia",
+   "dur": 2326,
+   "publicado": "2026-12-29T14:00:34Z",
+   "total": 101849,
+   "hora": 8443
+  },
+  {
+   "id": "zjmWrRZxaKE",
+   "titulo": "Hungria - Ce Vai Casar Com Maloqueiro (Lançamento 2027)",
+   "canal": "WG EXPLODE FUNK",
+   "dur": 244,
+   "publicado": "2026-12-26T21:12:26Z",
+   "total": 79320,
+   "hora": 1032
+  },
+  {
+   "id": "pE8J6-YLucM",
+   "titulo": "NÃO deixe o Doutor Destino te encontrar!",
+   "canal": "Bitgamer",
+   "dur": 888,
+   "publicado": "2026-12-29T21:55:15Z",
+   "total": 44846,
+   "hora": 10801
+  },
+  {
+   "id": "_61h8Cm7zfg",
+   "titulo": "A MAIOR RESENHA DO MUNDO AO VIVO - RESENHA 011 - DG e Batidão Stronda, MC Jvila e Convidados",
+   "canal": "STATUS FUNK",
+   "dur": 493,
+   "publicado": "2026-12-27T15:58:04Z",
+   "total": 664556,
+   "hora": 11437
+  },
+  {
+   "id": "mNLBMFQa-i8",
+   "titulo": "ESSA NÃO É A MNHA TIA | Luluca Games",
+   "canal": "Luluca Games",
+   "dur": 1259,
+   "publicado": "2026-12-29T14:00:38Z",
+   "total": 68898,
+   "hora": 5712
+  },
+  {
+   "id": "bvlNXILRUJI",
+   "titulo": "Resenha do Rincon 1.0 - Na Base do Agro",
+   "canal": "Na Base do Agro",
+   "dur": 399,
+   "publicado": "2026-12-29T00:00:08Z",
+   "total": 66500,
+   "hora": 2551
+  },
+  {
+   "id": "yG3dxLec__I",
+   "titulo": "OS ANIMADINHOS FORAM PRESOS NA ESCOLA NO ROBLOX!",
+   "canal": "CELO ",
+   "dur": 1920,
+   "publicado": "2026-12-29T15:00:01Z",
+   "total": 61359,
+   "hora": 5541
+  },
+  {
+   "id": "xBd4IdyqC7I",
+   "titulo": "Me Atraiu - Ao Vivo | Israel Salazar & Abdiel Arsenio Feat. Glória Arsenio e Jack Pontes #reunidos",
+   "canal": "Israel Salazar",
+   "dur": 380,
+   "publicado": "2026-12-15T21:00:11Z",
+   "total": 67051,
+   "hora": 197
+  },
+  {
+   "id": "eYzfMnk-V4o",
+   "titulo": "ESCAPE DO MONSTRO TUBARÃO no GILLA VR",
+   "canal": "Razor",
+   "dur": 895,
+   "publicado": "2026-12-29T21:01:12Z",
+   "total": 31711,
+   "hora": 6276
+  },
+  {
+   "id": "7oyvSl5R6Ag",
+   "titulo": "Sinto Falta de Mim",
+   "canal": "Mundo Torajo - Topic",
+   "dur": 261,
+   "publicado": "2026-12-29T21:04:03Z",
+   "total": 22048,
+   "hora": 4405
+  },
+  {
+   "id": "iH06mOb45WE",
+   "titulo": "COMENDO O PLANETA INTEIRO SÓ QUE TUDO É BOLO KKKK",
+   "canal": "Lozão",
+   "dur": 1508,
+   "publicado": "2026-12-29T21:45:06Z",
+   "total": 27345,
+   "hora": 6328
+  },
+  {
+   "id": "uAOmBNq11YY",
+   "titulo": "MC Kapela - Só no Coco (DJ Faveliano) Lyric Video",
+   "canal": "MC Kapela",
+   "dur": 188,
+   "publicado": "2026-12-26T20:43:04Z",
+   "total": 68075,
+   "hora": 880
+  },
+  {
+   "id": "Pbw-uuybg38",
+   "titulo": "TRANSFORMEI meus AMIGOS em DUMPLING SQUISHY no Minecraft!",
+   "canal": "Cadres TV",
+   "dur": 3986,
+   "publicado": "2026-12-29T20:00:03Z",
+   "total": 35708,
+   "hora": 5881
+  },
+  {
+   "id": "7NNP3F_dw0Y",
+   "titulo": "What If Your Grandma Secretly Trained You to Be a MAFIA Boss… and You Had No Idea?",
+   "canal": "Raph Explores",
+   "dur": 1576,
+   "publicado": "2026-12-29T17:30:18Z",
+   "total": 188606,
+   "hora": 22013
+  },
+  {
+   "id": "BXWzdMCElGY",
+   "titulo": "Meno Tody, Leal M4, 8Big  - King Von (Official Video)",
+   "canal": "Meno Tody",
+   "dur": 233,
+   "publicado": "2026-12-28T21:30:07Z",
+   "total": 66665,
+   "hora": 2333
+  },
+  {
+   "id": "-_1d-5Yxtgg",
+   "titulo": "Usando DETECTOR DE MENTIRA para descobrir QUEM É O ASSASSINO!",
+   "canal": "Emma Brasil",
+   "dur": 1182,
+   "publicado": "2026-12-29T15:02:37Z",
+   "total": 61264,
+   "hora": 5555
+  },
+  {
+   "id": "Q0y0-oXjM0M",
+   "titulo": "Heitor Costa - Carta Aberta - Seresta do HC 12.0",
+   "canal": "Heitor Costa",
+   "dur": 181,
+   "publicado": "2026-12-28T15:00:11Z",
+   "total": 21452,
+   "hora": 612
+  },
+  {
+   "id": "1L6x_LcPYao",
+   "titulo": "ROUBEI O OVO DO JAZZGHOST 😂",
+   "canal": "JeffBlox",
+   "dur": 1177,
+   "publicado": "2026-12-29T20:20:43Z",
+   "total": 59283,
+   "hora": 10350
+  },
+  {
+   "id": "qciMadjalUk",
+   "titulo": "Resenha 085, Vol. 2",
+   "canal": "DG e Batidão Stronda - Topic",
+   "dur": 776,
+   "publicado": "2026-12-28T17:15:18Z",
+   "total": 23082,
+   "hora": 703
+  },
+  {
+   "id": "n2FmV5olvbg",
+   "titulo": "CONSEGUIMOS DERROTAR O CATNAP?! | Poppy Playtime 3 - Parte 2",
+   "canal": "Potetos Games",
+   "dur": 2399,
+   "publicado": "2026-12-28T18:00:21Z",
+   "total": 541714,
+   "hora": 16893
+  },
+  {
+   "id": "Tu7N90Izn7M",
+   "titulo": "Melhores Hinos Evangélicos de Todos os Tempos | Top Gospel 2026 | Louvores de Adoração",
+   "canal": "Alma em Louvor",
+   "dur": 5581,
+   "publicado": "2026-12-29T20:36:08Z",
+   "total": 14289,
+   "hora": 2612
+  },
+  {
+   "id": "ksneqrbMztA",
+   "titulo": "1 BLOCO DE TERROR, MAS PRECISO OBEDECER ESSE GIGANTE NO MINECRAFT...",
+   "canal": "FixzTwo",
+   "dur": 1803,
+   "publicado": "2026-12-28T22:43:26Z",
+   "total": 246843,
+   "hora": 9026
+  },
+  {
+   "id": "xUszlZ4y-r0",
+   "titulo": "Bruno Mars - Just The Way You Are (Lyrics)",
+   "canal": "Airwave Trends",
+   "dur": 220,
+   "publicado": "2026-12-27T16:00:27Z",
+   "total": 902308,
+   "hora": 15539
+  },
+  {
+   "id": "kUTboLPq5iU",
+   "titulo": "TODOS OS DESASTRES ACONTECEM NESSE MUNDO NO ROBLOX! ",
+   "canal": "Mateus Erd Games",
+   "dur": 1093,
+   "publicado": "2026-12-29T20:00:28Z",
+   "total": 42522,
+   "hora": 7011
+  },
+  {
+   "id": "Fkvc0yR7gss",
+   "titulo": "Terça feira 29 de Dezembro - Izael Lopes | Bom dia Deus 🙏🏻",
+   "canal": "Izael Lopes",
+   "dur": 278,
+   "publicado": "2026-12-29T01:32:17Z",
+   "total": 23178,
+   "hora": 945
+  },
+  {
+   "id": "b0wFg1NwDYc",
+   "titulo": "DEUS ENTREGOU SEU ÚNICO FILHO  | Sertanejo Gospel",
+   "canal": "DIVINA VIOLA OFICIAL",
+   "dur": 333,
+   "publicado": "2026-12-24T21:00:10Z",
+   "total": 62317,
+   "hora": 498
+  },
+  {
+   "id": "dQpOu4PNQeM",
+   "titulo": "TRAPPED IN LAST ELEVATOR 2.0",
+   "canal": "Kapten Clix",
+   "dur": 7241,
+   "publicado": "2026-12-30T00:00:50Z",
+   "total": 3683884,
+   "hora": 1789110
+  },
+  {
+   "id": "25twSSIyFbg",
+   "titulo": "Religion of Evil 4",
+   "canal": "JJ",
+   "dur": 1128,
+   "publicado": "2026-12-29T14:20:49Z",
+   "total": 150383,
+   "hora": 12825
+  },
+  {
+   "id": "e-9fZ_wopHM",
+   "titulo": "ISAIAS SAAD, DÉBORA BUZAS - INFINITO AMOR",
+   "canal": "Isaias Saad",
+   "dur": 420,
+   "publicado": "2026-12-29T13:00:11Z",
+   "total": 13759,
+   "hora": 1053
+  },
+  {
+   "id": "fnuAMKyW7dE",
+   "titulo": "MUNDIAL DE BLITZ DRAMÁTICO!!!",
+   "canal": "Raffael Chess",
+   "dur": 2080,
+   "publicado": "2026-12-29T20:32:19Z",
+   "total": 44859,
+   "hora": 8106
+  },
+  {
+   "id": "HzCkvbIIN4Q",
+   "titulo": "ZÉ VAQUEIRO LANÇAMENTO REPERTÓRIO NOVO CD ATUALIZADO 2027",
+   "canal": "PISEIRO HITS",
+   "dur": 1486,
+   "publicado": "2026-12-24T15:00:37Z",
+   "total": 28383,
+   "hora": 217
+  },
+  {
+   "id": "wBnpIchKgfo",
+   "titulo": "🎶🚀 Tiles Hop – EDM Rhythm Challenge | Perfect Combo - Coffin Dance Song (COVER)🎶 Tiles Hop EDM Rush",
+   "canal": "Thomas REFRESH",
+   "dur": 505,
+   "publicado": "2026-12-29T11:00:31Z",
+   "total": 648228,
+   "hora": 43031
+  },
+  {
+   "id": "h7L9kujZN9Q",
+   "titulo": "roblox com a bibi",
+   "canal": "Bibi Tenebroza",
+   "dur": 7845,
+   "publicado": "2026-12-29T18:53:39Z",
+   "total": 733473,
+   "hora": 102172
+  },
+  {
+   "id": "-aopIndJMSQ",
+   "titulo": "MARCELO Vs. DUDA no KNOCKOUT... QUEM VENCE?",
+   "canal": "MarceloBlox",
+   "dur": 770,
+   "publicado": "2026-12-29T13:30:20Z",
+   "total": 43932,
+   "hora": 3496
+  },
+  {
+   "id": "2wzAdWhh4xM",
+   "titulo": "A Bênção | RENOVA-ME Music (Ao Vivo)",
+   "canal": "RENOVA-ME Music",
+   "dur": 432,
+   "publicado": "2026-12-11T15:00:10Z",
+   "total": 70470,
+   "hora": 159
+  },
+  {
+   "id": "ivz4KsRotxk",
+   "titulo": "USEI A S1000RR DA POLÍCIA PRA TRABALHAR! PROJETO GRAU 2",
+   "canal": "CIBORGUEZERA",
+   "dur": 867,
+   "publicado": "2026-12-29T21:00:00Z",
+   "total": 82936,
+   "hora": 16349
+  },
+  {
+   "id": "EZACNfgIor0",
+   "titulo": "O MEU AMANHÃ | Jack Dohyeon (Clipe Oficial)",
+   "canal": "jack Dohyeon",
+   "dur": 279,
+   "publicado": "2026-12-27T14:00:03Z",
+   "total": 47005,
+   "hora": 782
+  },
+  {
+   "id": "TcYTxckxOH4",
+   "titulo": "SIMULADOR DE VIDA REAL DO 0 ATÉ 100 ANOS... (SE EU CONSEGUIR🤣)",
+   "canal": "Lucas Clash ON",
+   "dur": 993,
+   "publicado": "2026-12-29T15:01:01Z",
+   "total": 70304,
+   "hora": 6359
+  },
+  {
+   "id": "AdlcxoNl1CU",
+   "titulo": "Santo Pra Sempre (Holy Forever) - Tangela Vieira ( Áudio Oficial ) Com letra",
+   "canal": "Tangela Vieira",
+   "dur": 336,
+   "publicado": "2026-12-21T03:00:07Z",
+   "total": 57580,
+   "hora": 268
+  },
+  {
+   "id": "zSPQ9UOc318",
+   "titulo": "ABRI O MAIOR OVO DIVINO DE HYDRA KITSUNE DO MUNDO NO ROUBE UM OVO!",
+   "canal": "RewtorBlox",
+   "dur": 1492,
+   "publicado": "2026-12-29T15:30:32Z",
+   "total": 49439,
+   "hora": 4680
+  },
+  {
+   "id": "BACYGuQjvNQ",
+   "titulo": "ILLIT (아일릿) '체포하겠어 (You’re Under Arrest)' | PRESS START♥︎ ENCORE in JAPAN",
+   "canal": "ILLIT",
+   "dur": 199,
+   "publicado": "2026-12-27T14:30:01Z",
+   "total": 5385794,
+   "hora": 90407
+  },
+  {
+   "id": "wHq8NkJARfQ",
+   "titulo": "GTA 6 - Subi na ASA DO AVIÃO em MOVIMENTO! (Épico)",
+   "canal": "LipaoGamer",
+   "dur": 1083,
+   "publicado": "2026-12-29T14:00:20Z",
+   "total": 66590,
+   "hora": 5518
+  },
+  {
+   "id": "Vf-WdBjPmnw",
+   "titulo": "Don Omar - Danza Kuduro Remix",
+   "canal": "Mohib Beats",
+   "dur": 318,
+   "publicado": "2026-12-06T15:00:24Z",
+   "total": 3812496,
+   "hora": 6771
+  },
+  {
+   "id": "GXfw7Eq25EU",
+   "titulo": "Get Ready for a Frosty January in Hay Day!",
+   "canal": "Hay Day",
+   "dur": 263,
+   "publicado": "2026-12-29T07:45:04Z",
+   "total": 903828,
+   "hora": 49331
+  },
+  {
+   "id": "Vtei-RkpqnU",
+   "titulo": "Me Convertí en el REY BEBÉ en Minecraft!!",
+   "canal": "Nacho",
+   "dur": 1486,
+   "publicado": "2026-12-28T21:47:20Z",
+   "total": 1810839,
+   "hora": 64023
+  },
+  {
+   "id": "6-AXsd1iCfU",
+   "titulo": "🙏 OS MELHORES HINOS DA HARPA CRISTÃ 2027 🎶 LOUVORES INESQUECÍVEIS QUE FORTALECEM A FÉ",
+   "canal": "Harpa Celestial",
+   "dur": 8498,
+   "publicado": "2026-12-28T09:00:05Z",
+   "total": 51768,
+   "hora": 1260
+  },
+  {
+   "id": "h7-iTFmZSMU",
+   "titulo": "ROLEI DINHEIRO para FICAR MILIONÁRIA com MEU CRUSH!",
+   "canal": "DudaBlox",
+   "dur": 2272,
+   "publicado": "2026-12-29T21:00:00Z",
+   "total": 15650,
+   "hora": 3085
+  },
+  {
+   "id": "ITXQDh6r_G4",
+   "titulo": "Liah Soares - Na Viagem (Versão em Português de \"Voyage, Voyage\")  (Brega Pop - ao vivo em Belém)",
+   "canal": "Liah Soares",
+   "dur": 197,
+   "publicado": "2026-12-11T23:00:08Z",
+   "total": 95582,
+   "hora": 220
+  },
+  {
+   "id": "urfm7MBJPHY",
+   "titulo": "SOBREVIVI A ELE OS COMEU CAPÍTULO 3",
+   "canal": "Amandinha",
+   "dur": 1443,
+   "publicado": "2026-12-29T15:00:19Z",
+   "total": 46415,
+   "hora": 4194
+  },
+  {
+   "id": "o7FdTk4jXo4",
+   "titulo": "Viramos CACHORROS BEBÊS para TROLAR os Amigos!",
+   "canal": "Kass e KR - Filmes",
+   "dur": 3939,
+   "publicado": "2026-12-29T21:00:22Z",
+   "total": 13517,
+   "hora": 2668
+  },
+  {
+   "id": "Pt4HFQ9FhP8",
+   "titulo": "Orochi \"CHAMPAGNE\" feat PL Quest, BIN (Prod. Kizzy)",
+   "canal": "CENTRAL DOS HITS",
+   "dur": 246,
+   "publicado": "2026-12-27T19:10:26Z",
+   "total": 9902,
+   "hora": 180
+  },
+  {
+   "id": "wK6cdkmlD14",
+   "titulo": "Eu tinha dinheiro Infinito então eu Comprei Isso!",
+   "canal": "Problems Raiz ",
+   "dur": 1712,
+   "publicado": "2026-12-29T19:00:23Z",
+   "total": 32259,
+   "hora": 4565
+  },
+  {
+   "id": "SG2QkTaj9Qg",
+   "titulo": "AO VIVO | SERTANEJO POR MS – Maria Cecília & Rodolfo, Jads & Jadson e Amigos | Show Solidário",
+   "canal": "Maria Cecília e Rodolfo",
+   "dur": 20650,
+   "publicado": "2026-12-28T01:57:26Z",
+   "total": 99965,
+   "hora": 2078
+  },
+  {
+   "id": "bAyDAmEnwdk",
+   "titulo": "ESSA NÃO É A MINHA TIA!! O QUE ACONTECEU? ROBLOX",
+   "canal": "Sarinha BloxGames",
+   "dur": 1889,
+   "publicado": "2026-12-29T21:04:04Z",
+   "total": 17180,
+   "hora": 3432
+  },
+  {
+   "id": "xq1J1SFU-aE",
+   "titulo": "os mobs SPAWNAM 100X MAIS",
+   "canal": "Mendrux",
+   "dur": 2570,
+   "publicado": "2026-12-28T22:26:35Z",
+   "total": 213408,
+   "hora": 7724
+  },
+  {
+   "id": "EGJHiiQjTZk",
+   "titulo": "Leonardo Diniz - Se Não For da Tua Vontade | Senhor, Guia os Meus Caminhos 🙏 (Sertanejo Gospel)",
+   "canal": "Leonardo Diniz",
+   "dur": 226,
+   "publicado": "2026-12-27T21:00:38Z",
+   "total": 18864,
+   "hora": 356
+  },
+  {
+   "id": "U7US0GBThpw",
+   "titulo": "É PROIBIDO ATRAVESSAR A RUA NO BROOKHAVEN",
+   "canal": "WELIX",
+   "dur": 771,
+   "publicado": "2026-12-29T18:00:06Z",
+   "total": 32329,
+   "hora": 4005
+  },
+  {
+   "id": "mPKz8Q9nZQI",
+   "titulo": "SERESTA DO FURAÇÃO FIM DE ANO - NIEDSON FURAÇÃO REPERTÓRIO ATUALIZADO DE VERÃO JANEIRO 2027",
+   "canal": "RK PRODUTORA",
+   "dur": 2624,
+   "publicado": "2026-12-27T16:43:05Z",
+   "total": 65162,
+   "hora": 1136
+  },
+  {
+   "id": "C9TOgS1xKiE",
+   "titulo": "FIZ MOTOCROSS PELA PRIMEIRA VEZ NO PROJETO GRAU 2! 🏍️",
+   "canal": "Pitzin blox",
+   "dur": 725,
+   "publicado": "2026-12-28T20:55:09Z",
+   "total": 231217,
+   "hora": 7931
+  },
+  {
+   "id": "8q2cN1XBcIs",
+   "titulo": "Bruno & Marrone - De Volta Aos Bares (Ao Vivo) DVD Completo",
+   "canal": "Bruno & Marrone",
+   "dur": 6284,
+   "publicado": "2026-12-27T11:48:22Z",
+   "total": 162044,
+   "hora": 2602
+  },
+  {
+   "id": "UCWKdRW1OeI",
+   "titulo": "Flatbed Trailer McQueen Transportation with Truck - Speedbumps vs Cars vs Train - BeamNG.Drive #1",
+   "canal": "Masus BNG Games",
+   "dur": 469,
+   "publicado": "2026-12-29T12:00:32Z",
+   "total": 698283,
+   "hora": 49650
+  },
+  {
+   "id": "3MZPVVlNbQ8",
+   "titulo": "A CIDADE VIROU FANTASMA - GTA 6",
+   "canal": "Puckzito",
+   "dur": 483,
+   "publicado": "2026-12-29T15:00:22Z",
+   "total": 42040,
+   "hora": 3799
+  },
+  {
+   "id": "xHbuhz-uSAc",
+   "titulo": "Rodrigo Zin - Tony Tony Chopper",
+   "canal": "Rodrigo Zin",
+   "dur": 314,
+   "publicado": "2026-12-28T14:27:23Z",
+   "total": 91921,
+   "hora": 2581
+  },
+  {
+   "id": "SQSfv_SQD10",
+   "titulo": "LOKIS PESCANDO PRESENTES PARA A TURMA | Roblox",
+   "canal": "Lokis",
+   "dur": 652,
+   "publicado": "2026-12-29T22:00:11Z",
+   "total": 13978,
+   "hora": 3434
+  },
+  {
+   "id": "EDMW5Ue9APc",
+   "titulo": "Preciso Crescer MEU PÉ no MINECRAFT! 👾",
+   "canal": "Problems TV",
+   "dur": 4746,
+   "publicado": "2026-12-29T18:00:30Z",
+   "total": 27561,
+   "hora": 3418
+  },
+  {
+   "id": "0AQEAXgKwIQ",
+   "titulo": "😱 THE LAST ELEVATOR | Something Is Following Me! 👻 | SCARY HORROR GAME LIVE 🔴",
+   "canal": "INVINCIBLExyt",
+   "dur": 10431,
+   "publicado": "2026-12-29T23:01:06Z",
+   "total": 5139825,
+   "hora": 1682620
+  },
+  {
+   "id": "qdnY_D17MQo",
+   "titulo": "SUPER BEAR ADVENTURE mas TODOS OS VIRARAM FANTASMAS !! (Novo FINAL)",
+   "canal": "NightExtreme",
+   "dur": 1087,
+   "publicado": "2026-12-29T17:33:23Z",
+   "total": 38277,
+   "hora": 4494
+  },
+  {
+   "id": "3S2yGEKWOfk",
+   "titulo": "Jogando Roblox com a MINHA NAMORADA, a experiência",
+   "canal": "breki",
+   "dur": 1308,
+   "publicado": "2026-12-29T20:00:53Z",
+   "total": 43872,
+   "hora": 7242
+  },
+  {
+   "id": "DjtP_bdNU18",
+   "titulo": "JOGUEI O FUTEBOL MAIS REALISTA DO ROBLOX! Futebol Real X",
+   "canal": "RAFÃO",
+   "dur": 1085,
+   "publicado": "2026-12-29T22:00:09Z",
+   "total": 28416,
+   "hora": 6981
+  },
+  {
+   "id": "4-so1aVCZi0",
+   "titulo": "EU ALAGUEI A MINHA CASA \"SEM QUERER QUERENDO\" NO ROBLOX",
+   "canal": "Texinho Blox",
+   "dur": 847,
+   "publicado": "2026-12-29T20:00:01Z",
+   "total": 28539,
+   "hora": 4700
+  },
+  {
+   "id": "epydQKpnIdA",
+   "titulo": "VIRAMOS GUAXININS BAGUNCEIROS DENTRO DA CASA DO CAÇADOR! (fomos pegos?)",
+   "canal": "Joga Velhote",
+   "dur": 1159,
+   "publicado": "2026-12-29T23:25:08Z",
+   "total": 11961,
+   "hora": 4507
+  },
+  {
+   "id": "FRfWCLoAQus",
+   "titulo": "2 ABESTADOS TENTANDO OBEDECER A LUCY ASSASSINA NO ROBLOX",
+   "canal": "Helz",
+   "dur": 2188,
+   "publicado": "2026-12-29T20:44:21Z",
+   "total": 16301,
+   "hora": 3056
+  },
+  {
+   "id": "OdqP1Ayulx4",
+   "titulo": "BALDI'S BASICS PELA PRIMEIRA VEZ EM 2026...",
+   "canal": "Eri",
+   "dur": 1418,
+   "publicado": "2026-12-29T15:00:09Z",
+   "total": 53398,
+   "hora": 4823
+  },
+  {
+   "id": "dxhnddXpty8",
+   "titulo": "ESCONDE-ESCONDE COM INSCRITOS NO MM2",
+   "canal": "Mica Noob🎮",
+   "dur": 1031,
+   "publicado": "2026-12-29T21:01:37Z",
+   "total": 12895,
+   "hora": 2555
+  },
+  {
+   "id": "UMA7IsxOnhg",
+   "titulo": "AS CORES DIVIDEM O BROOKHAVEN",
+   "canal": "King - FILMES",
+   "dur": 2714,
+   "publicado": "2026-12-29T19:00:07Z",
+   "total": 19585,
+   "hora": 2770
+  },
+  {
+   "id": "kC-MttVoDfI",
+   "titulo": "YOU Get Adopted By MODULO YUJI In Strongest Battlegrounds...",
+   "canal": "Rico Plays",
+   "dur": 662,
+   "publicado": "2026-12-29T22:08:18Z",
+   "total": 21965,
+   "hora": 5582
+  },
+  {
+   "id": "7OT5xGfrYao",
+   "titulo": "CHEGOU um NOVO SOBREVIVENTE no NOSSO 1 BLOCO do MINECRAFT",
+   "canal": "Batatinha",
+   "dur": 1502,
+   "publicado": "2026-12-28T21:00:03Z",
+   "total": 249024,
+   "hora": 8566
+  },
+  {
+   "id": "fCGLTsV-rMw",
+   "titulo": "URGENTE! ENTREI NO EVENTO DO 1º PASSE SAKURA E EVENTO DAS DUAS BARBINHAS NO FREE FIRE",
+   "canal": "Raven",
+   "dur": 1096,
+   "publicado": "2026-12-29T15:00:16Z",
+   "total": 49975,
+   "hora": 4515
+  },
+  {
+   "id": "Jt9Nn-_Wg6o",
+   "titulo": "Kass e KR Viraram HOUSE HEAD!",
+   "canal": "Kass e KR - TV",
+   "dur": 2027,
+   "publicado": "2026-12-29T13:00:25Z",
+   "total": 30104,
+   "hora": 2304
+  },
+  {
+   "id": "TqnqfO8Dh6A",
+   "titulo": "SAÍMOS DE MALDIVAS E FOMOS PARA PARIS !!!🥖🧳🏖️ ||*VOICE*|| AVATAR WORLD!!.",
+   "canal": "Mirella Gamer !!",
+   "dur": 484,
+   "publicado": "2026-12-29T20:00:10Z",
+   "total": 21058,
+   "hora": 3469
+  },
+  {
+   "id": "GxPuHlVC42E",
+   "titulo": "TEMOS DEFICIÊNCIAS NO MINECRAFT",
+   "canal": "Brug",
+   "dur": 1415,
+   "publicado": "2026-12-29T22:32:36Z",
+   "total": 17546,
+   "hora": 4971
+  },
+  {
+   "id": "ZbKnFZL_zHM",
+   "titulo": "THE LAST ELEVATOR – JAPANESE HORROR GAME 👻",
+   "canal": "THAM Gamer",
+   "dur": 7071,
+   "publicado": "2026-12-29T22:34:31Z",
+   "total": 5862504,
+   "hora": 1676097
+  },
+  {
+   "id": "B10y-n0J5wI",
+   "titulo": "🔴LIVE - SOU ADM DA GARENA NO FREE FIRE! campeonato hoje",
+   "canal": "Apelapato999",
+   "dur": 28039,
+   "publicado": "2026-12-29T07:16:01Z",
+   "total": 293498,
+   "hora": 15607
+  },
+  {
+   "id": "o303KKBQHQ8",
+   "titulo": "What If You Were Born as a Pawn?",
+   "canal": "Hypo Room",
+   "dur": 1327,
+   "publicado": "2026-12-29T00:09:37Z",
+   "total": 3884373,
+   "hora": 149902
+  },
+  {
+   "id": "tjJO7A2sYHk",
+   "titulo": "Eu ENCONTREI O MEGALODON no GTA 6!",
+   "canal": "Skorpion Gamer",
+   "dur": 1045,
+   "publicado": "2026-12-29T19:59:28Z",
+   "total": 22175,
+   "hora": 3646
+  },
+  {
+   "id": "yumdyOMHx7s",
+   "titulo": "POV: Sua amiga ENCOLHEU...",
+   "canal": "Bocó MC",
+   "dur": 1566,
+   "publicado": "2026-12-28T16:00:33Z",
+   "total": 196774,
+   "hora": 5777
+  },
+  {
+   "id": "4boOGv_5v1w",
+   "titulo": "TEM UM IMPOSTOR ATRÁS DE MIM NO MINECRAFT",
+   "canal": "Waning",
+   "dur": 1224,
+   "publicado": "2026-12-29T15:00:17Z",
+   "total": 38855,
+   "hora": 3510
+  },
+  {
+   "id": "DAKnpYtRvL8",
+   "titulo": "FIZ A BASE MAIS SECRETA DO DAYZ",
+   "canal": "Lonely BR",
+   "dur": 2317,
+   "publicado": "2026-12-29T15:30:30Z",
+   "total": 33311,
+   "hora": 3153
+  },
+  {
+   "id": "xWx5eqFvw-g",
+   "titulo": "NÃO CONFIE NOS SEUS AMIGOS NESSE JOGO DO ROBLOX!",
+   "canal": "PIZÃO",
+   "dur": 1135,
+   "publicado": "2026-12-28T20:30:23Z",
+   "total": 156986,
+   "hora": 5310
+  },
+  {
+   "id": "fLqX2NAILX4",
+   "titulo": "⚡JOSE GAMER AO VIVO COM MUITA ALEGRIA E DIVERSÃO KKKKKK⚡",
+   "canal": "Jose Gamer",
+   "dur": 10088,
+   "publicado": "2026-12-29T22:40:18Z",
+   "total": 269208,
+   "hora": 79147
+  },
+  {
+   "id": "X6KEk8eaePk",
+   "titulo": "Por que os FLIPERAMAS SUMIRAM do BRASIL? (E no JAPÃO, NÃO?)",
+   "canal": "Fiaspo",
+   "dur": 2078,
+   "publicado": "2026-12-29T20:07:25Z",
+   "total": 22627,
+   "hora": 3803
+  },
+  {
+   "id": "e3ixOb7T9OE",
+   "titulo": "O LADO OCULTO DOS SUPER-HERÓIS - Superiot",
+   "canal": "Souzones",
+   "dur": 2971,
+   "publicado": "2026-12-29T21:00:39Z",
+   "total": 30103,
+   "hora": 5947
+  },
+  {
+   "id": "Cw9H4f-xmhI",
+   "titulo": "Jogando mm2 com vcs! Boas festas linduxos",
+   "canal": "gigicas",
+   "dur": 9964,
+   "publicado": "2026-12-29T20:56:52Z",
+   "total": 270941,
+   "hora": 52864
+  },
+  {
+   "id": "_0gtx-aOhSA",
+   "titulo": "Nao tem jeito, esse é meu deck…",
+   "canal": "Artube Clash",
+   "dur": 1257,
+   "publicado": "2026-12-29T21:48:25Z",
+   "total": 24826,
+   "hora": 5819
+  },
+  {
+   "id": "Gzleag5G9pw",
+   "titulo": "ROBLOX, CONSTRUA UM EXÉRCITO",
+   "canal": "Lajota",
+   "dur": 1798,
+   "publicado": "2026-12-29T21:15:09Z",
+   "total": 14864,
+   "hora": 3083
+  },
+  {
+   "id": "62RliXIfUS8",
+   "titulo": "🥚JOGANDO \"ROUBE UM OVO\" COM OS INSCRITOS! EM BUSCA DO OVO DIVINO!🔥",
+   "canal": "OTÁVIO GAMER FELIX",
+   "dur": 5513,
+   "publicado": "2026-12-29T20:23:19Z",
+   "total": 1088977,
+   "hora": 191573
+  },
+  {
+   "id": "B3i8q2qMDdg",
+   "titulo": "FIZERAM UM MOD DE TERROR NO MINECRAFT... DO MRBEAST?",
+   "canal": "Diogo Matheus Gameplay",
+   "dur": 1408,
+   "publicado": "2026-12-28T22:04:25Z",
+   "total": 115388,
+   "hora": 4121
+  },
+  {
+   "id": "M2eTQ2WPSlI",
+   "titulo": "RETROSPECTIVA BIT FUT 2026 🐘",
+   "canal": "Bit Fut",
+   "dur": 928,
+   "publicado": "2026-12-29T13:42:38Z",
+   "total": 68339,
+   "hora": 5528
+  },
+  {
+   "id": "lZutHJcadNQ",
+   "titulo": "O Brasil e os EUA TROCARAM de lugar… e ninguém quis destrocar 😱 | Countryballs",
+   "canal": "Mapa Falante",
+   "dur": 1460,
+   "publicado": "2026-12-29T16:00:12Z",
+   "total": 28237,
+   "hora": 2804
+  },
+  {
+   "id": "CIE5IRHMbIk",
+   "titulo": "O Novo Mod de Megalofobia é Perturbador...",
+   "canal": "pizaah",
+   "dur": 3182,
+   "publicado": "2026-12-28T20:35:26Z",
+   "total": 175249,
+   "hora": 5944
+  },
+  {
+   "id": "VZmyUglkftI",
+   "titulo": "67 CREEPYPASTAS DO MINECRAFT VS RAGDOLL!",
+   "canal": "Mel",
+   "dur": 1175,
+   "publicado": "2026-12-28T21:19:16Z",
+   "total": 163974,
+   "hora": 5703
+  },
+  {
+   "id": "FqlU8I7EgJM",
+   "titulo": "ESCAPEI DE FOGUETE DA GRANNY !!!😱🔥",
+   "canal": "LUQUINHA GAMER",
+   "dur": 1131,
+   "publicado": "2026-12-29T21:00:04Z",
+   "total": 12136,
+   "hora": 2393
+  },
+  {
+   "id": "hOgZeBWhVrQ",
+   "titulo": "NOOB A PRO COM A VENOM CRAWLER NO BLOX FRUITS!",
+   "canal": "Gelado",
+   "dur": 1607,
+   "publicado": "2026-12-28T23:12:03Z",
+   "total": 170079,
+   "hora": 6329
+  },
+  {
+   "id": "Xae634Zkhqw",
+   "titulo": "roblox com a gente",
+   "canal": "Bibi e Teteu",
+   "dur": 6444,
+   "publicado": "2026-12-29T18:07:05Z",
+   "total": 469863,
+   "hora": 59065
+  },
+  {
+   "id": "EsEde8U7mg0",
+   "titulo": "What If Your GRANDPA Secretly Trained You to Survive SCPs?",
+   "canal": "Suddenly You",
+   "dur": 1010,
+   "publicado": "2026-12-28T22:24:40Z",
+   "total": 655420,
+   "hora": 23694
+  },
+  {
+   "id": "Dacting3etU",
+   "titulo": "Eu tenho UM BEBÊ na MINHA barriga!!",
+   "canal": "Athos TV",
+   "dur": 2052,
+   "publicado": "2026-12-29T16:34:42Z",
+   "total": 36469,
+   "hora": 3841
+  },
+  {
+   "id": "gwGORDmVHaw",
+   "titulo": "GIANT Long McQueen with HUGE COLORS 4X4 ATV Wheels VS Big & Small Lightning McQueen | BeamNG.drive",
+   "canal": "BNG MrQueen Snake",
+   "dur": 527,
+   "publicado": "2026-12-29T13:00:20Z",
+   "total": 160258,
+   "hora": 12264
+  },
+  {
+   "id": "lGgrU0DQlOU",
+   "titulo": "Tem um IMPOSTOR fingindo ser o ADMIN BEN no ROUBE UM OVO...",
+   "canal": "RDoisBlox",
+   "dur": 1497,
+   "publicado": "2026-12-29T20:43:22Z",
+   "total": 14615,
+   "hora": 2732
+  },
+  {
+   "id": "3frrclj14XU",
+   "titulo": "Elevator horror game LIVE #horror #shorts #vertical",
+   "canal": "FALCON FIRE",
+   "dur": 3625,
+   "publicado": "2026-12-30T00:04:24Z",
+   "total": 1627716,
+   "hora": 813988
+  },
+  {
+   "id": "q1PYBn_6CB4",
+   "titulo": "Revisitando Meus 8 Desejos Gamer para 2026",
+   "canal": "tvPH",
+   "dur": 648,
+   "publicado": "2026-12-29T15:00:07Z",
+   "total": 46493,
+   "hora": 4200
+  },
+  {
+   "id": "8ZiG5OqyLeE",
+   "titulo": "Refiz meu Minecraft usando MASSINHA",
+   "canal": "NikoNii",
+   "dur": 667,
+   "publicado": "2026-12-29T13:40:35Z",
+   "total": 50281,
+   "hora": 4056
+  },
+  {
+   "id": "euiWCVicMbc",
+   "titulo": "NÃO CONFIE NOS SEUS AMIGOS",
+   "canal": "Tex HS",
+   "dur": 1650,
+   "publicado": "2026-12-28T13:00:10Z",
+   "total": 269267,
+   "hora": 7264
+  },
+  {
+   "id": "TGK-dN3E0_M",
+   "titulo": "ACEITEI O DESAFIO DO MR BEAST DE TERROR NO MINECRAFT",
+   "canal": "Hrtec",
+   "dur": 915,
+   "publicado": "2026-12-29T18:03:09Z",
+   "total": 18612,
+   "hora": 2321
+  },
+  {
+   "id": "Y6-6vlXn9l8",
+   "titulo": "segundinha de gta6",
+   "canal": "xhakinha",
+   "dur": 13343,
+   "publicado": "2026-12-29T03:03:31Z",
+   "total": 93960,
+   "hora": 4083
+  },
+  {
+   "id": "rFaqPN-ymBA",
+   "titulo": "GTA V - VIDA DO CRIME | A CASA CAIU! EU DEVIA TER ESCUTADO O LOIRINHO 😰  - #29",
+   "canal": "MK 59D",
+   "dur": 1546,
+   "publicado": "2026-12-29T20:30:09Z",
+   "total": 11595,
+   "hora": 2081
+  },
+  {
+   "id": "Tk69hb5q8Cs",
+   "titulo": "O NOVO GLOBAL TRUCK SAIU E EU TESTEI. Gostei ou não?",
+   "canal": "Gabríliz TV",
+   "dur": 1139,
+   "publicado": "2026-12-29T15:30:23Z",
+   "total": 32904,
+   "hora": 3114
+  },
+  {
+   "id": "RpxoOSufaZY",
+   "titulo": "I Spent $50,000,000 on the NEW PRIVATE JET in Roblox Driving Empire!",
+   "canal": "SpongeBlox",
+   "dur": 740,
+   "publicado": "2026-12-28T14:00:07Z",
+   "total": 294863,
+   "hora": 8175
+  },
+  {
+   "id": "IWuVFYQXWIU",
+   "titulo": "JOGANDO O NOVO ROBLOX",
+   "canal": "LOUD JÓ",
+   "dur": 3590,
+   "publicado": "2026-12-29T17:52:25Z",
+   "total": 279709,
+   "hora": 34113
+  },
+  {
+   "id": "_2ZpdTnMkso",
+   "titulo": "FUI ACAMPAR! | The Quarry",
+   "canal": "mount gameplays",
+   "dur": 12729,
+   "publicado": "2026-12-28T21:55:44Z",
+   "total": 88706,
+   "hora": 3152
+  },
+  {
+   "id": "mOMb_DUfIrI",
+   "titulo": "OS ANIMADINHOS FORAM PRESOS NA ESCOLA!",
+   "canal": "LipeBlox",
+   "dur": 1950,
+   "publicado": "2026-12-29T14:00:27Z",
+   "total": 26309,
+   "hora": 2181
+  },
+  {
+   "id": "Cdahcq3J6dE",
+   "titulo": "Coloquei 4 IAs em guerra por um reino durante 120 anos",
+   "canal": "Já Pensou",
+   "dur": 1053,
+   "publicado": "2026-12-29T14:30:25Z",
+   "total": 30386,
+   "hora": 2627
+  },
+  {
+   "id": "H-mVANLTtkE",
+   "titulo": "GMR NOBITA IS LIVE #shorts 🔥 #roblox #robloxshorts",
+   "canal": "GMR NOBITA",
+   "dur": 3590,
+   "publicado": "2026-12-30T00:13:55Z",
+   "total": 1113964,
+   "hora": 605063
+  },
+  {
+   "id": "pvC-Gz1_5-A",
+   "titulo": "TESTEI O RAGDOLL MAIS PESADO DO ROBLOX e foi brutal..💀",
+   "canal": "Smurfzin",
+   "dur": 1075,
+   "publicado": "2026-12-28T20:00:05Z",
+   "total": 232436,
+   "hora": 7729
+  },
+  {
+   "id": "lZzTXb_DkGc",
+   "titulo": "essa IA tenta me ajudar a sobreviver no roblox",
+   "canal": "drune",
+   "dur": 573,
+   "publicado": "2026-12-29T17:34:10Z",
+   "total": 42498,
+   "hora": 4998
+  },
+  {
+   "id": "nEBCtit1qDs",
+   "titulo": "Evolui como GOKU até SER um DEUS SAIYAJIN",
+   "canal": "AL3XEY",
+   "dur": 2607,
+   "publicado": "2026-12-29T14:45:17Z",
+   "total": 31505,
+   "hora": 2784
+  },
+  {
+   "id": "uubi6lvnkYU",
+   "titulo": "NINGUÉM VAI GANHAR DE MIM NA RANKEADA HOJE - CEROL AO VIVO",
+   "canal": "CEROL",
+   "dur": 8582,
+   "publicado": "2026-12-29T03:20:23Z",
+   "total": 119526,
+   "hora": 5258
+  },
+  {
+   "id": "ChRiH8aKLps",
+   "titulo": "GOD OF WAR LAUFEY, RESIDENT EVIL, POKÉMON, O QUE ESPERAR DOS JOGOS DE 2027? - #flowgames #215",
+   "canal": "Flow Games",
+   "dur": 5626,
+   "publicado": "2026-12-29T22:37:44Z",
+   "total": 31847,
+   "hora": 9247
+  },
+  {
+   "id": "OqQ3XVrNhqQ",
+   "titulo": "Algemado aos MEUS AMIGOS MALUCOS na Corrida de Lucky Block no Minecraft…",
+   "canal": "LajotaMine",
+   "dur": 1542,
+   "publicado": "2026-12-29T22:00:19Z",
+   "total": 7668,
+   "hora": 1885
+  },
+  {
+   "id": "EMWmyxiT8PE",
+   "titulo": "E se o BOSS FINAL fosse seu pai?",
+   "canal": "Imagina Só",
+   "dur": 1197,
+   "publicado": "2026-12-29T15:00:27Z",
+   "total": 79684,
+   "hora": 7201
+  },
+  {
+   "id": "sa_RYNCo7KE",
+   "titulo": "MEU MALPHITE NÃO ANDA, ELE ULTA!",
+   "canal": "Mylon",
+   "dur": 830,
+   "publicado": "2026-12-28T15:01:25Z",
+   "total": 322158,
+   "hora": 9192
+  },
+  {
+   "id": "byF9p3jNPvQ",
+   "titulo": "NINGUÉM VENCE o HOMEM PACIENTE! Jogos da STEAM com preços HISTÓRICOS",
+   "canal": "GamePlaysCassi",
+   "dur": 1008,
+   "publicado": "2026-12-29T20:35:35Z",
+   "total": 30019,
+   "hora": 5478
+  },
+  {
+   "id": "oVbwHBm5SQI",
+   "titulo": "SAGE DUELISTA AINDA FUNCIONA?!",
+   "canal": "FRTTT",
+   "dur": 1026,
+   "publicado": "2026-12-29T17:06:37Z",
+   "total": 37808,
+   "hora": 4218
+  },
+  {
+   "id": "rxHVhHBESJg",
+   "titulo": "JOGUEI GARTIC PHONE E O JOGO DAS CAMISETAS COM O CHAT",
+   "canal": "Cap Joga",
+   "dur": 5838,
+   "publicado": "2026-12-29T15:00:16Z",
+   "total": 41589,
+   "hora": 3757
+  },
+  {
+   "id": "zIoIjJQqZ30",
+   "titulo": "🚨 ATUALIZAÇÃO DO PROJETO GRAU 2 SAI HOJE?! OLHA ESSES SPOILERS!",
+   "canal": "blood",
+   "dur": 276,
+   "publicado": "2026-12-29T12:00:09Z",
+   "total": 95877,
+   "hora": 6814
+  },
+  {
+   "id": "s8j3z63vxEs",
+   "titulo": "EU VOLTEI!",
+   "canal": "Kleberiano Games",
+   "dur": 704,
+   "publicado": "2026-12-28T20:00:30Z",
+   "total": 211424,
+   "hora": 7032
+  },
+  {
+   "id": "iY8_M84JGO4",
+   "titulo": "A CADA REUNIÃO, o MAPA MUDA a NAVE MUTANTE no Among Us!",
+   "canal": "Erik Carr",
+   "dur": 2624,
+   "publicado": "2026-12-29T23:21:04Z",
+   "total": 9505,
+   "hora": 3492
+  },
+  {
+   "id": "d4egSWcZXxg",
+   "titulo": "NÃO SOLTE PUM PERTO DO CACHORRO MONSTRO NO ROBLOX ",
+   "canal": "Família Bugiganga GAMES",
+   "dur": 777,
+   "publicado": "2026-12-29T13:44:06Z",
+   "total": 24310,
+   "hora": 1970
+  }
+ ],
+ "horas": [
+  [
+   "H-mVANLTtkE",
+   "v",
+   1798589635000,
+   605063
+  ],
+  [
+   "3frrclj14XU",
+   "v",
+   1798589064000,
+   813988
+  ],
+  [
+   "dQpOu4PNQeM",
+   "v",
+   1798588850000,
+   1789110
+  ],
+  [
+   "epydQKpnIdA",
+   "v",
+   1798586708000,
+   4507
+  ],
+  [
+   "iY8_M84JGO4",
+   "v",
+   1798586464000,
+   3492
+  ],
+  [
+   "0AQEAXgKwIQ",
+   "v",
+   1798585266000,
+   1682620
+  ],
+  [
+   "fLqX2NAILX4",
+   "v",
+   1798584018000,
+   79147
+  ],
+  [
+   "ChRiH8aKLps",
+   "v",
+   1798583864000,
+   9247
+  ],
+  [
+   "TeTNQRJHNvE",
+   "s",
+   1798583748000,
+   1430
+  ],
+  [
+   "ZbKnFZL_zHM",
+   "v",
+   1798583671000,
+   1676097
+  ],
+  [
+   "GxPuHlVC42E",
+   "v",
+   1798583556000,
+   4971
+  ],
+  [
+   "kC-MttVoDfI",
+   "v",
+   1798582098000,
+   5582
+  ],
+  [
+   "bDZgcf-cE5A",
+   "s",
+   1798581877000,
+   219
+  ],
+  [
+   "VePjN_Yia4Q",
+   "s",
+   1798581628000,
+   172
+  ],
+  [
+   "OqQ3XVrNhqQ",
+   "v",
+   1798581619000,
+   1885
+  ],
+  [
+   "opCjx1ogh0A",
+   "v",
+   1798581617000,
+   9323
+  ],
+  [
+   "pjQaSSMdtp8",
+   "v",
+   1798581614000,
+   17924
+  ],
+  [
+   "SQSfv_SQD10",
+   "v",
+   1798581611000,
+   3434
+  ],
+  [
+   "DjtP_bdNU18",
+   "v",
+   1798581609000,
+   6981
+  ],
+  [
+   "CPfWXZjcc90",
+   "v",
+   1798581553000,
+   61089
+  ],
+  [
+   "pE8J6-YLucM",
+   "v",
+   1798581315000,
+   10801
+  ],
+  [
+   "_0gtx-aOhSA",
+   "v",
+   1798580905000,
+   5819
+  ],
+  [
+   "NGi8mdAMTjo",
+   "s",
+   1798580733000,
+   3571
+  ],
+  [
+   "iH06mOb45WE",
+   "v",
+   1798580706000,
+   6328
+  ],
+  [
+   "Gzleag5G9pw",
+   "v",
+   1798578909000,
+   3083
+  ],
+  [
+   "bAyDAmEnwdk",
+   "v",
+   1798578244000,
+   3432
+  ],
+  [
+   "7oyvSl5R6Ag",
+   "v",
+   1798578243000,
+   4405
+  ],
+  [
+   "dxhnddXpty8",
+   "v",
+   1798578097000,
+   2555
+  ],
+  [
+   "eYzfMnk-V4o",
+   "v",
+   1798578072000,
+   6276
+  ],
+  [
+   "e3ixOb7T9OE",
+   "v",
+   1798578039000,
+   5947
+  ],
+  [
+   "IthxLYu9SnA",
+   "v",
+   1798578037000,
+   17666
+  ],
+  [
+   "o7FdTk4jXo4",
+   "v",
+   1798578022000,
+   2668
+  ],
+  [
+   "FqlU8I7EgJM",
+   "v",
+   1798578004000,
+   2393
+  ],
+  [
+   "ivz4KsRotxk",
+   "v",
+   1798578000000,
+   16349
+  ],
+  [
+   "h7-iTFmZSMU",
+   "v",
+   1798578000000,
+   3085
+  ],
+  [
+   "Cw9H4f-xmhI",
+   "v",
+   1798577812000,
+   52864
+  ],
+  [
+   "Qke6uXQtDNo",
+   "v",
+   1798577303000,
+   118718
+  ],
+  [
+   "FRfWCLoAQus",
+   "v",
+   1798577061000,
+   3056
+  ],
+  [
+   "lGgrU0DQlOU",
+   "v",
+   1798577002000,
+   2732
+  ],
+  [
+   "9FxpG3pv1Zs",
+   "s",
+   1798576905000,
+   527
+  ],
+  [
+   "1JLbRs1t1hs",
+   "v",
+   1798576692000,
+   107605
+  ],
+  [
+   "Tu7N90Izn7M",
+   "v",
+   1798576568000,
+   2612
+  ],
+  [
+   "byF9p3jNPvQ",
+   "v",
+   1798576535000,
+   5478
+  ],
+  [
+   "fnuAMKyW7dE",
+   "v",
+   1798576339000,
+   8106
+  ],
+  [
+   "rFaqPN-ymBA",
+   "v",
+   1798576209000,
+   2081
+  ],
+  [
+   "5ZqJF_QcWo4",
+   "v",
+   1798576184000,
+   10338
+  ],
+  [
+   "62RliXIfUS8",
+   "v",
+   1798575799000,
+   191573
+  ],
+  [
+   "1L6x_LcPYao",
+   "v",
+   1798575643000,
+   10350
+  ],
+  [
+   "X6KEk8eaePk",
+   "v",
+   1798574845000,
+   3803
+  ],
+  [
+   "2G7sf9cKRAc",
+   "v",
+   1798574695000,
+   35639
+  ],
+  [
+   "3S2yGEKWOfk",
+   "v",
+   1798574453000,
+   7242
+  ],
+  [
+   "kUTboLPq5iU",
+   "v",
+   1798574428000,
+   7011
+  ],
+  [
+   "TqnqfO8Dh6A",
+   "v",
+   1798574410000,
+   3469
+  ],
+  [
+   "mhLZtESQ_gI",
+   "v",
+   1798574408000,
+   2288
+  ],
+  [
+   "JBRLahsMDRM",
+   "v",
+   1798574403000,
+   28529
+  ],
+  [
+   "Pbw-uuybg38",
+   "v",
+   1798574403000,
+   5881
+  ],
+  [
+   "4-so1aVCZi0",
+   "v",
+   1798574401000,
+   4700
+  ],
+  [
+   "tzKjQnSFkRY",
+   "v",
+   1798574400000,
+   9861
+  ],
+  [
+   "tjJO7A2sYHk",
+   "v",
+   1798574368000,
+   3646
+  ],
+  [
+   "wK6cdkmlD14",
+   "v",
+   1798570823000,
+   4565
+  ],
+  [
+   "UMA7IsxOnhg",
+   "v",
+   1798570807000,
+   2770
+  ],
+  [
+   "h7L9kujZN9Q",
+   "v",
+   1798570419000,
+   102172
+  ],
+  [
+   "_-7lc5HmSAs",
+   "v",
+   1798568184000,
+   7148
+  ],
+  [
+   "Xae634Zkhqw",
+   "v",
+   1798567625000,
+   59065
+  ],
+  [
+   "TGK-dN3E0_M",
+   "v",
+   1798567389000,
+   2321
+  ],
+  [
+   "JVNof5t6TIg",
+   "s",
+   1798567233000,
+   140
+  ],
+  [
+   "EDMW5Ue9APc",
+   "v",
+   1798567230000,
+   3418
+  ],
+  [
+   "U7US0GBThpw",
+   "v",
+   1798567206000,
+   4005
+  ],
+  [
+   "IWuVFYQXWIU",
+   "v",
+   1798566745000,
+   34113
+  ],
+  [
+   "lZzTXb_DkGc",
+   "v",
+   1798565650000,
+   4998
+  ],
+  [
+   "qdnY_D17MQo",
+   "v",
+   1798565603000,
+   4494
+  ],
+  [
+   "7NNP3F_dw0Y",
+   "v",
+   1798565418000,
+   22013
+  ],
+  [
+   "_llxxTfl0dc",
+   "v",
+   1798565416000,
+   14882
+  ],
+  [
+   "oVbwHBm5SQI",
+   "v",
+   1798563997000,
+   4218
+  ],
+  [
+   "EU098uCgE4o",
+   "s",
+   1798563626000,
+   475
+  ],
+  [
+   "4kdaKZnRtLQ",
+   "v",
+   1798563601000,
+   68105
+  ],
+  [
+   "actmhCaKe6M",
+   "v",
+   1798562837000,
+   49726
+  ],
+  [
+   "Dacting3etU",
+   "v",
+   1798562082000,
+   3841
+  ],
+  [
+   "ai6j7Kva8PA",
+   "s",
+   1798560036000,
+   14261
+  ],
+  [
+   "lZutHJcadNQ",
+   "v",
+   1798560012000,
+   2804
+  ],
+  [
+   "zjQWYtYmY4Q",
+   "s",
+   1798559842000,
+   411
+  ],
+  [
+   "czq_yVpQngA",
+   "s",
+   1798558233000,
+   822
+  ],
+  [
+   "zSPQ9UOc318",
+   "v",
+   1798558232000,
+   4680
+  ],
+  [
+   "DAKnpYtRvL8",
+   "v",
+   1798558230000,
+   3153
+  ],
+  [
+   "Tk69hb5q8Cs",
+   "v",
+   1798558223000,
+   3114
+  ],
+  [
+   "5Y4yIH55DLw",
+   "s",
+   1798558222000,
+   580
+  ],
+  [
+   "bTi7gfWf5yo",
+   "s",
+   1798557266000,
+   16
+  ],
+  [
+   "blvvjYvAx6A",
+   "v",
+   1798556702000,
+   10316
+  ],
+  [
+   "-_1d-5Yxtgg",
+   "v",
+   1798556557000,
+   5555
+  ],
+  [
+   "TcYTxckxOH4",
+   "v",
+   1798556461000,
+   6359
+  ],
+  [
+   "lOHsqY6Fs7c",
+   "v",
+   1798556435000,
+   24437
+  ],
+  [
+   "EMWmyxiT8PE",
+   "v",
+   1798556427000,
+   7201
+  ],
+  [
+   "PctfQC2KtqA",
+   "s",
+   1798556423000,
+   160
+  ],
+  [
+   "vts-DZEJaz0",
+   "s",
+   1798556423000,
+   651
+  ],
+  [
+   "3MZPVVlNbQ8",
+   "v",
+   1798556422000,
+   3799
+  ],
+  [
+   "urfm7MBJPHY",
+   "v",
+   1798556419000,
+   4194
+  ],
+  [
+   "4boOGv_5v1w",
+   "v",
+   1798556417000,
+   3510
+  ],
+  [
+   "0tPRkxkI6Lg",
+   "s",
+   1798556416000,
+   2251
+  ],
+  [
+   "PFH669IPpZ8",
+   "s",
+   1798556416000,
+   200
+  ],
+  [
+   "fCGLTsV-rMw",
+   "v",
+   1798556416000,
+   4515
+  ],
+  [
+   "rxHVhHBESJg",
+   "v",
+   1798556416000,
+   3757
+  ],
+  [
+   "4YuKuQdcGNg",
+   "v",
+   1798556411000,
+   52220
+  ],
+  [
+   "OdqP1Ayulx4",
+   "v",
+   1798556409000,
+   4823
+  ],
+  [
+   "q1PYBn_6CB4",
+   "v",
+   1798556407000,
+   4200
+  ],
+  [
+   "yG3dxLec__I",
+   "v",
+   1798556401000,
+   5541
+  ],
+  [
+   "RjaYTLU-RC4",
+   "s",
+   1798556360000,
+   106
+  ],
+  [
+   "dIbYauol7l4",
+   "s",
+   1798556341000,
+   108
+  ],
+  [
+   "p7vEQ9gfyxA",
+   "s",
+   1798555840000,
+   1456
+  ],
+  [
+   "U4QpjQs4cUA",
+   "v",
+   1798555517000,
+   10731
+  ],
+  [
+   "nEBCtit1qDs",
+   "v",
+   1798555517000,
+   2784
+  ],
+  [
+   "Cdahcq3J6dE",
+   "v",
+   1798554625000,
+   2627
+  ],
+  [
+   "Q8rEG5BT2KY",
+   "s",
+   1798554622000,
+   316
+  ],
+  [
+   "25twSSIyFbg",
+   "v",
+   1798554049000,
+   12825
+  ],
+  [
+   "YagxtgrUlIo",
+   "v",
+   1798552923000,
+   88805
+  ],
+  [
+   "snGI5QJiIKE",
+   "v",
+   1798552840000,
+   25450
+  ],
+  [
+   "mNLBMFQa-i8",
+   "v",
+   1798552838000,
+   5712
+  ],
+  [
+   "j8DeVaHyncU",
+   "v",
+   1798552834000,
+   8443
+  ],
+  [
+   "mOMb_DUfIrI",
+   "v",
+   1798552827000,
+   2181
+  ],
+  [
+   "wHq8NkJARfQ",
+   "v",
+   1798552820000,
+   5518
+  ],
+  [
+   "eLcBeRqw36s",
+   "s",
+   1798552819000,
+   9588
+  ],
+  [
+   "o3aNJm-tpMI",
+   "s",
+   1798552817000,
+   99
+  ],
+  [
+   "HJTD6eWEqd0",
+   "v",
+   1798552808000,
+   27154
+  ],
+  [
+   "qivTqPDsv4Y",
+   "s",
+   1798552807000,
+   523
+  ],
+  [
+   "UHBPd3Cn4a4",
+   "s",
+   1798552358000,
+   2286
+  ],
+  [
+   "d4egSWcZXxg",
+   "v",
+   1798551846000,
+   1970
+  ],
+  [
+   "4UZR76wVAOY",
+   "v",
+   1798551838000,
+   5627
+  ],
+  [
+   "M2eTQ2WPSlI",
+   "v",
+   1798551758000,
+   5528
+  ],
+  [
+   "8ZiG5OqyLeE",
+   "v",
+   1798551635000,
+   4056
+  ],
+  [
+   "-aopIndJMSQ",
+   "v",
+   1798551020000,
+   3496
+  ],
+  [
+   "8M30SvQuMPA",
+   "v",
+   1798551014000,
+   19570
+  ],
+  [
+   "P3Xcvn6kSOg",
+   "s",
+   1798551005000,
+   407
+  ],
+  [
+   "Aq5HPhzWHLw",
+   "v",
+   1798550404000,
+   18321
+  ],
+  [
+   "z_hrPmmhqgI",
+   "s",
+   1798549970000,
+   6081
+  ],
+  [
+   "ib-YOa1PBmw",
+   "s",
+   1798549312000,
+   2115
+  ],
+  [
+   "xhmvBu_UmhE",
+   "v",
+   1798549234000,
+   1740
+  ],
+  [
+   "cDpIPs8CKHk",
+   "v",
+   1798549233000,
+   17471
+  ],
+  [
+   "Jt9Nn-_Wg6o",
+   "v",
+   1798549225000,
+   2304
+  ],
+  [
+   "gwGORDmVHaw",
+   "v",
+   1798549220000,
+   12264
+  ],
+  [
+   "e-9fZ_wopHM",
+   "v",
+   1798549211000,
+   1053
+  ],
+  [
+   "LTejiquSZQo",
+   "s",
+   1798549210000,
+   27225
+  ],
+  [
+   "EfITjF6-g5U",
+   "s",
+   1798549207000,
+   292
+  ],
+  [
+   "rvYtx2fGnBo",
+   "s",
+   1798549202000,
+   1852
+  ],
+  [
+   "FFVKwlhUC0s",
+   "v",
+   1798547433000,
+   11778
+  ],
+  [
+   "UCWKdRW1OeI",
+   "v",
+   1798545632000,
+   49650
+  ],
+  [
+   "zIoIjJQqZ30",
+   "v",
+   1798545609000,
+   6814
+  ],
+  [
+   "wBnpIchKgfo",
+   "v",
+   1798542031000,
+   43031
+  ],
+  [
+   "8g0rNNy05bc",
+   "s",
+   1798540843000,
+   3254
+  ],
+  [
+   "O-rYX56siJk",
+   "v",
+   1798538409000,
+   104897
+  ],
+  [
+   "347_1Aa2h94",
+   "s",
+   1798538407000,
+   208
+  ],
+  [
+   "EjNSmVuzr5E",
+   "v",
+   1798538247000,
+   3266
+  ],
+  [
+   "xgfGCOljQKc",
+   "v",
+   1798532033000,
+   983
+  ],
+  [
+   "GXfw7Eq25EU",
+   "v",
+   1798530304000,
+   49331
+  ],
+  [
+   "B10y-n0J5wI",
+   "v",
+   1798528561000,
+   15607
+  ],
+  [
+   "Yf-RvDaNiH0",
+   "s",
+   1798517520000,
+   98
+  ],
+  [
+   "RvEsd89Bt7M",
+   "s",
+   1798516830000,
+   950
+  ],
+  [
+   "ztiOF8QmROA",
+   "s",
+   1798515014000,
+   29
+  ],
+  [
+   "uubi6lvnkYU",
+   "v",
+   1798514423000,
+   5258
+  ],
+  [
+   "Y6-6vlXn9l8",
+   "v",
+   1798513411000,
+   4083
+  ],
+  [
+   "kepVesbhPxE",
+   "s",
+   1798513209000,
+   44
+  ],
+  [
+   "98_UX7NnmHk",
+   "s",
+   1798512855000,
+   16
+  ],
+  [
+   "XmkUXKhuGsY",
+   "s",
+   1798511751000,
+   213
+  ],
+  [
+   "gM20FMxYhIE",
+   "s",
+   1798511473000,
+   178
+  ],
+  [
+   "zPXCt-1lKrg",
+   "s",
+   1798510560000,
+   7
+  ],
+  [
+   "xBAN46zlaAM",
+   "s",
+   1798509526000,
+   5064
+  ],
+  [
+   "XgORBcBJ1Jg",
+   "s",
+   1798508099000,
+   58
+  ],
+  [
+   "Fkvc0yR7gss",
+   "v",
+   1798507937000,
+   945
+  ],
+  [
+   "DDKB4gMO8-A",
+   "s",
+   1798506026000,
+   233
+  ],
+  [
+   "cSwvlhAgkEM",
+   "s",
+   1798504598000,
+   7341
+  ],
+  [
+   "c13K5nkqids",
+   "s",
+   1798503352000,
+   476
+  ],
+  [
+   "o303KKBQHQ8",
+   "v",
+   1798502977000,
+   149902
+  ],
+  [
+   "q7fpq1Snbhc",
+   "s",
+   1798502437000,
+   48
+  ],
+  [
+   "bvlNXILRUJI",
+   "v",
+   1798502408000,
+   2551
+  ],
+  [
+   "_y3vxbJkB0k",
+   "s",
+   1798502210000,
+   302
+  ],
+  [
+   "I_F-iIlk62Q",
+   "s",
+   1798500394000,
+   276
+  ],
+  [
+   "hOgZeBWhVrQ",
+   "v",
+   1798499523000,
+   6329
+  ],
+  [
+   "XWguUSql50k",
+   "v",
+   1798498817000,
+   17689
+  ],
+  [
+   "9qrx7peKSXI",
+   "s",
+   1798498800000,
+   166
+  ],
+  [
+   "sZsclwfU3ag",
+   "s",
+   1798498397000,
+   591
+  ],
+  [
+   "_wTgGxOHdI0",
+   "s",
+   1798498280000,
+   2986
+  ],
+  [
+   "ksneqrbMztA",
+   "v",
+   1798497806000,
+   9026
+  ],
+  [
+   "z3rpwauIxw4",
+   "s",
+   1798497069000,
+   42
+  ],
+  [
+   "W-bROq_lyp4",
+   "s",
+   1798497039000,
+   488
+  ],
+  [
+   "U7lFmCeCT5o",
+   "s",
+   1798497006000,
+   66
+  ],
+  [
+   "xq1J1SFU-aE",
+   "v",
+   1798496795000,
+   7724
+  ],
+  [
+   "UD9EtvtYFNQ",
+   "s",
+   1798496777000,
+   380
+  ],
+  [
+   "EsEde8U7mg0",
+   "v",
+   1798496680000,
+   23694
+  ],
+  [
+   "DP3Y5K2G524",
+   "v",
+   1798496135000,
+   41001
+  ],
+  [
+   "FlFZfw6ejwU",
+   "s",
+   1798495865000,
+   438
+  ],
+  [
+   "B3i8q2qMDdg",
+   "v",
+   1798495465000,
+   4121
+  ],
+  [
+   "IEvY4GXYY24",
+   "s",
+   1798495233000,
+   1108
+  ],
+  [
+   "Jh20gDV9Gn0",
+   "s",
+   1798495222000,
+   43
+  ],
+  [
+   "1mudH4hK2gA",
+   "s",
+   1798495220000,
+   686
+  ],
+  [
+   "02OwgqKaYA0",
+   "s",
+   1798495214000,
+   7109
+  ],
+  [
+   "XEhVrEWdqAs",
+   "s",
+   1798495211000,
+   2670
+  ],
+  [
+   "g0tEwEaj1oI",
+   "s",
+   1798495009000,
+   4536
+  ],
+  [
+   "mj-56MeYz0c",
+   "s",
+   1798494967000,
+   5
+  ],
+  [
+   "_2ZpdTnMkso",
+   "v",
+   1798494944000,
+   3152
+  ],
+  [
+   "fz6ArFLBu7c",
+   "s",
+   1798494486000,
+   43460
+  ],
+  [
+   "Vtei-RkpqnU",
+   "v",
+   1798494440000,
+   64023
+  ],
+  [
+   "BXWzdMCElGY",
+   "v",
+   1798493407000,
+   2333
+  ],
+  [
+   "LEM09FgGRm4",
+   "s",
+   1798493402000,
+   2763
+  ],
+  [
+   "217x78HnB9c",
+   "s",
+   1798492843000,
+   11699
+  ],
+  [
+   "VZmyUglkftI",
+   "v",
+   1798492756000,
+   5703
+  ],
+  [
+   "_HyUBHJK6Uo",
+   "s",
+   1798492535000,
+   817
+  ],
+  [
+   "zoqovJQXA7A",
+   "s",
+   1798492516000,
+   3657
+  ],
+  [
+   "5iaDE7m5en4",
+   "s",
+   1798491658000,
+   599
+  ],
+  [
+   "UZXzLbtcZhM",
+   "s",
+   1798491635000,
+   1664
+  ],
+  [
+   "MC09LAjBFAU",
+   "s",
+   1798491618000,
+   3209
+  ],
+  [
+   "dpCXr46KREI",
+   "s",
+   1798491605000,
+   2307
+  ],
+  [
+   "NPLeREd_6jc",
+   "s",
+   1798491605000,
+   1015
+  ],
+  [
+   "7OT5xGfrYao",
+   "v",
+   1798491603000,
+   8566
+  ],
+  [
+   "MHevRZy6SrE",
+   "s",
+   1798491602000,
+   709
+  ],
+  [
+   "C9TOgS1xKiE",
+   "v",
+   1798491309000,
+   7931
+  ],
+  [
+   "M_Uw5IlCJVY",
+   "s",
+   1798491189000,
+   2448
+  ],
+  [
+   "XaUlIXLHcvI",
+   "s",
+   1798491124000,
+   37
+  ],
+  [
+   "21TTf3n2Z50",
+   "s",
+   1798490839000,
+   21317
+  ],
+  [
+   "CIE5IRHMbIk",
+   "v",
+   1798490126000,
+   5944
+  ],
+  [
+   "_6m3dLMt768",
+   "s",
+   1798489828000,
+   36
+  ],
+  [
+   "xWx5eqFvw-g",
+   "v",
+   1798489823000,
+   5310
+  ],
+  [
+   "PNDw9AedKlc",
+   "s",
+   1798489217000,
+   233
+  ],
+  [
+   "Hm7Sgb_rFjg",
+   "s",
+   1798488136000,
+   2302
+  ],
+  [
+   "s8j3z63vxEs",
+   "v",
+   1798488030000,
+   7032
+  ],
+  [
+   "f_QhlTgGqP8",
+   "s",
+   1798488008000,
+   6776
+  ],
+  [
+   "pvC-Gz1_5-A",
+   "v",
+   1798488005000,
+   7729
+  ],
+  [
+   "la2dcto4WCA",
+   "s",
+   1798487893000,
+   36
+  ],
+  [
+   "TIjVKSPc0y0",
+   "s",
+   1798484417000,
+   194
+  ],
+  [
+   "mqwGZlWKckg",
+   "s",
+   1798484410000,
+   1116
+  ],
+  [
+   "iqNg_sqWYzI",
+   "s",
+   1798484409000,
+   29
+  ],
+  [
+   "b8s58z7lIDQ",
+   "s",
+   1798484401000,
+   159
+  ],
+  [
+   "LZJOc-067bY",
+   "s",
+   1798483016000,
+   3324
+  ],
+  [
+   "UkYWyDZ6sDI",
+   "s",
+   1798483007000,
+   4172
+  ],
+  [
+   "_GkOpM0CTFc",
+   "s",
+   1798482605000,
+   419
+  ],
+  [
+   "jQX594x_w7M",
+   "s",
+   1798482157000,
+   5212
+  ],
+  [
+   "pdVyGrOPEws",
+   "s",
+   1798481395000,
+   15
+  ],
+  [
+   "7VMzw4jPwPo",
+   "s",
+   1798480838000,
+   31
+  ],
+  [
+   "n2FmV5olvbg",
+   "v",
+   1798480821000,
+   16893
+  ],
+  [
+   "08BnGfaQMUw",
+   "s",
+   1798480816000,
+   504
+  ],
+  [
+   "RL1gXweZ8jI",
+   "s",
+   1798480668000,
+   236
+  ],
+  [
+   "OJZHGMkYk4w",
+   "s",
+   1798479725000,
+   19
+  ],
+  [
+   "72y3W7IymNg",
+   "s",
+   1798478672000,
+   52
+  ],
+  [
+   "qciMadjalUk",
+   "v",
+   1798478118000,
+   703
+  ],
+  [
+   "UeMzzgmcihI",
+   "s",
+   1798477878000,
+   4327
+  ],
+  [
+   "hZUjKvWR_ZI",
+   "s",
+   1798477211000,
+   930
+  ],
+  [
+   "jDrDoYf9SJM",
+   "s",
+   1798477204000,
+   2780
+  ],
+  [
+   "KqUyA6caEwA",
+   "s",
+   1798476487000,
+   5254
+  ],
+  [
+   "o81HEd392rA",
+   "s",
+   1798476224000,
+   2209
+  ],
+  [
+   "9Az1boqzurU",
+   "s",
+   1798475721000,
+   254
+  ],
+  [
+   "aU4NBTm0G2Q",
+   "s",
+   1798475703000,
+   242
+  ],
+  [
+   "ngaXrfEPe0A",
+   "s",
+   1798474209000,
+   6456
+  ],
+  [
+   "yumdyOMHx7s",
+   "v",
+   1798473633000,
+   5777
+  ],
+  [
+   "KrzxH1KWVcs",
+   "s",
+   1798473627000,
+   3129
+  ],
+  [
+   "GFjWWcVJ9q0",
+   "s",
+   1798473613000,
+   5305
+  ],
+  [
+   "qcktdLVrypE",
+   "s",
+   1798473611000,
+   186
+  ],
+  [
+   "00VsCOSJXUc",
+   "s",
+   1798471838000,
+   8046
+  ],
+  [
+   "CEsK4LOWS04",
+   "s",
+   1798471838000,
+   241
+  ],
+  [
+   "sa_RYNCo7KE",
+   "v",
+   1798470085000,
+   9192
+  ],
+  [
+   "QLsSAuKJP3Q",
+   "s",
+   1798470058000,
+   16
+  ],
+  [
+   "91BPIWbKR8o",
+   "s",
+   1798470039000,
+   15
+  ],
+  [
+   "KIK2L68yfgU",
+   "v",
+   1798470030000,
+   350
+  ],
+  [
+   "BXCLb8yMi50",
+   "s",
+   1798470020000,
+   3795
+  ],
+  [
+   "2fYV7H59xrI",
+   "s",
+   1798470020000,
+   2190
+  ],
+  [
+   "V12SbQacUSA",
+   "s",
+   1798470020000,
+   12
+  ],
+  [
+   "POHXN_Dl7ns",
+   "s",
+   1798470012000,
+   745
+  ],
+  [
+   "Q0y0-oXjM0M",
+   "v",
+   1798470011000,
+   612
+  ],
+  [
+   "qGZE25xzvfs",
+   "s",
+   1798469661000,
+   157
+  ],
+  [
+   "gVUtgTGBiJs",
+   "s",
+   1798469112000,
+   6317
+  ],
+  [
+   "woNj4a5r-Iw",
+   "s",
+   1798468388000,
+   575
+  ],
+  [
+   "xHbuhz-uSAc",
+   "v",
+   1798468043000,
+   2581
+  ],
+  [
+   "lA4vysya2TM",
+   "s",
+   1798467719000,
+   43
+  ],
+  [
+   "ffvzTZcmLxw",
+   "v",
+   1798466429000,
+   2660
+  ],
+  [
+   "RpxoOSufaZY",
+   "v",
+   1798466407000,
+   8175
+  ],
+  [
+   "R-IbE2PmEsg",
+   "s",
+   1798465932000,
+   799
+  ],
+  [
+   "ecX69OoPle4",
+   "s",
+   1798463874000,
+   2038
+  ],
+  [
+   "sU1TFo8I-Pg",
+   "s",
+   1798462813000,
+   168
+  ],
+  [
+   "euiWCVicMbc",
+   "v",
+   1798462810000,
+   7264
+  ],
+  [
+   "1j06OIVpqjI",
+   "s",
+   1798462802000,
+   38146
+  ],
+  [
+   "M8yza2Ri604",
+   "s",
+   1798460478000,
+   20
+  ],
+  [
+   "MRJU6z_Ha5U",
+   "s",
+   1798459215000,
+   32
+  ],
+  [
+   "CnY__-REd5o",
+   "s",
+   1798455637000,
+   817
+  ],
+  [
+   "N4zl0bbySrA",
+   "s",
+   1798448439000,
+   32
+  ],
+  [
+   "5Q0-QlOFa1w",
+   "s",
+   1798448424000,
+   27
+  ],
+  [
+   "6-AXsd1iCfU",
+   "v",
+   1798448405000,
+   1260
+  ],
+  [
+   "FkPkrPMhwTU",
+   "s",
+   1798429844000,
+   25
+  ],
+  [
+   "hewjDKoK3og",
+   "s",
+   1798426827000,
+   22
+  ],
+  [
+   "VWaXDcWctVw",
+   "s",
+   1798425872000,
+   2029
+  ],
+  [
+   "SG2QkTaj9Qg",
+   "v",
+   1798423046000,
+   2078
+  ],
+  [
+   "EGJHiiQjTZk",
+   "v",
+   1798405238000,
+   356
+  ],
+  [
+   "0fFm6BDatEU",
+   "v",
+   1798403411000,
+   584
+  ],
+  [
+   "nAfZK8wzAnk",
+   "v",
+   1798401609000,
+   323
+  ],
+  [
+   "Pt4HFQ9FhP8",
+   "v",
+   1798398626000,
+   180
+  ],
+  [
+   "mPKz8Q9nZQI",
+   "v",
+   1798389785000,
+   1136
+  ],
+  [
+   "xUszlZ4y-r0",
+   "v",
+   1798387227000,
+   15539
+  ],
+  [
+   "_61h8Cm7zfg",
+   "v",
+   1798387084000,
+   11437
+  ],
+  [
+   "BACYGuQjvNQ",
+   "v",
+   1798381801000,
+   90407
+  ],
+  [
+   "EZACNfgIor0",
+   "v",
+   1798380003000,
+   782
+  ],
+  [
+   "8q2cN1XBcIs",
+   "v",
+   1798372102000,
+   2602
+  ],
+  [
+   "9HEzA2jEpzk",
+   "v",
+   1798326010000,
+   1416
+  ],
+  [
+   "zjmWrRZxaKE",
+   "v",
+   1798319546000,
+   1032
+  ],
+  [
+   "uAOmBNq11YY",
+   "v",
+   1798317784000,
+   880
+  ],
+  [
+   "tRQ5wzRnbMQ",
+   "v",
+   1798297232000,
+   1105
+  ],
+  [
+   "mJLLcMakyKw",
+   "v",
+   1798293465000,
+   272
+  ],
+  [
+   "5tMgd4z15_0",
+   "v",
+   1798232406000,
+   663
+  ],
+  [
+   "IeTcyC9xJ_s",
+   "v",
+   1798156809000,
+   783
+  ],
+  [
+   "b0wFg1NwDYc",
+   "v",
+   1798146010000,
+   498
+  ],
+  [
+   "T7C-Pph0EU8",
+   "v",
+   1798124437000,
+   480
+  ],
+  [
+   "HzCkvbIIN4Q",
+   "v",
+   1798124437000,
+   217
+  ],
+  [
+   "C7I-emc3x_o",
+   "v",
+   1798102824000,
+   1086
+  ],
+  [
+   "3c4VejRx6pY",
+   "v",
+   1797961001000,
+   107
+  ],
+  [
+   "AdlcxoNl1CU",
+   "v",
+   1797822007000,
+   268
+  ],
+  [
+   "2JrzxxFWYac",
+   "v",
+   1797618468000,
+   230
+  ],
+  [
+   "xBd4IdyqC7I",
+   "v",
+   1797368411000,
+   197
+  ],
+  [
+   "ITXQDh6r_G4",
+   "v",
+   1797030008000,
+   220
+  ],
+  [
+   "2wzAdWhh4xM",
+   "v",
+   1797001210000,
+   159
+  ]
  ],
  "temas": [
   {
