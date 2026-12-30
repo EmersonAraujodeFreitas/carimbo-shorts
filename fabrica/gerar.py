@@ -107,14 +107,25 @@ def pagina(n):
     if not t:return None
     t=re.sub(r'(?is)<(script|style|nav|footer|aside|form|header)\b.*?</\1>',' ',t);ps=[limpo(p) for p in re.findall(r'(?is)<p\b[^>]*>(.*?)</p>',t)];ps=list(dict.fromkeys(p for p in ps if len(p)>60 and not re.search(r'(?i)cookie|assine|newsletter|clique aqui|todos os direitos',p)))
     tx='\n'.join(ps)[:6000];return {'fonte':n['fonte'] or urllib.parse.urlparse(n['url']).netloc,'url':n['url'],'titulo':n['titulo'],'texto':tx} if len(tx)>350 else None
+_wt=[0.0]
+def baixa_w(u):
+    'A Wikipédia pede identificação e poucos pedidos por segundo. Se recusar, espera e insiste.'
+    for n in range(4):
+        e=_wt[0]+.7-time.time();e>0 and time.sleep(e);_wt[0]=time.time()
+        try:return baixa(u,cab={'User-Agent':'CarimboShorts/1.0 (https://github.com/EmersonAraujodeFreitas/carimbo-shorts)','Accept-Encoding':'identity'})
+        except urllib.error.HTTPError as x:
+            if n==3 or x.code not in(429,403,500,502,503):raise
+            try:w=float(x.headers.get('Retry-After') or 0)
+            except ValueError:w=0
+            time.sleep(min(20,max(w,3*(n+1))))
 def wiki(q,lg='pt'):
     if not q:return None
     try:
-        A=f'https://{lg}.wikipedia.org/w/api.php?format=json&';r=json.loads(baixa(A+'action=query&list=search&srlimit=1&srsearch='+urllib.parse.quote(q)))['query']['search']
+        A=f'https://{lg}.wikipedia.org/w/api.php?format=json&';r=json.loads(baixa_w(A+'action=query&list=search&srlimit=1&srsearch='+urllib.parse.quote(q)))['query']['search']
         if not r:return None
-        p=next(iter(json.loads(baixa(A+'action=query&prop=extracts&explaintext=1&exchars=5000&titles='+urllib.parse.quote(r[0]['title'])))['query']['pages'].values()))
+        p=next(iter(json.loads(baixa_w(A+'action=query&prop=extracts&explaintext=1&exchars=5000&titles='+urllib.parse.quote(r[0]['title'])))['query']['pages'].values()))
         return {'fonte':'Wikipédia' if lg=='pt' else 'Wikipédia em inglês','url':f'https://{lg}.wikipedia.org/wiki/'+urllib.parse.quote(p['title'].replace(' ','_')),'titulo':p['title'],'texto':p['extract']} if len(p.get('extract',''))>300 else None
-    except Exception as e:print('  Wikipédia sem resposta:',type(e).__name__);return None
+    except Exception as e:print('  Wikipédia sem resposta:',type(e).__name__,getattr(e,'code',''));return None
 def sustenta(fato,ps):
     'O fato que dá nome ao vídeo precisa estar escrito nas fontes. Sem isso, o roteiro perderia o principal.'
     try:j=ia(f'''As fontes confirmam, com todas as letras, a parte mais surpreendente deste fato? Fato: "{fato}". {AVISO}
