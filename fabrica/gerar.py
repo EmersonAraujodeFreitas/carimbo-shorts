@@ -16,7 +16,7 @@ import medida
 longo=lambda:os.environ.get('TIPO')!='novela' and (medida.deitado() or medida.segundos()>70 or medida.segundos()<50)
 def tam():
     'Falas e palavras (mínimo, máximo) para a duração pedida.'
-    if not longo():return (8,12),(88,145),'9 a 11','95 a 135'
+    if not longo():return (9,13),(88,145),'10 a 12','95 a 135'
     w=min(180,medida.segundos())*2.45;f=max(5,round(w/15));return (max(4,f-3),f+4),(int(w*.78),int(w*1.18)),f'{max(4,f-2)} a {f+2}',f'{int(w*.86)} a {int(w*1.08)}'
 def baixa(u,dados=None,cab=None,t=20,lim=3_000_000):
     r=urllib.request.Request(u,data=dados,headers={**UA,**(cab or {})});
@@ -107,14 +107,21 @@ def pagina(n):
     if not t:return None
     t=re.sub(r'(?is)<(script|style|nav|footer|aside|form|header)\b.*?</\1>',' ',t);ps=[limpo(p) for p in re.findall(r'(?is)<p\b[^>]*>(.*?)</p>',t)];ps=list(dict.fromkeys(p for p in ps if len(p)>60 and not re.search(r'(?i)cookie|assine|newsletter|clique aqui|todos os direitos',p)))
     tx='\n'.join(ps)[:6000];return {'fonte':n['fonte'] or urllib.parse.urlparse(n['url']).netloc,'url':n['url'],'titulo':n['titulo'],'texto':tx} if len(tx)>350 else None
-def wiki(q):
+def wiki(q,lg='pt'):
     if not q:return None
     try:
-        A='https://pt.wikipedia.org/w/api.php?format=json&';r=json.loads(baixa(A+'action=query&list=search&srlimit=1&srsearch='+urllib.parse.quote(q)))['query']['search']
+        A=f'https://{lg}.wikipedia.org/w/api.php?format=json&';r=json.loads(baixa(A+'action=query&list=search&srlimit=1&srsearch='+urllib.parse.quote(q)))['query']['search']
         if not r:return None
         p=next(iter(json.loads(baixa(A+'action=query&prop=extracts&explaintext=1&exchars=5000&titles='+urllib.parse.quote(r[0]['title'])))['query']['pages'].values()))
-        return {'fonte':'Wikipédia','url':'https://pt.wikipedia.org/wiki/'+urllib.parse.quote(p['title'].replace(' ','_')),'titulo':p['title'],'texto':p['extract']} if len(p.get('extract',''))>300 else None
+        return {'fonte':'Wikipédia' if lg=='pt' else 'Wikipédia em inglês','url':f'https://{lg}.wikipedia.org/wiki/'+urllib.parse.quote(p['title'].replace(' ','_')),'titulo':p['title'],'texto':p['extract']} if len(p.get('extract',''))>300 else None
     except Exception as e:print('  Wikipédia sem resposta:',type(e).__name__);return None
+def sustenta(fato,ps):
+    'O fato que dá nome ao vídeo precisa estar escrito nas fontes. Sem isso, o roteiro perderia o principal.'
+    try:j=ia(f'''As fontes confirmam, com todas as letras, a parte mais surpreendente deste fato? Fato: "{fato}". {AVISO}
+{dados([{'fonte':p['fonte'],'titulo':p['titulo'],'texto':p['texto'][:5000]} for p in ps])}
+JSON: {{"confirma":true,"trecho":"cópia exata do trecho que confirma, ou vazio"}}''',.1);return isinstance(j,dict) and j.get('confirma') is True and len(str(j.get('trecho') or ''))>12
+    except Erro:raise
+    except Exception as e:print('  confirmação:',type(e).__name__);return False
 def historico():
     repo=os.environ.get('GITHUB_REPOSITORY','EmersonAraujodeFreitas/carimbo-shorts');t=tenta(baixa,f'https://raw.githubusercontent.com/{repo}/videos/historico.json') or '[]';h=json.loads(t)
     if not h:h=[x['tema']['titulo'] for x in json.loads(tenta(baixa,f'https://raw.githubusercontent.com/{repo}/videos/fila.json') or '[]')]
@@ -238,10 +245,11 @@ Em "n", liste todas as notícias sobre o mesmo assunto.""",.6)
     print('  nada recente serviu, indo para a reserva')
     for s in random.sample(jogo.TEMAS[m][2],min(2,len(jogo.TEMAS[m][2]))):
         j=ia(f"""Proponha 6 assuntos específicos, verdadeiros e muito surpreendentes para um Short brasileiro. Tema: {nm}, parte: {s}. Precisam ter artigo na Wikipédia. Descarte: {FORA}. Não repita: {json.dumps(ja[:50],ensure_ascii=False)}
-JSON: {{"assuntos":[{{"fato":"assunto com o fato surpreendente, em até 110 letras","wiki":"título provável do artigo na Wikipédia"}}]}}""",1);xs=j.get('assuntos') if isinstance(j,dict) else j
+JSON: {{"assuntos":[{{"fato":"assunto com o fato surpreendente, em até 110 letras","wiki":"título provável do artigo na Wikipédia","wiki_en":"título do mesmo artigo na Wikipédia em inglês"}}]}}""",1);xs=j.get('assuntos') if isinstance(j,dict) else j
         for x in (xs or [])[:6]:
             f,w=(x.get('fato') or x.get('titulo') or '',x.get('wiki') or '') if isinstance(x,dict) else (str(x),str(x));p=wiki(str(w)) or wiki(str(f)) if f else None
-            if p:return {'tema':{'titulo':limpo(str(f))[:150],'cat':'curiosidades','tipo':'tema '+nm.lower()},'angulo':str(f)[:500],'porque':f'Curiosidade de {nm}, com fonte na Wikipédia.','provas':[p]}
+            pv=[q for q in (p,wiki(str(x.get('wiki_en') or ''),'en') if isinstance(x,dict) else None) if q]
+            if pv and sustenta(str(f),pv):return {'tema':{'titulo':limpo(str(f))[:150],'cat':'curiosidades','tipo':'tema '+nm.lower()},'angulo':str(f)[:500],'porque':f'Curiosidade de {nm}, com fonte na Wikipédia.','provas':pv}
     for t in random.sample(ALTA[m][2],len(ALTA[m][2])):
         p=wiki(t)
         if p and not any(t.lower() in str(x).lower() for x in ja):return {'tema':{'titulo':f"O que quase ninguém sabe sobre {p['titulo']}"[:150],'cat':'curiosidades','tipo':'tema '+nm.lower()},'angulo':'o fato mais surpreendente do artigo','porque':f'Curiosidade de {nm}, com fonte na Wikipédia.','provas':[p]}
@@ -363,7 +371,7 @@ def confere(j,provas,obra=''):
     for i,f in enumerate(fs):
         t=limpo(str((f or {}).get('texto','')))
         if not t:er.append(f'fala {i+1}: sem texto');continue
-        if len(t.split())>19:er.append(f'fala {i+1}: tem {len(t.split())} palavras; máximo 18')
+        if len(t.split())>(19 if medida.segundos()>90 else 15):er.append(f'fala {i+1}: tem {len(t.split())} palavras; máximo {18 if medida.segundos()>90 else 14}')
         if re.search(r'[<>*_#]|https?:',t) or figuras.RE.search(t):er.append(f'fala {i+1}: tire símbolos, emojis e links do texto falado')
         for n in re.findall(r'\d+',re.sub(r'(?<=\d)[.](?=\d{3})','',t)):
             if n not in nu:er.append(f'fala {i+1}: o número {n} não está nas provas')
@@ -405,7 +413,7 @@ Tema: {b['tema']['titulo']}
 {dados([{'n':i+1,'fala':f['texto']} for i,f in enumerate(R['falas'])])}
 - "imagem" em inglês, 20 a 45 palavras: um assunto claro, ação no auge, emoção, objeto importante, lugar e luz. Surpreenda: escala exagerada, perigo, humor, contraste.
 - Tudo parece filmado com câmera de cinema, com gente de verdade. Nada de desenho, robô, mascote ou bicho falante.
-- Crie de 1 a 2 pessoas fictícias, de 25 anos ou mais, que conduzem a história e aparecem em várias cenas. "visual": idade aproximada, origem, tom de pele, cabelo, olhos, um traço marcante e a roupa. Rostos comuns e expressivos, que não lembrem ninguém famoso.
+- Crie de 1 a 2 pessoas fictícias, de 25 anos ou mais, que conduzem a história e aparecem em várias cenas. "visual": idade aproximada, origem, tom de pele, cabelo, olhos, um traço marcante (barba, óculos, sardas, penteado; nunca cicatriz, corte, sangue ou sujeira) e a roupa. Rostos comuns, com a pele limpa e expressivos, que não lembrem ninguém famoso.
 - Quando a fala é sobre pessoa real, mostre o contexto: lugar, objeto, mãos, silhueta de costas, multidão ou as pessoas fictícias reagindo.
 - Nunca mostre pessoa real, político, artista, atleta reconhecível, marca, logotipo, bandeira de clube, personagem conhecido, texto ou número escrito.
 {f'- É um react de {ob}. O elenco é uma turma de 3 amigos fictícios, adultos e bem diferentes entre si, na sala de casa à noite, assistindo a uma TV e reagindo de verdade: susto, riso, mão na boca, braços para cima. A TV nunca mostra a obra, só luz colorida. Mostre a turma em pelo menos metade das cenas.' if ob else ''}
@@ -451,8 +459,10 @@ Tema: {b['tema']['titulo']}
 {AVISO}
 {dados(num)}
 REGRAS DO TEXTO
-- {DF} falas, {DP} palavras no total{': abertura com promessa, blocos com uma surpresa em cada um, virada e fechamento' if medida.segundos()>100 else ''}. No máximo 18 palavras por fala. Português falado do Brasil, frases simples, ritmo rápido.
+- {DF} falas, {DP} palavras no total{': abertura com promessa, blocos com uma surpresa em cada um, virada e fechamento' if medida.segundos()>100 else ''}. No máximo {18 if medida.segundos()>90 else 14} palavras por fala. Português falado do Brasil, frases simples, ritmo rápido.
 - Fala 1: gancho forte em até 12 palavras, sem saudação. Conte algo que surpreende, verdadeiro e concreto.
+- O fato que dá nome ao tema é a razão do vídeo: conte logo na fala 1 ou 2, dizendo quem fez e por que surpreende. Se as provas não sustentam esse fato, escolha outro que elas sustentem e que seja tão forte quanto.
+- Fale como quem conta para um amigo. Nada de frase de enciclopédia, termo técnico ou nome estrangeiro traduzido ao pé da letra: mantenha o nome original e explique em poucas palavras.
 - Uma informação nova por fala. Perto dos 70% vem a virada. A última fala faz uma pergunta que emenda com a primeira. Não peça inscrição: o convite entra sozinho depois.
 - Todo fato vem das provas. Em cada fala com fato, "prova" é o número da prova e "trecho" é uma cópia exata de 4 a 15 palavras dela que sustenta a fala. Em fala só de opinião, pergunta ou ligação, use "prova":"opiniao".
 - Conte com as suas palavras: não copie frases das provas no "texto". O que ainda não é certo, trate como possibilidade. Atribua o que for declaração de alguém.
@@ -466,6 +476,7 @@ PÁGINA
 - 3 títulos fiéis ao vídeo, de 30 a 70 letras, que despertem curiosidade, com no máximo uma palavra em maiúsculas.
 - descricao: 2 ou 3 frases com as palavras que as pessoas buscam. hashtags: 5, as mais procuradas sobre este tema, em português, sem espaço nem acento. busca: 6 termos.
 - fixado: pergunta para o comentário fixado. respostas: 3 pares de comentário provável e resposta, só com fatos das provas.
+- Cena numero: ano vai em valor, com prefixo vazio e unidade "ano". Nunca escreva d.C. para ano depois de 1000.
 JSON: {{"falas":[{{"texto":"","assunto":0,"prova":0,"trecho":"","cena":{{"tipo":"impacto","emoji":"","placa":"","tom":0}}}}],"titulos":["","",""],"descricao":"","hashtags":["#"],"busca":[""],"fixado":"","respostas":[{{"cliente":"","resposta":""}}],"energia":"calma, normal ou alta"}}"""
     ped=base;bom=None
     for volta in range(5):
@@ -484,7 +495,7 @@ Aponte só problema real: fato sem apoio nas provas, exagero, número trocado, p
 JSON: {{"nota":0 a 10,"problemas":["fala 3: o que está errado e como corrigir"]}}. Se estiver tudo certo, lista vazia.""",.1);return agentes.nota(c),agentes.lista(c)
             def _ch():
                 c=ia(f"""Você é o editor-chefe mais exigente dos Shorts brasileiros. {dados({'falas':[t for t,_ in out],'titulos':ts})}
-Julgue gancho nos 2 primeiros segundos, clareza para quem não conhece o tema, ritmo, virada e final. Aponte no máximo 3 mudanças que fariam as pessoas ficarem até o fim, sem inventar fato. Se já está forte, lista vazia.
+Julgue gancho nos 2 primeiros segundos, clareza para quem não conhece o tema, ritmo, virada e final. O tema é "{b['tema']['titulo']}": reprove com nota até 6 se o fato mais forte do tema não aparece nas 2 primeiras falas, ou se o texto parece enciclopédia. Aponte no máximo 3 mudanças que fariam as pessoas ficarem até o fim, sem inventar fato. Se já está forte, lista vazia.
 JSON: {{"nota":0 a 10,"problemas":["fala 1: o que mudar e como"]}}""",.3);n=agentes.nota(c);return n,([] if (n or 0)>=8 or volta>=2 else agentes.lista(c)[:3])
             er=agentes.junto({'checa':_ck,'chefe':_ch,'guarda':lambda:agentes.guardiao(ia,dados,{'falas':[t for t,_ in out],'titulos':ts,'descricao':j['descricao']})})
             if not er:bom=(j,out,ts);break

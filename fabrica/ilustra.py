@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor,as_completed
 from PIL import Image
 import imagem,maquinas;from andamento import diz;from agentes import agente,nota
 DESENHO='High-end 3D animated feature film still, original character design, expressive faces, detailed textures, cinematic volumetric lighting, rich saturated colors, shallow depth of field, sharp focus'
-ESTILO='Photorealistic live-action cinematic film still, real human beings, natural skin texture with visible pores and fine hair, true-to-life proportions, catchlights in the eyes, shot on ARRI Alexa with 50mm anamorphic lens, motivated soft light, real fabrics, filmic color grading, shallow depth of field, ultra sharp focus, not a cartoon, not a 3D render, no plastic skin'
+ESTILO='Photorealistic live-action cinematic film still, real human beings, natural skin texture with visible pores and fine hair, true-to-life proportions, catchlights in the eyes, shot on ARRI Alexa with 50mm anamorphic lens, motivated soft light, real fabrics, filmic color grading, shallow depth of field, ultra sharp focus, clean unhurt face without scars, cuts, wounds, dirt or blood, not a cartoon, not a 3D render, no plastic skin'
 LIMPO='No text, no letters, no captions, no watermark, no logo, no split screen, no border.'
 PLANO={'close':'tight close-up of the face and shoulders','medio':'medium shot from the waist up','geral':'wide shot showing the full scene','detalhe':'dramatic macro close-up of the object','cima':'high angle shot from above','baixo':'low angle heroic shot'}
 def quadro(q,elenco,lugares,h):
