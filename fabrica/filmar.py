@@ -30,7 +30,7 @@ for nf,f in enumerate(R['falas']):
         cenas.append({'id':f['cena'],'ini':0 if not cenas else t-.06,'tremor':f.get('tremor',0)})
     falas.append({'ini':t,'fim':t+d,'palavras':pal,'texto':f['texto'],**({'quem':f['quem']} if f.get('quem') else {})});voz.append((t,a));t+=d+f.get('pausa',.14)
 dur=round(t+.15,2);cenas[-1]['fim']=dur
-D={'falas':falas,'cenas':cenas,'dur':dur,'cores':R['cores'],'destaque':R.get('destaque'),'legendaY':R.get('legendaY'),'corte':R.get('corte',False),'selo':R.get('selo',''),'semLegenda':R.get('semLegenda',[])}
+D={'falas':falas,'cenas':cenas,'dur':dur,'cores':R['cores'],'destaque':R.get('destaque'),'legendaY':R.get('legendaY'),'corte':R.get('corte',False),'selo':R.get('selo',''),'semLegenda':R.get('semLegenda',[]),'convite':R.get('convite')}
 VJ=P/'vivo/clipes.json';VI=json.loads(VJ.read_text()) if VJ.exists() and not ENS else {}
 for c in cenas:
     if c['id'] in VI:c['vivo']=VI[c['id']]['n'];R['palco'][c['id']]['vivo']=True

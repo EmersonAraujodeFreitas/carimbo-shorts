@@ -30,14 +30,15 @@ def usados():
     try:return _g().historico()
     except Exception:return []
 def salva(P,titulo,cat,tipo,falas,dados,js,pag,cor,porque,fatos=(),capa=None,efeitos=(),legy=1560,sem=(),bpm=112,emojis=''):
+    import convite;fala,placa,prox=convite.proximo(tipo,os.environ.get('UNIVERSO',''),usados()+[titulo]);falas.append({'cena':'fim','texto':fala,'dito':fala.replace(': ',', ')});pag['descricao']+='\n\n'+placa+'. Inscreva-se para não perder.'
     longo=medida.deitado();leve=medida.segundos()>100
     sem_=random.randrange(9973);nar={'narrador':{'tipo':'narrador','voz':random.choice(['Sadaltager','Charon','Puck']),'jeito':'como apresentador de programa de perguntas, animado, rápido e simpático'}}
     fig=figuras.figuras(emojis) if emojis else {}
     (P/'cenas.js').write_text((AQUI/'jogo.js').read_text()+f"\nliga({json.dumps({'cor':cor,**dados},ensure_ascii=False)},{json.dumps(fig,ensure_ascii=False)});\n{js}".replace('</','<\\/'))
     tons,mel=[([55,55,65.4,49],[4,6,4.76,6,4,7.13,6,4.76]),([49,58.27,65.4,58.27],[4,4.76,6,8,6,4.76,4,6]),([55,65.4,73.42,49],[4,6,8,6,7.13,6,4.76,4])][sem_%3]
-    (P/'roteiro.json').write_text(json.dumps({'titulo':titulo,'cat':cat,'jogo':True,'vozreserva':True,**({'larg':1920,'alt':1080} if longo else {}),**({'leve':True,'volume':.17 if medida.segundos()>240 else .24} if leve else {}),'velocidade':1.14,'elenco':nar,'bpm':bpm,'tons':tons,'melodia':mel,'semente':sem_,'cores':[cor[1],cor[2],cor[3]],'destaque':cor[2],'legendaY':legy,'semLegenda':list(sem),'capa':capa or 1.2,'falas':falas,'efeitos':list(efeitos)},ensure_ascii=False,indent=1))
+    (P/'roteiro.json').write_text(json.dumps({'titulo':titulo,'cat':cat,'jogo':True,'convite':{'t':placa,'x':(480 if tipo!='escolha' else 960) if longo else 540,'y':({'quiz':820,'escolha':890}.get(tipo,900)) if longo else {'quiz':1530,'escolha':1610}.get(tipo,1500)},'vozreserva':True,**({'larg':1920,'alt':1080} if longo else {}),**({'leve':True,'volume':.17 if medida.segundos()>240 else .24} if leve else {}),'velocidade':1.14,'elenco':nar,'bpm':bpm,'tons':tons,'melodia':mel,'semente':sem_,'cores':[cor[1],cor[2],cor[3]],'destaque':cor[2],'legendaY':legy,'semLegenda':list(sem),'capa':capa or 1.2,'falas':falas,'efeitos':list(efeitos)},ensure_ascii=False,indent=1))
     pag['titulos']=[t[:95] for t in pag['titulos']]
-    (P/'ficha.json').write_text(json.dumps({'tema':{'titulo':titulo,'cat':cat,'tipo':tipo},'porque':porque,'pagina':pag,'comercial':{'fixado':pag.pop('fixado'),'respostas':pag.pop('respostas',[]),'autorizacao':'Este vídeo é todo original. Não precisa de autorização.'},'espiao':{'fatos':list(fatos)[:8],'ja_fizeram':[],'brecha':porque,'cuidado':'Assista antes de programar.'}},ensure_ascii=False,indent=1))
+    (P/'ficha.json').write_text(json.dumps({'tema':{'titulo':titulo,'cat':cat,'tipo':tipo},'porque':porque,'proximo':prox,'pagina':pag,'comercial':{'fixado':pag.pop('fixado'),'respostas':pag.pop('respostas',[]),'autorizacao':'Este vídeo é todo original. Não precisa de autorização.'},'espiao':{'fatos':list(fatos)[:8],'ja_fizeram':[],'brecha':porque,'cuidado':'Assista antes de programar.'}},ensure_ascii=False,indent=1))
     (P/'jogo.json').write_text('1');print('  jogo:',titulo,len(falas),'falas')
 # ---------- quiz ----------
 def _opcoes(certa,erradas):
@@ -145,7 +146,7 @@ def quiz(P,modo,aj):
         ef+=[{'cena':c,'som':'tique','fala':1,'em':-3+k,'vol':.5 if not lg else .35} for k in range(3)]+[{'cena':c,'som':'acerto','fala':1,'em':-.02,'vol':.6 if not lg else .45}]
         if cap:q['texto']=f"Qual é a capital {pa.de(q['texto'])} {q['texto']}?" if medida.deitado() else 'Capital: '+q['texto']
         elif medida.deitado() and not q['texto']:q['texto']='De que país é esta bandeira?'
-    falas.append({'cena':'fim','texto':f'Fim! Quantas você acertou de {n}? Conta nos comentários, e se inscreva para o próximo desafio.' if lg else random.choice(['Quantas você acertou? Conta nos comentários.','Acertou quantas? Comenta e desafia um amigo.'])});ef.append({'cena':'fim','som':'tcham','em':.05,'vol':.4})
+    falas.append({'cena':'fim','texto':f'Fim! Quantas você acertou de {n}? Conta nos comentários.' if lg else random.choice(['Quantas você acertou? Conta nos comentários.','Acertou quantas? Comenta e desafia um amigo.'])});ef.append({'cena':'fim','som':'tcham','em':.05,'vol':.4})
     d5=qs[-1]['fato'];nq=sum('uiz' in str(t) or 'perguntas' in str(t) for t in usados())+1
     if lg:tit=[f'{n} PERGUNTAS de {ts} com 4 alternativas: quantas você acerta?',f'Quiz de {ts}: {n} perguntas e respostas',f'Você acerta metade? {n} perguntas de {ts.lower()}']
     else:

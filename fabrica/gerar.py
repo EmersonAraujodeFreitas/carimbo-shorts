@@ -399,7 +399,7 @@ def etiquetas(hs):
     return t[:5]+([] if medida.deitado() or medida.segundos()>180 else ['#shorts'])
 def direcao(P):
     """Com a Cloudflare ligada, troca as cenas prontas por imagens de IA dirigidas fala a fala."""
-    R=json.loads((P/'roteiro.json').read_text());b=json.loads((P/'assunto.json').read_text());ob=(b.get('react') or {}).get('obra','');vid=longo()
+    R=json.loads((P/'roteiro.json').read_text());b=json.loads((P/'assunto.json').read_text());ob=(b.get('react') or {}).get('obra','');vid=longo();cv=[R['falas'].pop()] if R['falas'][-1].get('conv') else []
     j=ia(f"""Você é diretor de fotografia de cinema. Crie uma cena filmada, realista e impactante para cada fala deste {'vídeo' if vid else 'Short'}, na mesma ordem.
 Tema: {b['tema']['titulo']}
 {dados([{'n':i+1,'fala':f['texto']} for i,f in enumerate(R['falas'])])}
@@ -424,6 +424,7 @@ JSON: {{"elenco":[{{"nome":"","visual":"em inglês, 25 a 45 palavras, muito espe
         if ob and 'cineminha'==v.get('tipo'):p['tag']=ob[:22]
         if f.get('bloco'):p['bloco']=f['bloco'];p.pop('placa',None)
         palco[id]=p;f['cena']=id;f.pop('tremor',None);out.append({'id':id,'imagem':limpo(str(q.get('imagem')))[:420],'mostra':f['texto'],'personagens':[x for x in q.get('personagens') or [] if x in el][:3],'plano':q.get('plano'),'quem':''})
+    R['falas']+=[{**c,'cena':out[-1]['id']} for c in cv]
     ant={c:f'i{i}' for i,c in enumerate(velho)};R['efeitos']=[{**e,'cena':ant.get(e['cena'],e['cena'])} for e in R.get('efeitos',[])];R['efeitos']=[e for e in R['efeitos'] if e['cena'] in palco];R['palco']=palco;R['corte']=True;R['elenco']={'narrador':{'tipo':'homem jovem','voz':'Puck'}}
     if medida.deitado():R['larg'],R['alt']=1920,1080
     [p.update(real=True) for p in palco.values()];f=json.loads((P/'ficha.json').read_text());f['realista']=True;(P/'ficha.json').write_text(json.dumps(f,ensure_ascii=False,indent=1));(P/'roteiro.json').write_text(json.dumps(R,ensure_ascii=False,indent=1));(P/'quadros.json').write_text(json.dumps({'sid':'','vert':not medida.deitado(),'elenco':el,'lugares':{},'quadros':out},ensure_ascii=False,indent=1))
@@ -452,7 +453,7 @@ Tema: {b['tema']['titulo']}
 REGRAS DO TEXTO
 - {DF} falas, {DP} palavras no total{': abertura com promessa, blocos com uma surpresa em cada um, virada e fechamento' if medida.segundos()>100 else ''}. No máximo 18 palavras por fala. Português falado do Brasil, frases simples, ritmo rápido.
 - Fala 1: gancho forte em até 12 palavras, sem saudação. Conte algo que surpreende, verdadeiro e concreto.
-- Uma informação nova por fala. Perto dos 70% vem a virada. A última fala faz uma pergunta que emenda com a primeira.
+- Uma informação nova por fala. Perto dos 70% vem a virada. A última fala faz uma pergunta que emenda com a primeira. Não peça inscrição: o convite entra sozinho depois.
 - Todo fato vem das provas. Em cada fala com fato, "prova" é o número da prova e "trecho" é uma cópia exata de 4 a 15 palavras dela que sustenta a fala. Em fala só de opinião, pergunta ou ligação, use "prova":"opiniao".
 - Conte com as suas palavras: não copie frases das provas no "texto". O que ainda não é certo, trate como possibilidade. Atribua o que for declaração de alguém.
 - Sem acusação, ofensa, conselho de saúde ou de dinheiro, sem tomar lado em política e sem promessa falsa.
@@ -493,9 +494,13 @@ JSON: {{"nota":0 a 10,"problemas":["fala 1: o que mudar e como"]}}""",.3);n=agen
     tons,mel=[([55,55,65.4,49],[4,6,4.76,6,4,7.13,6,4.76]),([49,58.27,65.4,58.27],[4,4.76,6,8,6,4.76,4,6]),([55,65.4,73.42,49],[4,6,8,6,7.13,6,4.76,4]),([51.91,51.91,61.74,69.3],[4,5.04,6,8,6,5.04,6,4])][sem%4]
     SOM={'impacto':'baque','cineminha':'baque','numero':'pop','comparar':'pop','chuva':'pop','caminho':'pop','tempo':'pop','destaque':'sino','jornal':'pop','conversa':'pop','selo':'baque','lupa':'sino','grafico':'pop','palco':'pop','robo':'pop','pergunta':'sino'}
     (P/'roteiro.json').write_text(json.dumps({'titulo':b['tema']['titulo'],'cat':b['tema']['cat'],'voz':'pm_alex','velocidade':1.15,'bpm':{'calma':94,'alta':118}.get(en,106),'tons':tons,'melodia':mel,'semente':sem,'cores':[['#ff5a3c','#ffd72e','#17b3a3'],['#7a49d1','#ffd72e','#ff5a8a'],['#17b3a3','#ff5a3c','#2f7fe0']][sem%3],'destaque':'#ffd72e','capa':1.3,'falas':[{'cena':f'c{i}','texto':t,**({'tremor':14} if c['tipo'] in('impacto','selo') else {})} for i,(t,c) in enumerate(out)],'efeitos':[{'cena':f'c{i}','som':SOM.get(c['tipo'],'pop'),'em':.35 if c['tipo']!='selo' else .9,'vol':.4} for i,(t,c) in enumerate(out) if i],'palco':{f'c{i}':c for i,(t,c) in enumerate(out)}},ensure_ascii=False,indent=1))
+    # o fim pede a inscrição e diz o que vem depois
+    import convite;R=json.loads((P/'roteiro.json').read_text());fala,placa,prox=convite.proximo(os.environ.get('TIPO','short'),os.environ.get('UNIVERSO','') if len(os.environ.get('AJUDA','').strip())<4 else '',historico()+[b['tema']['titulo']]);u=R['falas'][-1]
+    if 'inscrev' not in u['texto'].lower() or prox:R['falas'].append({'cena':u['cena'],'texto':fala,'dito':fala.replace(': ',', '),'conv':True})
+    R['convite']={'t':placa,'x':960 if medida.deitado() else 540,'y':140 if medida.deitado() else 330};(P/'roteiro.json').write_text(json.dumps(R,ensure_ascii=False,indent=1))
     if dia:
         R=json.loads((P/'roteiro.json').read_text());ant=0
-        for i,f in enumerate(R['falas']):
+        for i,f in enumerate(R['falas'][:len(j['falas'])]):
             k=int(j['falas'][i].get('assunto') or 0) if str(j['falas'][i].get('assunto') or 0).isdigit() else 0
             if 0<k<=len(dia):f['bloco']=[k,len(dia),dia[k-1],k!=ant]
             if 0<k!=ant:R['efeitos'].append({'cena':f['cena'],'som':'baque','em':.05,'vol':.7})
@@ -504,7 +509,7 @@ JSON: {{"nota":0 a 10,"problemas":["fala 1: o que mudar e como"]}}""",.3);n=agen
     tags=etiquetas(j['hashtags'])
     us=sorted({int(f['prova']) for f in j['falas'] if str(f.get('prova')).isdigit()});fon=[pv[i] for i in us] or pv
     fatos=[{'fato':cur(f['texto'],240),'fonte':cur(pv[int(f['prova'])]['fonte'],60),'url':pv[int(f['prova'])]['url']} for f in j['falas'] if str(f.get('prova')).isdigit()][:8]
-    ficha={'tema':b['tema'],'porque':b['porque'],'pagina':{'titulos':[cur(t,95) for t in ts[:3]],'descricao':cur(j['descricao'],900)+'\n\nFontes: '+', '.join(dict.fromkeys(cur(p['fonte'],50) for p in fon))+'.','hashtags':tags,'busca':[cur(q,40) for q in j['busca'][:8]]},'comercial':{'fixado':cur(j.get('fixado'),200),'respostas':[{'cliente':cur(r.get('cliente'),160),'resposta':cur(r.get('resposta'),200)} for r in (j.get('respostas') or [])[:3] if isinstance(r,dict)],'autorizacao':'Este vídeo é todo original. Não precisa de autorização.'},'espiao':{'fatos':fatos,'ja_fizeram':[],'brecha':cur(b['angulo'],300),'cuidado':'Confira as fontes antes de programar.'}}
+    ficha={'tema':b['tema'],'porque':b['porque'],'proximo':prox,'pagina':{'titulos':[cur(t,95) for t in ts[:3]],'descricao':cur(j['descricao'],900)+'\n\nFontes: '+', '.join(dict.fromkeys(cur(p['fonte'],50) for p in fon))+'.','hashtags':tags,'busca':[cur(q,40) for q in j['busca'][:8]]},'comercial':{'fixado':cur(j.get('fixado'),200),'respostas':[{'cliente':cur(r.get('cliente'),160),'resposta':cur(r.get('resposta'),200)} for r in (j.get('respostas') or [])[:3] if isinstance(r,dict)],'autorizacao':'Este vídeo é todo original. Não precisa de autorização.'},'espiao':{'fatos':fatos,'ja_fizeram':[],'brecha':cur(b['angulo'],300),'cuidado':'Confira as fontes antes de programar.'}}
     if re_:ficha['react']=re_
     (P/'ficha.json').write_text(json.dumps(ficha,ensure_ascii=False,indent=1));print('  pronto:',ts[0])
 if __name__=='__main__':

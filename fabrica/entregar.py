@@ -15,7 +15,7 @@ def entrega():
     tem=subprocess.run(['git','clone','-q','--depth','1','-b','videos',url,str(D)],capture_output=True).returncode==0
     base=g('rev-parse','HEAD',cwd=D) if tem else ''
     fila=json.loads((D/'fila.json').read_text()) if tem else []
-    fila=[{'id':id,'em':int(time.time()*1000),'dur':t['dur'],'formato':'video' if json.loads((P/'roteiro.json').read_text()).get('larg') else 'short','pedido':os.environ.get('PEDIDO',''),'video':id+'.mp4','capa':id+'.jpg',**f}]+[x for x in fila if x['id']!=id]
+    fila=[{'id':id,'em':int(time.time()*1000),'dur':t['dur'],'formato':'video' if json.loads((P/'roteiro.json').read_text()).get('larg') else 'short','pedido':os.environ.get('PEDIDO',''),'universo':os.environ.get('UNIVERSO',''),'video':id+'.mp4','capa':id+'.jpg',**f}]+[x for x in fila if x['id']!=id]
     shutil.copy(P/'video.mp4',D/(id+'.mp4'));shutil.copy(P/'capa.jpg',D/(id+'.jpg'))
     fila=[x for x in fila if (D/x['video']).exists()][:30];soma=0;fica=[]
     for x in fila:
