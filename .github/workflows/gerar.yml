@@ -116,6 +116,10 @@ jobs:
         run: python3 fabrica/cena_viva.py /tmp/short
       - name: Gravando e animando
         run: python3 fabrica/filmar.py /tmp/short
+      - name: Fazendo a miniatura
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python3 fabrica/miniatura.py uma /tmp/short
       - name: Entregando no site
         run: python3 fabrica/entregar.py /tmp/short botao
       - name: Guardando o trabalho
