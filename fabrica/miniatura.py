@@ -133,7 +133,7 @@ def lote(D,ids=()):
     al=[a for a in al if (a[0] in ids if ids else a[0] not in M)][:60];print(len(al),'miniaturas para criar');novas=[]
     def faz(a):
         i,t,tp,u,d,nm=a;sem=random.randrange(1,9999);pl=plano(re.sub(r'#\S+','',t).strip(),tp,u,d,nm,ia,sem);print('·',t[:60],'->',pl['linhas'] or pl['dupla'],flush=True);return pl,fotografa(pl,d,sem,ia,B,novas),d,sem
-    with ThreadPoolExecutor(3) as ex:it=list(ex.map(faz,al))
+    with ThreadPoolExecutor(8) as ex:it=list(ex.map(faz,al))
     for a,j,x in zip(al,desenha(it) if it else [],it):
         em=int(time.time()*1000);n=f'{a[0]}-{em}.jpg';v=M.get(a[0]);v and (D/v['arq']).unlink(missing_ok=True);(D/n).write_bytes(j);M[a[0]]={'arq':n,'em':em,'f':'video' if a[4] else 'short','foto':bool(x[1][0])}
     for k,im in novas:
