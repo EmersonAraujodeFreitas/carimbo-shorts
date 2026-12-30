@@ -7,6 +7,9 @@ on:
       ids:
         description: Códigos separados por vírgula, para refazer. Vazio cria só as que faltam
         required: false
+      textos:
+        description: 'Textos fixos em JSON, como {"codigo":["LINHA 1","LINHA 2"]}'
+        required: false
 permissions:
   contents: write
   actions: write
@@ -15,6 +18,7 @@ env:
   PYTHONUNBUFFERED: '1'
   PEDIDO: lote-miniaturas
   MINI_ESPERA: 'sim'
+  TEXTOS: ${{ inputs.textos }}
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
   CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
