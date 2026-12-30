@@ -3,7 +3,7 @@
   python3 fabrica/miniatura.py uma PASTA        cria PASTA/mini.jpg para o vídeo que acabou de ser gravado
   python3 fabrica/miniatura.py lote SAIDA [IDS]  cria as que faltam para o canal e a fila (IDS separados por vírgula refaz só esses)
 A foto é criada por IA. Se a cota grátis acabar, reaproveita uma foto do mesmo tema já guardada na branch "minis"."""
-import os,sys,json,re,io,time,base64,random,unicodedata,urllib.request
+import os,sys,json,re,io,time,base64,random,subprocess,unicodedata,urllib.request
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
@@ -66,7 +66,7 @@ def fotografa(pl,d,sem,ia,banco,novas):
             try:im=Image.open(io.BytesIO(baixa('minis/'+random.Random(sem).choice(banco[k])))).convert('RGB');print('  foto reaproveitada de',k)
             except Exception as e:print('  banco:',type(e).__name__)
         if not im and imagem.maquinas.pode() and os.environ.get('MINI_ESPERA')=='sim':
-            try:im=Image.open(io.BytesIO(imagem.maquinas.cria(p,[],w,h,sem+i))).convert('RGB')
+            try:im=Image.open(io.BytesIO(imagem.maquinas.cria(p,[],w,h,sem+i))).convert('RGB');k and not k.startswith('livre') and novas.append((k,im))
             except Exception as e:print('  máquina:',str(e)[:90])
         r.append(im)
     return r
@@ -133,15 +133,19 @@ def lote(D,ids=()):
     al=[a for a in al if (a[0] in ids if ids else a[0] not in M)][:60];print(len(al),'miniaturas para criar');novas=[]
     def faz(a):
         i,t,tp,u,d,nm=a;sem=random.randrange(1,9999);pl=plano(re.sub(r'#\S+','',t).strip(),tp,u,d,nm,ia,sem);print('·',t[:60],'->',pl['linhas'] or pl['dupla'],flush=True);return pl,fotografa(pl,d,sem,ia,B,novas),d,sem
-    with ThreadPoolExecutor(8) as ex:it=list(ex.map(faz,al))
-    for a,j,x in zip(al,desenha(it) if it else [],it):
-        em=int(time.time()*1000);n=f'{a[0]}-{em}.jpg';v=M.get(a[0]);v and (D/v['arq']).unlink(missing_ok=True);(D/n).write_bytes(j);M[a[0]]={'arq':n,'em':em,'f':'video' if a[4] else 'short','foto':bool(x[1][0])}
-    for k,im in novas:
-        n=f'foto-{k}-{random.randrange(10**6)}.jpg';(D/n).write_bytes(imagem.jpg(im,1344,86));B.setdefault(k,[]).append(n)
-        for v in B[k][:-3]:(D/v).unlink(missing_ok=True)
-        B[k]=B[k][-3:]
-    for i in sorted(M,key=lambda i:-M[i]['em'])[150:]:(D/M[i]['arq']).unlink(missing_ok=True);del M[i]
-    (D/'index.json').write_text(json.dumps(ix,ensure_ascii=False,indent=1))
+    # de 8 em 8, guardando a cada volta: se a máquina parar no meio, o que já ficou pronto não se perde
+    for k0 in range(0,len(al),8):
+        parte=al[k0:k0+8];novas.clear()
+        with ThreadPoolExecutor(8) as ex:it=list(ex.map(faz,parte))
+        for a,j,x in zip(parte,desenha(it),it):
+            em=int(time.time()*1000);n=f'{a[0]}-{em}.jpg';v=M.get(a[0]);v and (D/v['arq']).unlink(missing_ok=True);(D/n).write_bytes(j);M[a[0]]={'arq':n,'em':em,'f':'video' if a[4] else 'short','foto':bool(x[1][0])}
+        for k,im in novas:
+            n=f'foto-{k}-{random.randrange(10**6)}.jpg';(D/n).write_bytes(imagem.jpg(im,1344,86));B.setdefault(k,[]).append(n)
+            for v in B[k][:-3]:(D/v).unlink(missing_ok=True)
+            B[k]=B[k][-3:]
+        for i in sorted(M,key=lambda i:-M[i]['em'])[150:]:(D/M[i]['arq']).unlink(missing_ok=True);del M[i]
+        (D/'index.json').write_text(json.dumps(ix,ensure_ascii=False,indent=1))
+        if os.environ.get('GUARDA'):subprocess.run(['bash','-c',os.environ['GUARDA']],cwd=D,check=True)
 if __name__=='__main__':
     if sys.argv[1]=='uma':uma(sys.argv[2])
     else:lote(sys.argv[2],[x for x in (sys.argv[3] if len(sys.argv)>3 else '').split(',') if x])
