@@ -73,6 +73,7 @@ const META=()=>{const[a,b]=Dados.metas(),i=Real.insc(),alvo=i>=a[0]?b:a,vs=Real.
 function tendencia(){const c=Real.curva(7);if(c.length<3)return'';const g=c.at(-1)[1]-c[0][1];return` Nos últimos 7 dias entraram ${pl(g,'view','views')}.`}
 // Cada regra: o que a pessoa diz, e a resposta tirada dos números lidos do canal.
 const RG=[
+[/\b(piloto|automatic\w+|sozinho)\b/,()=>({t:Piloto.ligado()?`O piloto está ligado. ${Piloto.estado()?.msg||''}`:'O piloto está desligado. Ligado, ele produz com o que está em alta quando a agenda acaba.',b:[B('Abrir Ajustes',()=>ir('ajustes'))]})],
 [/\b(impuls\w+|divulg\w+|bombar|viralizar|mais views|crescer)\b/,()=>{const v=Impulso.ordem()[0];return v?{t:`Eu começaria por "${v.t}". São ações grátis: divulgar, pergunta no topo, título, outras redes e playlists.`,b:[B('Impulsionar grátis',()=>Impulso.abre(v.id))]}:{t:'Publique o primeiro vídeo para impulsionar.'}}],
 [/\b(comentarios?|responder)\b/,()=>({t:'Abro os comentários com uma resposta sugerida para cada um. Você confere e envia.',b:[B('Ver comentários',Coment.abre)]})],
 [/\bminiaturas?\b|\bcapas?\b/,()=>({t:Mini.faltam().length?`${pl(Mini.faltam().length,'vídeo no ar está sem','vídeos no ar estão sem')} miniatura própria.`:'Todos os vídeos no ar já têm miniatura própria.',b:[B('Abrir miniaturas',()=>Mini.abre())]})],

@@ -1,0 +1,52 @@
+name: Piloto automático
+run-name: Piloto automático ${{ inputs.acao }}
+on:
+  workflow_dispatch:
+    inputs:
+      acao:
+        description: ligar, desligar, conferir ou testar (só lê, não envia nada)
+        required: false
+        default: conferir
+      pordia:
+        description: Vídeos por leva, de 1 a 3
+        required: false
+        default: '2'
+  schedule:
+    - cron: '4,34 * * * *'
+permissions:
+  contents: write
+  actions: write
+# um de cada vez, para nunca publicar o mesmo vídeo duas vezes
+concurrency: piloto
+jobs:
+  pilotar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Lendo o estado
+        id: e
+        env:
+          ACAO: ${{ inputs.acao }}
+        run: |
+          mkdir -p /tmp/p
+          curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/piloto/piloto.json?t=$(date +%s)" -o /tmp/p/piloto.json || echo '{}' > /tmp/p/piloto.json
+          # desligado e sem ordem nova: não gasta máquina à toa
+          if [ "$ACAO" = ligar ] || [ "$ACAO" = desligar ] || [ "$ACAO" = testar ] || grep -q '"ligado": true' /tmp/p/piloto.json; then echo vai=1 >> "$GITHUB_OUTPUT"; fi
+      - if: steps.e.outputs.vai
+        uses: actions/checkout@v4
+      - if: steps.e.outputs.vai
+        name: Pilotando
+        env:
+          ACAO: ${{ inputs.acao }}
+          PORDIA: ${{ inputs.pordia }}
+          TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          # o estado mais novo, direto do ramo, sem cópia guardada
+          git fetch -q --depth 1 origin piloto && git show FETCH_HEAD:piloto.json > /tmp/p/piloto.json || true
+          node fabrica/piloto.mjs /tmp/p
+          cd /tmp/p; git init -q -b piloto; git add piloto.json
+          git -c user.name=piloto -c user.email=piloto@users.noreply.github.com commit -qm "Estado do piloto"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" piloto
