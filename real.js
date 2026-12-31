@@ -102,13 +102,13 @@ const FL={'':'Todos',noar:'No ar',prog:'Programados',pronto:'Prontos',atencao:'P
 function tela(){const e=$('vids');if(!e)return;const it=itens(),q=k=>it.filter(i=>passa(i,k)),vs=vids(),g24=vs.reduce((s,v)=>s+v.g24,0),lk=vs.reduce((s,v)=>s+v.l,0),cm=vs.reduce((s,v)=>s+v.c,0),pr=q('prog').sort((a,b)=>a.em-b.em)[0],no=q('noar'),tv=total();
  if(!it.length)return e.replaceChildren(barraTopo(),h('div',{className:'vazio'},icone('videos'),h('p',{},'Seus vídeos aparecem aqui assim que ficarem prontos.'),h('button',{className:'go',on:{click:()=>ir('criar')}},'Criar o primeiro')));
  const xs=q(fil),L=k=>xs.filter(i=>k(i.e)),sec=(n,a,f,x)=>a.length?h('section',{className:'gr'},h('div',{className:'gt'},h('h2',{},n,h('span',{},String(a.length))),x),f(a)):null;
- if(Arrasta.ativo())return;e.replaceChildren(Cinema.cartaz()||'',Passo.cartao()||'',barraTopo(),Lote.linha(),h('div',{className:'kps k6'},kp('No ar',String(no.length),`${no.filter(i=>i.f=='short').length} Shorts e ${no.filter(i=>i.f=='video').length} vídeos`),kp('Programados',String(q('prog').length),pr?`próximo em ${quando(pr.c.pub.quando)}`:'nenhum na agenda'),kp('Prontos',String(q('pronto').length),'esperando horário'),kp('Atenção',String(q('atencao').length),'com algo a resolver',q('atencao').length?'k2':'')),
+ if(Arrasta.ativo())return;e.replaceChildren(barraTopo(),Passo.cartao()||'',Lote.linha(),Quadros.videos(it),
  Dados.semana(),
  h('div',{className:'chp fil',role:'group','aria-label':'Mostrar'},Object.entries(FL).map(([k,n])=>h('button',{type:'button','aria-pressed':String(fil==k),on:{click:()=>{fil=k;tela()}}},`${n} (${q(k).length})`))),
- sec('Fora do ar',L(e=>['sumiu','privado','link','conferir'].includes(e)),a=>h('div',{className:'lns'},a.map(linha))),
- sec('No ar',L(e=>e=='noar'),a=>modoV?h('div',{className:'vitr'},a.map(poster)):h('div',{className:'lns'},a.map(linha)),h('div',{className:'chp fino',role:'group','aria-label':'Modo'},[[1,'Vitrine'],[0,'Lista']].map(([k,n])=>h('button',{type:'button','aria-pressed':String(!!modoV==!!k),on:{click:()=>{modoV=k;ls.s('carimbo:vitrine',k);tela()}}},n)))),
- sec('Programados',L(e=>e=='prog').sort((a,b)=>Date.parse(a.c.pub.quando)-Date.parse(b.c.pub.quando)),a=>h('div',{className:'grade'},a.map(cartV))),
- sec('Prontos para programar',L(e=>e=='pronto'),a=>h('div',{className:'grade'},a.map(cartV)),!soLer?h('button',{type:'button',className:'go',on:{click:programaTodos}},'Programar nos picos'):null),
+ sec('Precisam de você',L(e=>['sumiu','privado','link','conferir'].includes(e)),a=>h('div',{className:'lps'},a.map(Quadros.video))),
+ sec('Prontos para programar',L(e=>e=='pronto'),a=>h('div',{className:'lps'},a.map(Quadros.video)),!soLer?h('button',{type:'button',className:'go',on:{click:programaTodos}},'Programar nos picos'):null),
+ sec('Programados',L(e=>e=='prog').sort((a,b)=>Date.parse(a.c.pub.quando)-Date.parse(b.c.pub.quando)),a=>h('div',{className:'lps'},a.map(Quadros.video))),
+ sec('No ar',L(e=>e=='noar'),a=>h('div',{className:'lps'},a.map(Quadros.video))),
  xs.length?'':h('p',{className:'mut'},'Nada neste filtro.'));fresco()}
 return{kp,capaDe,corT,tipoN,EST,filtra(k){fil=k;if(vista=='videos')tela();else ir('videos');setTimeout(()=>document.querySelector('.fil')?.scrollIntoView({behavior:'smooth'}),400)},promessas,vids,itens,diag,geral,picos,horasDe,agenda,fresco,tela,total,insc,formatos,curva,painelD,relogio,rank,tabF,analytics,barraTopo,liga,nuvem,novo,completo,ficha,tdur,ha,med,ultima,horasV:()=>AN?(AN.tipos?.video?.min||0)/60:null}})();
 const _g=()=>geral;

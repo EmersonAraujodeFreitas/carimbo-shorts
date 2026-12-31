@@ -83,4 +83,4 @@ const macro=()=>{const g=h('div',{className:'lps'}),p=()=>g.replaceChildren(calo
 const geral=()=>[h('div',{className:'lps'},medidor(),radar(),projecao(),dias28(),rio(),rosca(),desempenho(),corrida(),mes(),relogio('short',1),curta1(),minuto())];
 const abre=id=>{sel=id;nivel('micro');scrollTo({top:0,behavior:'smooth'})};
 const micro=()=>{const vs=vids();if(!vs.length)return[h('p',{className:'mut'},'Aparece com o primeiro vídeo no ar.')];if(!vs.some(v=>v.id==sel))sel=[...vs].sort((a,b)=>b.g24-a.g24||b.v-a.v)[0].id;const v=vs.find(x=>x.id==sel);return[fita(),h('h2',{className:'mct'},limpo(v.t),h('small',{},`${v.f=='video'?'Vídeo':'Short'} de ${Real.tdur(v.dur)}, no ar desde ${quando(v.em)}`)),h('div',{className:'lps'},pulso(v),veloc(v),aneis(v),funil(v),contraM(v),posicao(v),marcos(v),titulo(v))]};
-return{Ic,barra,macro,geral,micro,nivel:()=>nv,abre(id){sel=id;nv='micro';ls.s('carimbo:nivel',nv);ir('numeros')},vida}})();
+return{kit:{G,Lista,S,T,quadro,linha,dica,dd,ramp,vazio,HH,lt,limpo,corta,mil,n1,med,lim,cr,suave},medidor,radar,Ic,barra,macro,geral,micro,nivel:()=>nv,abre(id){sel=id;nv='micro';ls.s('carimbo:nivel',nv);ir('numeros')},vida}})();
