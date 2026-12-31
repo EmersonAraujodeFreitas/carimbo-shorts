@@ -31,6 +31,12 @@ on:
       retoma:
         description: Número do trabalho que parou, para continuar dele
         required: false
+      corrige:
+        description: Código do vídeo pronto que vai ter as falas corrigidas
+        required: false
+      falas:
+        description: Falas corrigidas, em lista JSON
+        required: false
       ajuda:
         description: Quem é o streamer e o que ele assiste (opcional)
         required: false
@@ -92,6 +98,12 @@ jobs:
           path: /tmp/short
           run-id: ${{ inputs.retoma }}
           github-token: ${{ github.token }}
+      - name: Corrigindo as falas
+        if: inputs.corrige != ''
+        env:
+          CORRIGE: ${{ inputs.corrige }}
+          FALAS: ${{ inputs.falas }}
+        run: python3 fabrica/corrige.py /tmp/short
       - name: Vendo onde parou
         id: volta
         run: echo "et=$(cat /tmp/short/etapa.txt 2>/dev/null || echo ${{ inputs.retoma != '' && '4' || '0' }})" >> "$GITHUB_OUTPUT"
@@ -113,13 +125,14 @@ jobs:
         run: python3 fabrica/agentes.py /tmp/short && echo 4 > /tmp/short/etapa.txt
       - name: Filmando com os atores
         id: atores
+        if: inputs.corrige == ''
         run: python3 fabrica/cena_viva.py /tmp/short
       - name: Gravando e animando
         run: python3 fabrica/filmar.py /tmp/short
       - name: Fazendo a miniatura
         continue-on-error: true
         timeout-minutes: 8
-        run: python3 fabrica/miniatura.py uma /tmp/short
+        run: test -f /tmp/short/mini.jpg || python3 fabrica/miniatura.py uma /tmp/short
       - name: Entregando no site
         run: python3 fabrica/entregar.py /tmp/short botao
       - name: Guardando o trabalho
