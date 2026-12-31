@@ -1,0 +1,30 @@
+name: Teste dos temas
+on:
+  push:
+    branches: [teste-temas]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      PYTHONUNBUFFERED: '1'
+      CORRIGE: teste-video
+      FALAS: '["Um dentista inventou a máquina de algodão-doce em 1897!","Você compraria doce do seu dentista? Conte aqui."]'
+      MINIMO: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          mkdir -p /tmp/s; pip install -q pillow kokoro-onnx soundfile playwright numpy gradio_client babel; playwright install --with-deps chromium >/dev/null; which ffmpeg || sudo apt-get install -yqq ffmpeg
+          npm i --silent --prefix ~/.cache/figuras @iconify-json/fluent-emoji-flat@1 flag-icons@7
+          export OBRAS="file://$PWD/obras/"
+          (python3 fabrica/corrige.py /tmp/short && python3 fabrica/filmar.py /tmp/short) 2>&1 | tee /tmp/s/log.txt
+          cp /tmp/short/video.mp4 /tmp/short/roteiro.json /tmp/s/ || true; ls -la /tmp/short >> /tmp/s/log.txt
+      - if: always()
+        run: |
+          cd /tmp/s; git init -qb s; git add -A; git -c user.name=t -c user.email=t@t commit -qm t
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/teste-saida-temas
