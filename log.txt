@@ -1,0 +1,26 @@
+  andamento: CalledProcessError
+sem miniatura guardada: URLError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+[0;93m2026-12-31 00:10:07.700787725 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+  andamento: CalledProcessError
+7.5s de vídeo em 22s []
+total 5896
+drwxr-xr-x  2 runner runner    4096 Dec 31 00:10 .
+drwxrwxrwt 15 root   root      4096 Dec 31 00:10 ..
+-rw-r--r--  1 runner runner  270065 Dec 31 00:10 capa.jpg
+-rw-r--r--  1 runner runner       1 Dec 31 00:10 etapa.txt
+-rw-r--r--  1 runner runner     243 Dec 31 00:10 ficha.json
+-rw-r--r--  1 runner runner  101226 Dec 31 00:10 i0.jpg
+-rw-r--r--  1 runner runner   66656 Dec 31 00:10 i1.jpg
+-rw-r--r--  1 runner runner  340231 Dec 31 00:10 palco.html
+-rw-r--r--  1 runner runner     941 Dec 31 00:10 roteiro.json
+-rw-r--r--  1 runner runner  360044 Dec 31 00:10 som.wav
+-rw-r--r--  1 runner runner  316844 Dec 31 00:10 t.wav
+-rw-r--r--  1 runner runner    1527 Dec 31 00:10 tempo.json
+-rw-r--r--  1 runner runner  357107 Dec 31 00:10 trailer.mp4
+-rw-r--r--  1 runner runner 3152398 Dec 31 00:10 video.mp4
+-rw-r--r--  1 runner runner  360044 Dec 31 00:10 voz.wav
+-rw-r--r--  1 runner runner  668162 Dec 31 00:10 vozes.npz

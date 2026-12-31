@@ -1,0 +1,71 @@
+{
+ "titulo": "Teste",
+ "cat": "mundo",
+ "voz": "pm_alex",
+ "velocidade": 1.15,
+ "cores": [
+  "#ff5a3c",
+  "#ffd72e",
+  "#17b3a3"
+ ],
+ "destaque": "#ffd72e",
+ "corte": true,
+ "semente": 3,
+ "capa": 1.3,
+ "bpm": 106,
+ "tons": [
+  55,
+  55,
+  65.4,
+  49
+ ],
+ "melodia": [
+  4,
+  6,
+  4.76,
+  6,
+  4,
+  7.13,
+  6,
+  4.76
+ ],
+ "efeitos": [],
+ "elenco": {
+  "narrador": {
+   "tipo": "homem jovem",
+   "voz": "Puck"
+  }
+ },
+ "vozreserva": true,
+ "falas": [
+  {
+   "cena": "i0",
+   "texto": "Um dentista inventou a máquina de algodão-doce em 1897!"
+  },
+  {
+   "cena": "i1",
+   "texto": "Você compraria doce do seu dentista? Conte aqui."
+  }
+ ],
+ "palco": {
+  "i0": {
+   "tipo": "foto",
+   "img": "i0",
+   "mov": "entra",
+   "efeito": "",
+   "real": true,
+   "num": {
+    "valor": 1897,
+    "prefixo": "Ano",
+    "unidade": "d.C."
+   }
+  },
+  "i1": {
+   "tipo": "foto",
+   "img": "i1",
+   "mov": "entra",
+   "efeito": "",
+   "real": true
+  }
+ }
+}
