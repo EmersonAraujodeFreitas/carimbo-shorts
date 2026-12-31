@@ -17,6 +17,8 @@ TEMAS={'gerais':('Conhecimentos gerais','🧠',['natureza e animais','geografia 
 'brasil':('Brasil','🥁',['estados e capitais','rios e natureza','bichos brasileiros','comidas regionais','história','festas e folclore','cidades e monumentos'])}
 TEMAS['atual']=('Atualidades','📰',['notícias da semana'])
 NOMES={'bandeiras':'Bandeiras','capitais':'Capitais','emojis':'Emojis',**{k:v[0] for k,v in TEMAS.items()}}
+import moldes
+NOMES.update(moldes.NOMES)
 CORES=[['#2a0f6b','#7a1fa2','#ffd72e','#29e0c4'],['#062b6f','#0a78c9','#ffd72e','#ff5a8a'],['#5b0b3a','#c2255c','#ffe066','#4dd4ff'],['#04423c','#0b8a6f','#ffd72e','#ff7a45'],['#3b1206','#c2410c','#ffe066','#5fe0ff']]
 ORD=['primeiro','segundo','terceiro','quarto','quinto','sexto','sétimo','oitavo','nono','décimo']
 def _g():
@@ -125,6 +127,7 @@ def _ia(modo,aj,n=5,curto=True):
     for q in sorted(bom,key=lambda q:q['dif'])[:n] if n<=5 else sorted(bom[:n],key=lambda q:q['dif']):o,c=_opcoes(q['op'][q['certa']],[x for i,x in enumerate(q['op']) if i!=q['certa']]);r.append({'emojis':figuras.RE.findall(q['emojis'])[:4 if modo=='emojis' else 1],'texto':q['pergunta'],'op':o,'certa':c,'dif':q['dif'],'res':q['curta'] if curto else q['op'][q['certa']]+'!','fato':q['pergunta']+' '+q['curta']})
     return r,(tit if aj and tit else NOMES[modo])
 def quiz(P,modo,aj):
+    if moldes.eh(modo):return moldes.monta(P,modo)
     if modo not in NOMES:modo=random.choice(['bandeiras','capitais'])
     s=medida.segundos();pais=modo in('bandeiras','capitais');lg=s>75;n=100 if s>=720 else min(100,round((s-12)/(6.9 if modo=='bandeiras' else 8.1))) if lg else max(3,round((s-6)/(6.3 if pais else 8.2)));diz(5,'assunto',[f'montando o quiz: {NOMES[modo]}, {n} perguntas'],ja=True);ts=NOMES[modo]
     if modo=='atual':n=min(n,18)
@@ -249,5 +252,5 @@ def monta(P):
     {'quiz':quiz,'escolha':escolha,'corrida':corrida}[t](P,m,aj);R=json.loads((P/'roteiro.json').read_text());F=json.loads((P/'ficha.json').read_text())
     agentes.agente('pauta','ok',F['tema']['titulo']);agentes.agente('roteiro','ok',R['falas'][0]['texto'])
     if t=='corrida':agentes.agente('checa','ok','cada frase saiu direto dos dados do Banco Mundial')
-    elif t=='quiz' and m in('','bandeiras','capitais'):agentes.agente('checa','ok','respostas saíram da lista conferida de países')
+    elif t=='quiz' and (moldes.eh(m) or m in('','bandeiras','capitais')):agentes.agente('checa','ok','respostas saíram de lista fixa, nada inventado na hora')
     diz(26,None,['escolhido: '+F['tema']['titulo'],F['porque']]+[f['texto'] for f in R['falas'][:6]],ja=True,titulo=F['tema']['titulo'],falas=[['',f['texto']] for f in R['falas']])

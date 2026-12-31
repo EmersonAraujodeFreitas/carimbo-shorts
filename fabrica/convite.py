@@ -2,7 +2,7 @@
 import os,random
 def proximo(t,uni='',ja=()):
     'Devolve (fala, o que aparece na tela, promessa).'
-    import jogo;ja=' | '.join(map(str,list(ja)[:12])).lower();u=uni.replace('tema-','')
+    import jogo;ja=' | '.join(map(str,list(ja)[:12])).lower();u=uni.replace('tema-','').split('-')[0]
     def sorteia(xs):
         ys=[x for x in xs if x[1].lower() not in ja] or xs;return random.choice(ys)
     if t=='quiz':

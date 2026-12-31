@@ -10,7 +10,7 @@ const nz = t => String(t).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, 
 const NOME = { novela: 'novelinha', react: 'react', dia: 'assuntos do dia', short: 'Short de curiosidade', video: 'vídeo longo', quiz: 'quiz', corrida: 'corrida de dados', escolha: 'isso ou aquilo' };
 // Short: até 3 minutos e em pé (ou quadrado). O resto é vídeo.
 export const formatoDe = (dur, p) => dur > 180 || (+p?.embedWidth > +p?.embedHeight) ? 'video' : 'short';
-export const tipoDe = (t, dur) => /\bcap(\.|itulo|ítulo)?\s*\d/i.test(t) ? 'novela' : /react|reag/i.test(t) ? 'react' : /assuntos (de|do)|resumo do dia/i.test(t) ? 'dia' : /quiz|perguntas|teste rápido/i.test(t) ? 'quiz' : dur > 180 ? 'video' : 'short';
+export const tipoDe = (t, dur) => /\bcap(\.|itulo|ítulo)?\s*\d/i.test(t) ? 'novela' : /react|reag/i.test(t) ? 'react' : /assuntos (de|do)|resumo do dia/i.test(t) ? 'dia' : /quiz|perguntas|teste (rápido|de)|adivinhe|complete a palavra|diga .+ com a letra|de a a z|ache o diferente|quantos (quadrados|você)/i.test(t) ? 'quiz' : dur > 180 ? 'video' : 'short';
 // Views nas primeiras 24 horas: é a comparação justa entre vídeo novo e vídeo velho.
 export function primeiroDia(v) {
   const r = (v.r || []).filter(x => x[0] - v.em <= 26 * H), u = r.at(-1);

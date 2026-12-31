@@ -24,6 +24,8 @@ def plano(tit,tipo,uni,d,nome='',ia=None,sem=1):
     """Devolve {linhas,selo,fotos:[(chave,pedido)],emoji,bandeiras}. Só promete o que o título já diz."""
     s=lim(tit);ps=pessoa(sem);uni=(uni or '').replace('tema-','');cena=lambda k,o:(k+('-l' if d else '-p'),f'{FOTO}Close-up from the chest up of {ps}. Beside and behind: {o}. {enquadra(d)}')
     if not tipo:tipo='escolha' if re.search(r'isso ou aquilo|\bou\b.*\?',s) else 'quiz' if re.search(r'pergunta|quiz|teste rapido|acerta|bandeiras',s) else 'corrida' if re.search(r'^(as|os) (paises|maiores|campeoes)',s) else 'livre'
+    if tipo=='quiz' and jogo.moldes.eh(uni):
+        n=re.search(r'\b(\d{1,3})\b',tit);return{'molde':{**jogo.moldes.capa(jogo.moldes.base(uni)),'n':int(n[1]) if n else 0},'linhas':[jogo.NOMES[jogo.moldes.base(uni)],''],'selo':'','fotos':[],'emoji':'','bandeiras':[]}
     if tipo in('quiz',):
         todo=lim(tit+' '+nome);u=uni if uni in jogo.NOMES else next((k for k,n in jogo.NOMES.items() if lim(n) in todo),'gerais');n=re.search(r'\b(\d{1,3})\b(?! segundos)(?=.*(?:pergunta|bandeira|capita|emoji|\?|acerta|segundos))',re.sub(r'(?i)quiz \d+|com 4 alternativas|em \d+ segundos','',tit)) ;n=n and n[1];nm=jogo.NOMES[u].upper();g=re.search(r'em (\d+) segundos',s)
         if u in('bandeiras','capitais','emojis'):l=['ACERTA',f'{n} {nm}?'] if n else [nm,'VOCÊ ACERTA?']
@@ -76,6 +78,20 @@ def baixa(c,t=30):
 # ---------- arte ----------
 JS=r"""
 const F='"Archivo Black"',im=u=>new Promise(r=>{if(!u)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+async function molde(o){await document.fonts.load('90px '+F);const L=o.d,W=L?1920:1080,H=L?1080:1920,c=document.getElementById('c');c.width=W;c.height=H;const x=c.getContext('2d'),[A,B,Y,Z]=o.cor,G={};for(const k in o.figs)G[k]=await im(o.figs[k]);const cy=L?640:1010;
+ let g=x.createRadialGradient(W/2,cy,40,W/2,cy,H*.8);g.addColorStop(0,B);g.addColorStop(1,A);x.fillStyle=g;x.fillRect(0,0,W,H);x.save();x.translate(W/2,cy);x.fillStyle='#ffffff1c';for(let i=0;i<16;i++){x.rotate(Math.PI/8);x.beginPath();x.moveTo(0,0);x.lineTo(-150,-2200);x.lineTo(150,-2200);x.fill()}x.restore();
+ const cx=(a,b,w,h,r,cor)=>{x.fillStyle=cor;x.beginPath();x.roundRect(a,b,w,h,r);x.fill()},T=(t,a,b,s,cor,bo=0,lg=9999)=>{do{x.font=`400 ${s}px ${F}`;s-=3}while(x.measureText(t).width>lg&&s>30);x.textAlign='center';x.textBaseline='middle';if(bo){x.lineJoin='round';x.lineWidth=bo;x.strokeStyle='#0a0a12';x.strokeText(t,a,b)}x.fillStyle=cor;x.fillText(t,a,b)},E=(e,a,b,s,r=0)=>{if(!G[e])return;x.save();x.translate(a,b);x.rotate(r);x.shadowColor='#0009';x.shadowBlur=40;x.shadowOffsetY=18;x.drawImage(G[e],-s/2,-s/2,s,s);x.restore()};
+ const ty=L?0:210,th=L?250:300;x.fillStyle='#0006';x.fillRect(0,ty+14,W,th);x.fillStyle=Y;x.fillRect(0,ty,W,th);T(o.faixa,W/2,ty+th/2+8,L?190:170,'#14102e',0,W-90);
+ const tiles=(pal,ve,cy,larg,mx)=>{const ps=[];let p=[];[...pal].forEach((c,i)=>{if(c==' '){ps.push(p);p=[]}else p.push([c,i])});ps.push(p);const mn=Math.max(...ps.map(p=>p.length)),s=Math.min(mx,larg/mn*.9,ps.length>1?mx*.72:mx);ps.forEach((p,l)=>p.forEach(([c,i],k)=>{const a=W/2+(k-(p.length-1)/2)*s*1.1,b=cy+(l-(ps.length-1)/2)*s*1.3;if(!/\p{L}/u.test(c))return T(c,a,b,s*.8,'#fff',s*.1);cx(a-s/2+10,b-s*.57+16,s,s*1.14,s*.16,'#0008');cx(a-s/2,b-s*.57,s,s*1.14,s*.16,ve.includes(i)?'#fff':'#ffffffe0');T(ve.includes(i)?c:'?',a,b+s*.05,s*(ve.includes(i)?.8:.62),ve.includes(i)?B:'#14102e2e')}))};
+ if(o.tp=='caixas'){if(L){tiles(o.pal,o.ve,o.img?760:690,1780,300);if(o.img){const s=250;x.save();x.translate(W/2,440);x.rotate(-.06);cx(-s*.7,-s*.48,s*1.4,s*.96,26,'#fff');cx(-s*.65,-s*.43,s*1.3,s*.86,18,Z);x.restore();T('?',W/2,452,220,'#fff',34)}}else{const s=430;x.save();x.translate(W/2,860);x.rotate(-.06);cx(-s*.6,-s*.45,s*1.2,s*.9,44,'#fff');cx(-s*.55,-s*.4,s*1.1,s*.8,34,Z);x.restore();T('?',W/2,870,340,'#fff',44);tiles(o.pal,o.ve,1300,1000,240)}}
+ else if(o.tp=='letra'){const s=L?640:760,a=L?W*.36:W/2;x.save();x.translate(a,cy+(L?20:0));x.rotate(-.05);cx(-s/2+18,-s/2+26,s,s,70,'#0008');cx(-s/2,-s/2,s,s,70,'#fff');cx(-s/2+26,-s/2+26,s-52,s-52,50,B);T(o.letra,0,s*.05,s*.8,Y,s*.07);x.restore();E(o.em,L?W*.74:W/2,L?cy:1590,L?480:330,.1)}
+ else if(o.tp=='az'){const s=L?560:600;if(L){T('A',420,680,s,'#fff',60);T('Z',1500,680,s,'#fff',60);E(o.em,960,620,360,-.08);T('ATÉ',960,900,130,Y,30)}else{T('A',300,850,s,'#fff',60);T('Z',780,1450,s,'#fff',60);E(o.em,800,850,360,.1);T('ATÉ',300,1450,150,Y,30)}}
+ else if(o.tp=='soma'){const s=L?560:470,d=L?520:0,v=L?0:330;[-1,1].forEach((k,i)=>E(o.es[i],W/2+k*d,cy+20+k*v,s,k*.07));cx(W/2-110,cy-16,220,72,18,'#fff');cx(W/2-36,cy-90,72,220,18,'#fff')}
+ else if(o.tp=='grade'){const C=L?o.c:5,R=L?o.l:7,w=L?1720:980,h=L?700:1240,s=Math.min(w/C,h/R),py=L?cy+15:cy+130,p=(R>>1)*C+C-2;cx(W/2-s*C/2-26,py-s*R/2-20,s*C+52,s*R+40,44,'#fff');for(let k=0;k<C*R;k++)E(k==p?o.b:o.a,W/2+(k%C-(C-1)/2)*s,py+((k/C|0)-(R-1)/2)*s,s*.82)}
+ else if(o.tp=='op'){const w=L?860:960,h=L?290:220;o.op.forEach((t,k)=>{const a=L?W/2+(k%2?1:-1)*470:W/2,b=L?470+(k>>1)*340:720+k*280;cx(a-w/2+10,b-h/2+16,w,h,50,'#0008');cx(a-w/2,b-h/2,w,h,50,'#fff');x.fillStyle=Y;x.beginPath();x.arc(a-w/2+(L?120:105),b,L?88:78,0,7);x.fill();T('ABCD'[k],a-w/2+(L?120:105),b+6,L?110:96,'#14102e');T(t,a+(L?100:85),b+6,L?100:92,'#14102e',0,w-(L?270:240))})}
+ else{const w=L?1080:960,h=L?740:1080,py=L?cy+15:cy+90;cx(W/2-w/2+14,py-h/2+20,w,h,50,'#0008');cx(W/2-w/2,py-h/2,w,h,50,'#fff');x.strokeStyle='#14102e';x.lineWidth=16;x.lineJoin='round';x.beginPath();if(o.tp=='quad'){const s=Math.min((w-130)/o.c,(h-110)/o.l),a=W/2-s*o.c/2,b=py-s*o.l/2;for(let k=0;k<=o.c;k++){x.moveTo(a+k*s,b);x.lineTo(a+k*s,b+s*o.l)}for(let k=0;k<=o.l;k++){x.moveTo(a,b+k*s);x.lineTo(a+s*o.c,b+k*s)}x.stroke()}else if(o.tp=='tri'){const a=W/2,b=py-h/2+70,z=py+h/2-70,l=w/2-90;for(let k=0;k<=o.b;k++){x.moveTo(a,b);x.lineTo(a-l+2*l*k/o.b,z)}x.moveTo(a-l,z);x.lineTo(a+l,z);x.stroke()}else{const C=L?8:6,R=L?6:8;[[o.sa,o.a],[o.sb,o.b]].forEach(([q,e])=>q.forEach(k=>E(e,W/2+(k%C-(C-1)/2)*w/C*.95,py+((k/C|0)-(R-1)/2)*h/R*.95,Math.min(w/C,h/R)*.85,(k%5-2)*.15)))}T('?',L?W-190:W-170,L?cy-60:py-h/2+40,L?460:380,'#ff2d2d',60)}
+ if(o.n>4){const t=o.n+' DESAFIOS',s=L?66:84;x.save();x.translate(L?W-330:W/2,L?H-74:H-190);x.rotate(-.03);x.font=`400 ${s}px ${F}`;const w=x.measureText(t).width+60;cx(-w/2,-s*.72,w,s*1.44,20,'#ff2d2d');T(t,0,6,s,'#fff');x.restore()}
+ x.strokeStyle='#fff';x.lineWidth=L?14:18;x.strokeRect(7,7,W-14,H-14);return c.toDataURL('image/jpeg',.92).split(',')[1]}
 async function arte(o){await document.fonts.load('90px '+F);const L=o.d,W=L?1920:1080,H=L?1080:1920,c=document.getElementById('c');c.width=W;c.height=H;const x=c.getContext('2d'),fs=await Promise.all(o.fotos.map(im)),cb=(i,a,b,w,h)=>{const k=Math.max(w/i.width,h/i.height),p=w/k,q=h/k;x.drawImage(i,(i.width-p)/2,(i.height-q)/2,p,q,a,b,w,h)};
  const raio=(cx,cy,a,b)=>{const g=x.createRadialGradient(cx,cy,60,cx,cy,H);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,W,H);x.save();x.translate(cx,cy);x.fillStyle='#ffffff16';for(let i=0;i<14;i++){x.rotate(Math.PI/7);x.beginPath();x.moveTo(0,0);x.lineTo(-170,-2200);x.lineTo(170,-2200);x.fill()}x.restore()};
  const cabe=(t,larg,mx)=>{let s=mx;do{x.font=`400 ${s}px ${F}`;s-=3}while(x.measureText(t).width>larg&&s>40);return s+3};
@@ -104,6 +120,8 @@ def desenha(itens):
     with sync_playwright() as p:
         n=p.chromium.launch();g=n.new_page();g.set_content(f"<style>@font-face{{font-family:'Archivo Black';src:url(data:font/woff2;base64,{fo})}}</style><canvas id=c></canvas><script>{JS}</script>")
         for pl,fs,d,sem in itens:
+            if pl.get('molde'):
+                o=pl['molde'];sv=figuras.figuras(json.dumps(o,ensure_ascii=False));r.append(base64.b64decode(g.evaluate('o=>molde(o)',{**o,'d':bool(d),'pal':o.get('pal',''),'cor':jogo.CORES[sem%len(jogo.CORES)],'figs':{k:'data:image/svg+xml;base64,'+base64.b64encode(v.encode()).decode() for k,v in sv.items()}})));continue
             sv=figuras.figuras(pl['emoji']) if pl['emoji'] else {};e=next(iter(sv.values()),'');r.append(base64.b64decode(g.evaluate('o=>arte(o)',{'d':bool(d),'fotos':[u(f) for f in fs],'linhas':pl['linhas'],'dupla':pl.get('dupla'),'selo':pl['selo'],'cor':jogo.CORES[sem%len(jogo.CORES)][:3],'emoji':e and 'data:image/svg+xml;base64,'+base64.b64encode(e.encode()).decode(),'bandeiras':[paises.bandeira(b) for b in pl['bandeiras']]})))
         n.close()
     return r
@@ -116,8 +134,8 @@ def indice():
     except Exception:return {'minis':{},'banco':{}}
 def uma(P):
     P=Path(P);f=json.loads((P/'ficha.json').read_text());R=json.loads((P/'roteiro.json').read_text());d=bool(R.get('larg'));sem=random.randrange(1,9999);ia=_ia();tp=os.environ.get('TIPO','');ts=f['pagina']['titulos'];t=next((x for x in ts if re.search(r'\d',x)),ts[0]) if tp=='quiz' else ts[0]
-    pl=plano(t,tp if tp in('quiz','corrida','escolha') else 'livre',os.environ.get('UNIVERSO',''),d,f['tema']['titulo'],ia,sem);fs=fotografa(pl,d,sem,ia,indice().get('banco',{}),[])
-    if not fs[0] and not pl.get('dupla'):
+    pl=plano(t,tp if tp in('quiz','corrida','escolha') else 'livre',os.environ.get('UNIVERSO',''),d,f['tema']['titulo'],ia,sem);f.get('molde') and pl.get('molde') and pl.update(molde=f['molde']);fs=fotografa(pl,d,sem,ia,indice().get('banco',{}),[])
+    if fs and not fs[0] and not pl.get('dupla'):
         a=next((a for a in sorted(P.glob('i*.jpg')) if 'fundo' not in a.name),None)
         if a:fs=[Image.open(a).convert('RGB')]
     (P/'mini.jpg').write_bytes(desenha([(pl,fs,d,sem)])[0]);print('  miniatura:',' / '.join(pl['linhas'] or pl['dupla']))
@@ -139,7 +157,7 @@ def lote(D,ids=()):
         parte=al[k0:k0+8];novas.clear()
         with ThreadPoolExecutor(8) as ex:it=list(ex.map(faz,parte))
         for a,j,x in zip(parte,desenha(it),it):
-            em=int(time.time()*1000);n=f'{a[0]}-{em}.jpg';v=M.get(a[0]);v and (D/v['arq']).unlink(missing_ok=True);(D/n).write_bytes(j);M[a[0]]={'arq':n,'em':em,'f':'video' if a[4] else 'short','foto':bool(x[1][0])}
+            em=int(time.time()*1000);n=f'{a[0]}-{em}.jpg';v=M.get(a[0]);v and (D/v['arq']).unlink(missing_ok=True);(D/n).write_bytes(j);M[a[0]]={'arq':n,'em':em,'f':'video' if a[4] else 'short','foto':not x[1] or bool(x[1][0])}
         for k,im in novas:
             n=f'foto-{k}-{random.randrange(10**6)}.jpg';(D/n).write_bytes(imagem.jpg(im,1344,86));B.setdefault(k,[]).append(n)
             for v in B[k][:-3]:(D/v).unlink(missing_ok=True)

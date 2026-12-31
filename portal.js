@@ -8,7 +8,8 @@ let cv=null;function liga(c){cv=c}
 let atual='';
 function tema(k,extra){const p=$('portal');p.style.setProperty('--a',COR[k]?.[0]||COR.short[0]);p.style.setProperty('--b',COR[k]?.[1]||COR.short[1]);document.documentElement.style.setProperty('--tom',COR[k]?.[0]||COR.short[0]);document.documentElement.style.setProperty('--tom2',COR[k]?.[1]||COR.short[1]);const e=$('emblema'),ch=k+(extra?.titulo||'');if(ch!=atual){atual=ch;const n=extra?[extra.titulo,extra.texto]:NOME[k]||NOME.short;e.replaceChildren(extra?.capa?h('span',{className:'retrato',style:`background-image:url("${extra.capa}")`}):emblema(k,'grandao'),h('div',{},h('b',{},n[0]),h('p',{},n[1])));}}
 // celular com a demonstração do formato escolhido
-let dem='';function demo(k,capa){const c=$('cel');if(!c)return;const chave=k+(capa||'');if(chave==dem)return;dem=chave;const p=$('portal');p.classList.toggle('deit',k=='video'||k=='cem');p.style.setProperty('--capa',capa?`url("${capa}")`:k=='dia'?'none':`url("demo/${k}.jpg")`);
+let dem='';function demo(k,capa,mol){const c=$('cel');if(!c)return;const chave=k+(capa||'')+(mol||'');if(chave==dem)return;dem=chave;const p=$('portal');p.classList.toggle('deit',k=='video'||k=='cem'||!!mol);p.style.setProperty('--capa',mol?'none':capa?`url("${capa}")`:k=='dia'?'none':`url("demo/${k}.jpg")`);
+ if(mol){c.replaceChildren(Moldes.desenho(mol));return}
  if(capa){c.replaceChildren(h('img',{src:capa,alt:''}));return}
  if(k=='dia'){const ts=(Dados.crus().RA?.temas||[]).slice(0,4);if(!ts.length)dem='';c.replaceChildren(h('div',{className:'jornal'},h('b',{},'Hoje'),h('ol',{},ts.map((t,i)=>h('li',{style:`--i:${i}`},h('span',{},CATN[t.cat]||'Geral'),t.titulo.length>58?t.titulo.slice(0,56).replace(/\s+\S*$/,'')+'…':t.titulo)))));return}
  const v=h('video',{src:`demo/${k}.mp4`,poster:`demo/${k}.jpg`,muted:true,loop:true,playsInline:true,preload:'metadata'});v.muted=true;v.setAttribute('aria-label','Exemplo de '+(NOME[k]?.[0]||k));c.replaceChildren(v);toca()}
