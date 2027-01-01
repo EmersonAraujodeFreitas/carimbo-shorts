@@ -28,10 +28,12 @@ def plano(tit,tipo,uni,d,nome='',ia=None,sem=1):
         n=re.search(r'\b(\d{1,3})\b',tit);return{'molde':{**jogo.moldes.capa(jogo.moldes.base(uni)),'n':int(n[1]) if n else 0},'linhas':[jogo.NOMES[jogo.moldes.base(uni)],''],'selo':'','fotos':[],'emoji':'','bandeiras':[]}
     if tipo in('quiz',):
         todo=lim(tit+' '+nome);u=uni if uni in jogo.NOMES else next((k for k,n in jogo.NOMES.items() if lim(n) in todo),'gerais');n=re.search(r'\b(\d{1,3})\b(?! segundos)(?=.*(?:pergunta|bandeira|capita|emoji|\?|acerta|segundos))',re.sub(r'(?i)quiz \d+|com 4 alternativas|em \d+ segundos','',tit)) ;n=n and n[1];nm=jogo.NOMES[u].upper();g=re.search(r'em (\d+) segundos',s)
-        if u in('bandeiras','capitais','emojis'):l=['ACERTA',f'{n} {nm}?'] if n else [nm,'VOCÊ ACERTA?']
+        va=u[10:] if u in jogo.bd.VAR else ''
+        if va:l={'zoom':['SÓ UM PEDAÇO','QUE PAÍS É?'],'iguais':['QUASE IGUAIS','VOCÊ ACERTA?'],'pb':['SEM AS CORES','QUE PAÍS É?'],'europa':['BANDEIRAS','DA EUROPA'],'asia':['BANDEIRAS','DA ÁSIA'],'africa':['BANDEIRAS','DA ÁFRICA'],'americas':['BANDEIRAS','DAS AMÉRICAS']}[va]
+        elif u in('bandeiras','capitais','emojis'):l=['ACERTA',f'{n} {nm}?'] if n else [nm,'VOCÊ ACERTA?']
         elif u=='gerais':l=[f'{n} PERGUNTAS','VOCÊ ACERTA?'] if n else ['SÓ PERGUNTAS','VOCÊ ACERTA?']
         else:l=[f'QUIZ: {nm}',f'ACERTA AS {n}?' if n else 'VOCÊ ACERTA?']
-        return{'linhas':l,'selo':f'{g[1]} SEGUNDOS' if g else f'{n} PERGUNTAS' if n and u not in('bandeiras','capitais','gerais') else '4 ALTERNATIVAS','fotos':[cena('quiz-'+u,TEMA.get(u,TEMA['gerais']))],'emoji':'🤔' if u in('bandeiras','capitais') else (jogo.TEMAS.get(u) or('','🤔'))[1],'bandeiras':random.Random(sem).sample(['jp','ca','za','mx','kr','no','gr','tr','ar','se','in','jm','ke','np','pt'],3) if u=='bandeiras' else []}
+        return{'linhas':l,'selo':f'{g[1]} SEGUNDOS' if g else f'{n} PERGUNTAS' if n and u not in('bandeiras','capitais','gerais') else '4 ALTERNATIVAS','fotos':[cena('quiz-'+u.split('-')[0],TEMA.get(u.split('-')[0],TEMA['gerais']))],'emoji':'🤔' if va or u in('bandeiras','capitais') else (jogo.TEMAS.get(u) or('','🤔'))[1],'bandeiras':random.Random(sem).sample(['ro','md','it'] if va=='iguais' else jogo.bd.CONT[va].split()[:14] if va in jogo.bd.CONT else ['jp','ca','za','mx','kr','no','gr','tr','ar','se','in','jm','ke','np','pt'],3) if va or u=='bandeiras' else []}
     if tipo=='escolha':
         m=re.search(r'(?:isso ou aquilo\s*\d*\s*:\s*)?(.+?) ou (.+?)(?:\?|$)',nome or tit,re.I);a,b=(re.sub(r'(?i)^isso ou aquilo\s*\d*\s*:\s*','',m[1]).strip(),m[2].strip()) if m else('Isso','aquilo');en=[a,b]
         if ia:
