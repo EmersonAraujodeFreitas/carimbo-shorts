@@ -1,0 +1,32 @@
+name: Termômetro do hype
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [fabrica/hype.py, .github/workflows/hype.yml]
+  schedule:
+    - cron: '48 * * * *'
+permissions:
+  contents: write
+concurrency: hype
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Medindo o que está explodindo
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TOKEN: ${{ github.token }}
+        run: |
+          pip install -q numpy pillow
+          mkdir -p /tmp/h
+          git fetch -q --depth 1 origin hype && git show FETCH_HEAD:hype.json > /tmp/h/hype.json || echo '{}' > /tmp/h/hype.json
+          python fabrica/hype.py /tmp/h
+          cd /tmp/h; git init -q -b hype; git add hype.json
+          git -c user.name=hype -c user.email=hype@users.noreply.github.com commit -qm "Temperatura de agora"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" hype

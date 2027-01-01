@@ -183,12 +183,25 @@ Só use o que os dados mostram ou o que é fato conhecido. Deixe vazio o que nã
     tr,nt,_=coleta();ks=pal(r['obra']);ev+=[p for p in(pagina(n) for n in [n for n in nt if ks and len(ks&pal(n['titulo']))>=max(1,len(ks)*.6)][:2]) if p]
     return {'tema':{'titulo':f"Reagindo a {r['obra']}"[:150],'cat':'tv','tipo':'react próprio, sem trecho de terceiros','credito':f"Comentário sobre o react de {r['streamer']} ({link}). Nenhum trecho do vídeo foi usado."},'angulo':f"O canal comenta o react de {r['streamer']} a {r['obra']}, com opinião própria e curiosidades da obra",'porque':f"Pedido pelo link do react de {r['streamer']}.",'provas':ev,'react':r}
 # ---------- assunto pedido pelo dono ----------
+def hype():
+    'Assuntos medidos pelo termômetro nas últimas 6 horas e liberados pela revisão.'
+    repo=os.environ.get('GITHUB_REPOSITORY','EmersonAraujodeFreitas/carimbo-shorts')
+    try:h=json.loads(tenta(baixa,f'https://raw.githubusercontent.com/{repo}/hype/hype.json?t={int(time.time()//300)}') or '{}')
+    except Exception:return []
+    return [t for t in h.get('temas',[]) if t.get('ok')] if time.time()*1000-h.get('em',0)<216e5 else []
+def do_hype(t):
+    'Acha no termômetro o assunto pedido, com as matérias que o fizeram subir.'
+    n=limpo(t).lower();return next((x for x in hype() if x['nome'].lower()==n or x['assunto'].lower()==n),None)
 def acha_pedido(t):
+    hp=do_hype(t) if os.environ.get('UNIVERSO')=='hype' else None
+    if hp:diz(8,None,[f"termômetro: {hp['nome']}, nota {hp['nota']}"],ja=True)
     j=ia(f"""O dono de um canal brasileiro pediu um vídeo sobre: {dados(t)}
+{'Este assunto está explodindo hoje. O título e o ângulo são sobre o que acabou de acontecer, nas manchetes: '+dados([x['t'] for x in hp['noticias']]) if hp else ''}
 JSON: {{"titulo":"tema em até 90 letras","cat":"uma de {'|'.join(CATS)}","angulo":"o ponto mais surpreendente e verdadeiro sobre isso, com uma virada","wiki":["3 termos de busca na Wikipédia, do mais específico ao mais geral"],"wiki_en":"título do artigo principal na Wikipédia em inglês"}}""",.5)
-    _,nt,_=coleta();ks=pal(t);j=j if isinstance(j,dict) else {};nb=noticias(str(j.get('titulo') or t),30)[:4]+noticias(t[:80],30)[:3];ev=[p for p in map(pagina,nb) if p][:3]+[w for w in (wiki(str(q)) for q in (j.get('wiki') or [t])[:3]) if w]+[w for w in [wiki(str(j.get('wiki_en') or ''),'en')] if w]+[p for p in(pagina(n) for n in [n for n in nt if ks and len(ks&pal(n['titulo']))>=max(1,len(ks)*.5)][:3]) if p];ev=list({p['url']:p for p in ev}.values())
+    _,nt,_=coleta();ks=pal(t);j=j if isinstance(j,dict) else {};nb=noticias(str(j.get('titulo') or t),30)[:4]+noticias(t[:80],30)[:3];ev=[p for p in map(pagina,[{'url':x['u'],'titulo':x['t'],'fonte':x['f']} for x in hp['noticias']] if hp else []) if p][:3]+[p for p in map(pagina,nb) if p][:3]+[w for w in (wiki(str(q)) for q in (j.get('wiki') or [t])[:3]) if w]+[w for w in [wiki(str(j.get('wiki_en') or ''),'en')] if w]+[p for p in(pagina(n) for n in [n for n in nt if ks and len(ks&pal(n['titulo']))>=max(1,len(ks)*.5)][:3]) if p];ev=list({p['url']:p for p in ev}.values())
     if not ev:raise Erro('Não achei fonte confiável sobre este tema. Escreva de outro jeito.')
-    return {'tema':{'titulo':limpo(str(j.get('titulo') or t))[:150],'cat':j['cat'] if j.get('cat') in CATS else 'geral','tipo':'tema pedido'},'angulo':str(j.get('angulo',''))[:500],'porque':'Tema pedido por você.','provas':ev}
+    if os.environ.get('UNIVERSO')=='hype' and len(ev)<2:raise Erro('Este assunto ainda tem só uma fonte. Espere mais veículos noticiarem ou escolha outro.')
+    return {'tema':{'titulo':limpo(str(j.get('titulo') or t))[:150],'cat':j['cat'] if j.get('cat') in CATS else 'geral','tipo':'tema pedido'},'angulo':str(j.get('angulo',''))[:500],'porque':f"Em alta agora: nota {hp['nota']} de 100, em {len(hp['fontes'])} veículos." if hp else 'Tema pedido por você.','provas':ev}
 # ---------- assunto em alta dentro de um tema ----------
 G1='https://g1.globo.com/rss/g1/'
 # termos de busca no noticiário, veículos do tema e assuntos de reserva

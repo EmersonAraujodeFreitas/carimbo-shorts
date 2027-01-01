@@ -66,21 +66,28 @@ def _paises(modo,n):
         op,c=_opcoes(p[k],[x[k] for x in er]);r.append({'img':pa.bandeira(p['iso']),'texto':'' if modo=='bandeiras' else p['nome'],'op':op,'certa':c,'dif':max(1,p['dif']),'res':p[k]+'!','fato':f"A bandeira é {pa.de(p['nome'])} {p['nome']}." if modo=='bandeiras' else f"A capital {pa.de(p['nome'])} {p['nome']} é {p['cap']}."})
     return r
 _at=None
-def base_atual():
-    'Trechos de matérias desta semana, lidas de verdade.'
+def base_atual(aj=''):
+    'Trechos de matérias lidas de verdade: do assunto pedido ou de tudo que está em alta agora.'
     global _at
     if _at is None:
         from concurrent.futures import ThreadPoolExecutor
         g=_g();ns=[]
+        if aj:
+            hp=g.do_hype(aj);ns=[{'url':x['u'],'titulo':x['t'],'fonte':x['f']} for x in (hp or {}).get('noticias',[])]+g.noticias(aj[:80],10)[:10]
+            with ThreadPoolExecutor(6) as ex:ps=[p for p in ex.map(g.pagina,ns) if p][:9]
+            ps+=[w for w in [g.wiki(aj)] if w]
+            if len(ps)<2:raise g.Erro('Ainda há poucas fontes sobre este assunto. Escolha outro do termômetro ou gere um Short.')
+            _at=g.AVISO+'\n'+g.dados([{'fonte':p['fonte'],'titulo':p['titulo'],'texto':p['texto'][:2600]} for p in ps]);g.diz(9,None,[f'{len(ps)} fontes lidas sobre {aj[:60]}'],ja=True);return _at
+        for t in g.hype()[:8]:ns+=[{'url':x['u'],'titulo':x['t'],'fonte':x['f']} for x in t['noticias'][:2]]
         for m in ('espaco','ciencia','animais','cinema','esportes','brasil','historia'):
             ns+=g.quente(m)[0][:4]
-        with ThreadPoolExecutor(6) as ex:ps=[p for p in ex.map(g.pagina,ns) if p][:18]
+        with ThreadPoolExecutor(6) as ex:ps=[p for p in ex.map(g.pagina,ns) if p][:24]
         if len(ps)<4:raise g.Erro('O noticiário não respondeu agora. Tente de novo em alguns minutos ou escolha outro tema.')
         _at=g.AVISO+'\n'+g.dados([{'fonte':p['fonte'],'titulo':p['titulo'],'texto':p['texto'][:900]} for p in ps]);g.diz(9,None,[f'{len(ps)} matérias desta semana lidas para o quiz'],ja=True)
     return _at
 def _lote(modo,sub,aj,n,evita):
     """Uma leva de perguntas. Só passa a que dois robôs acertam sem ver o gabarito."""
-    g=_g();nm=NOMES[modo];ctx=base_atual() if modo=='atual' else '';ped='perguntas sobre as notícias desta semana. Use só fatos escritos nas matérias abaixo; cada resposta precisa estar no texto. Nada de morte, crime, tragédia, política eleitoral ou vida íntima. "emojis": 1 emoji do assunto' if ctx else 'adivinhas com emojis. Cada pergunta tem "emojis": 3 ou 4 emojis comuns que representam a resposta. Misture ditados populares brasileiros, filmes muito famosos, comidas e expressões. "pergunta" é curta, ex.: Que filme é esse?' if modo=='emojis' else f'perguntas de {nm.lower()}{f", só sobre: {sub}" if sub else ""}. Cada resposta é única, estável e fácil de conferir. Nada que mude com o tempo, recorde disputado, política, religião, conselho de saúde ou pessoa viva. "emojis": 1 emoji do assunto, que não entregue a resposta'
+    g=_g();nm=NOMES[modo];ctx=base_atual(aj) if modo=='atual' else '';ped='perguntas sobre '+(aj or 'as notícias desta semana')+'. Use só fatos escritos nas matérias abaixo; cada resposta precisa estar no texto. Nada de morte, crime, tragédia, política eleitoral ou vida íntima. "emojis": 1 emoji do assunto' if ctx else 'adivinhas com emojis. Cada pergunta tem "emojis": 3 ou 4 emojis comuns que representam a resposta. Misture ditados populares brasileiros, filmes muito famosos, comidas e expressões. "pergunta" é curta, ex.: Que filme é esse?' if modo=='emojis' else f'perguntas de {nm.lower()}{f", só sobre: {sub}" if sub else ""}. Cada resposta é única, estável e fácil de conferir. Nada que mude com o tempo, recorde disputado, política, religião, conselho de saúde ou pessoa viva. "emojis": 1 emoji do assunto, que não entregue a resposta'
     j=dic(g.ia(f"""Crie um quiz brasileiro com {n} {ped}.
 {ctx}
 {('O dono do canal pediu este assunto: '+aj) if aj else ''}
@@ -129,7 +136,7 @@ def _ia(modo,aj,n=5,curto=True):
                 else:soma(ok)
             diz(8+v*4,None,[f'{min(n,len(bom))} de {n} perguntas aprovadas na prova cega'],ja=True)
     agentes.agente('checa','ok' if len(bom)>=min(n,5) else 'volta',f'{len(bom)} perguntas passaram na prova cega')
-    if len(bom)<max(3,round(n*(.8 if n<=12 else .5))):raise erro if isinstance(erro,_g().Erro) else _g().Erro('As perguntas não passaram na conferência. Toque em Gerar de novo ou escolha Bandeiras ou Capitais.')
+    if len(bom)<max(3,round(n*(.8 if n<=12 and not(modo=='atual' and aj) else .5))):raise erro if isinstance(erro,_g().Erro) else _g().Erro('As perguntas não passaram na conferência. Toque em Gerar de novo ou escolha Bandeiras ou Capitais.')
     r=[]
     for q in sorted(bom,key=lambda q:q['dif'])[:n] if n<=5 else sorted(bom[:n],key=lambda q:q['dif']):o,c=_opcoes(q['op'][q['certa']],[x for i,x in enumerate(q['op']) if i!=q['certa']]);r.append({'emojis':figuras.RE.findall(q['emojis'])[:4 if modo=='emojis' else 1],'texto':q['pergunta'],'op':o,'certa':c,'dif':q['dif'],'res':q['curta'] if curto else q['op'][q['certa']]+'!','fato':q['pergunta']+' '+q['curta']})
     return r,(tit if aj and tit else NOMES[modo])
