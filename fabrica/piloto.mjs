@@ -4,16 +4,21 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { explica } from './publicar.mjs';
 const H = 36e5, CANAL = 'UCnNKqYRZ_k6Iuz2D4wBgW0w', CAT = { geral: '24', fofoca: '24', politica: '25', futebol: '17', humor: '23', curiosidades: '27', games: '20', musica: '10', tv: '24', noticias: '25', familia: '22' };
-// A estratégia do canal em 7 vídeos: o que está mais falado, o tema que mais rende (bandeiras, sempre com um desafio diferente), modelos em alta e 1 vídeo longo para somar horas.
+// A estratégia do canal em 7 vídeos: 4 seguem o que estiver em alta na hora, qualquer que seja o assunto; os outros são o tema que mais rende (bandeiras, sempre com um desafio diferente), modelos em alta e 1 vídeo longo para somar horas.
 const BAND = ['bandeiras-zoom', 'bandeiras-iguais', 'bandeiras-pb', 'bandeiras-americas', 'bandeiras-europa', 'bandeiras-africa', 'bandeiras-asia', 'bandeiras'], MOLD = ['pais', 'palavra', 'olho', 'soma', 'letra', 'escrita', 'conta', 'az'], LONG = ['bandeiras-zoom', 'pais', 'bandeiras-iguais', 'olho', 'bandeiras-pb', 'escrita'];
 export const RECEITA = [
-  { tipo: 'short', universo: '', medida: 'pe-60', n: 'Assunto mais falado' },
+  { tipo: 'short', hype: 1, universo: '', medida: 'pe-60', n: 'Assunto mais falado' },
+  { tipo: 'quiz', hype: 1, universo: 'atual', medida: 'pe-60', n: 'Quiz do que está em alta' },
   { tipo: 'quiz', de: BAND, medida: 'pe-60', n: 'Bandeiras, desafio novo' },
-  { tipo: 'dia', universo: '', medida: 'pe-60', n: 'Assuntos do dia' },
-  { tipo: 'quiz', de: MOLD, medida: 'pe-60', n: 'Modelo em alta' },
+  { tipo: 'short', hype: 1, universo: '', medida: 'pe-60', n: 'Assunto mais falado' },
   { tipo: 'quiz', de: LONG, medida: 'deitado-480', n: 'Vídeo longo' },
-  { tipo: 'quiz', de: BAND, pulo: 4, medida: 'pe-60', n: 'Bandeiras, desafio novo' },
-  { tipo: 'quiz', universo: 'atual', medida: 'pe-60', n: 'Quiz das notícias da semana' }];
+  { tipo: 'dia', universo: '', medida: 'pe-60', n: 'Assuntos do dia' },
+  { tipo: 'quiz', de: MOLD, medida: 'pe-60', n: 'Modelo em alta' }];
+// O assunto mais quente do termômetro que já passou na revisão e que o piloto não fez nos últimos 7 dias.
+export function daVez(hype, feitos, agora, min = 45, tipo = '') {
+  if (!hype?.temas || agora - hype.em > 6 * H) return null;
+  return hype.temas.filter(t => t.ok === true && t.ia && t.nota >= min && !(agora - (feitos[t.k] || 0) < 7 * 24 * H)).map(t => [t.nota + (t.sobe || 0) + (t.formato === tipo ? 8 : 0), t]).sort((a, b) => b[0] - a[0])[0]?.[1] || null;
+}
 export const pede = vez => { const r = RECEITA[vez % RECEITA.length], volta = Math.floor(vez / RECEITA.length); return { ...r, universo: r.de ? r.de[(volta + (r.pulo || 0)) % r.de.length] : r.universo }; };
 // Nunca repete título do canal: usa outra opção da fábrica ou ganha um número de série.
 export const inedito = (ops, usados) => { const u = new Set(usados.map(nz)), l = ops.find(t => !u.has(nz(t))); if (l) return l; let k = 2; while (u.has(nz(`${ops[0].slice(0, 84)} Parte ${k}`))) k++; return `${ops[0].slice(0, 84)} | Parte ${k}`; };
@@ -32,10 +37,13 @@ export function vaga(hs, ocupados, agora) {
   for (let d = 0; d < 14; d++) for (const h of [...hs].sort((a, b) => a - b)) { const t = +d0 + 3 * H + d * 24 * H + h * H; if (t > agora + H / 2 && ocupados.every(o => Math.abs(o - t) >= H)) return t; }
   throw new Error('Sem horário livre.');
 }
-export async function rodar({ E, env, f = fetch, radar, agora = Date.now(), espera = ms => new Promise(r => setTimeout(r, ms)) }) {
+const HORAS = Array.from({ length: 15 }, (_, i) => i + 8);
+export async function rodar({ E, env, f = fetch, radar, hype = null, agora = Date.now(), espera = ms => new Promise(r => setTimeout(r, ms)) }) {
   const nota = (t, tipo = 'info') => { E.log = [{ em: agora, t, tipo }, ...(E.log || [])].slice(0, 40); console.log(t); }, lim = k => String(env[k] || '').replace(/^[\s"']+|[\s"',]+$/g, ''), fim = (e, m) => { E.estado = e; E.msg = m; E.em = agora; return E; };
   E.fila ??= []; E.pubs ??= {}; E.pordia ??= 2;
   if (env.ACAO === 'ligar') { E.pordia = Math.max(1, Math.min(3, +env.PORDIA || 2)); if (!E.ligado) { E.ligado = true; E.desde = agora; E.falhas = 0; E.pausa = 0; nota('Piloto ligado.'); } else nota(`Ritmo mudado para ${E.pordia} por dia.`); }
+  if (env.ACAO === 'furar' || env.ACAO === 'naofurar') { E.furar = env.ACAO === 'furar'; nota(E.furar ? 'Fura-fila do hype ligado.' : 'Fura-fila do hype desligado.'); }
+  E.hype ??= {}; for (const k in E.hype) if (agora - E.hype[k] > 14 * 24 * H) delete E.hype[k];
   if (env.ACAO === 'desligar') { E.ligado = false; nota('Piloto desligado.'); }
   if (!E.ligado && env.ACAO !== 'testar') return fim('desligado', 'Desligado.');
   const id = lim('YT_CLIENT_ID'), seg = lim('YT_CLIENT_SECRET'), rt = lim('YT_REFRESH_TOKEN');
@@ -58,7 +66,7 @@ export async function rodar({ E, env, f = fetch, radar, agora = Date.now(), espe
     if (igual) { E.pubs[x.id] = { yt: igual.id, quando: igual.status.publishAt || '', t: titulo }; E.fila = E.fila.filter(q => q !== p); continue; }
     if (!x.rh?.aprovado) { E.pubs[x.id] = { fora: 1, t: titulo }; E.fila = E.fila.filter(q => q !== p); E.falhas = (E.falhas || 0) + 1; nota(`Sem aprovação do RH, não vai ao ar: "${titulo}".`, 'ruim'); continue; }
     const vr = await f(base + encodeURIComponent(x.video)); if (!vr.ok) throw new Error('Não achei o arquivo do vídeo.');
-    const bytes = Buffer.from(await vr.arrayBuffer()), quando = vaga(hs, ocup, agora), limpo = t => String(t).replace(/[<>]/g, '');
+    const bytes = Buffer.from(await vr.arrayBuffer()), quando = vaga(p.fura ? HORAS : hs, ocup, agora), limpo = t => String(t).replace(/[<>]/g, '');
     const ini = await f('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', { method: 'POST', headers: { ...HY, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': String(bytes.length) }, body: JSON.stringify({ snippet: { title: limpo(titulo), description: limpo(`${x.pagina.descricao}\n\n${x.pagina.hashtags.join(' ')}`).slice(0, 4500), tags: [...x.pagina.busca.slice(0, 10), 'id-' + x.id], categoryId: CAT[x.tema.cat] || '24', defaultLanguage: 'pt-BR', defaultAudioLanguage: 'pt-BR' }, status: { privacyStatus: 'private', publishAt: new Date(quando).toISOString(), selfDeclaredMadeForKids: false, containsSyntheticMedia: !!x.realista } }) });
     if (!ini.ok) throw new Error('O YouTube recusou o envio: ' + (await ini.text()).replace(/\s+/g, ' ').slice(0, 220));
     const v = await j(ini.headers.get('location'), { method: 'PUT', headers: { ...HY, 'Content-Type': 'video/mp4' }, body: bytes });
@@ -69,20 +77,25 @@ export async function rodar({ E, env, f = fetch, radar, agora = Date.now(), espe
   }
   const ks = Object.keys(E.pubs); for (const k of ks.slice(0, Math.max(0, ks.length - 120))) delete E.pubs[k];
   if (E.fila.length) return fim('produzindo', `${E.fila.length} vídeo${E.fila.length > 1 ? 's' : ''} sendo feito${E.fila.length > 1 ? 's' : ''} seguindo a estratégia.`);
+  const manda = async (r, k, extra = {}) => {
+    const pedido = `piloto${agora.toString(36)}${k}`, t = r.hype ? daVez(hype, E.hype, agora, extra.fura ? 65 : 45, r.tipo) : null, inputs = { tipo: r.tipo, universo: t && r.tipo === 'short' ? 'hype' : r.universo, medida: r.medida, ajuda: t ? t.nome : '', pedido };
+    const d = await f(`https://api.github.com/repos/${env.GITHUB_REPOSITORY}/actions/workflows/gerar.yml/dispatches`, { method: 'POST', headers: { Authorization: 'Bearer ' + env.TOKEN, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: 'main', inputs }) });
+    if (!d.ok) throw new Error('O GitHub não aceitou o pedido: ' + d.status); if (t) E.hype[t.k] = agora; E.fila.push({ pedido, em: agora, n: t ? `${r.tipo === 'quiz' ? 'Quiz' : 'Short'} do hype: ${t.nome}` : r.n, ...extra });
+  };
+  // Fura-fila: um assunto explodiu. Faz um Short já e usa a próxima hora livre, no máximo um por dia.
+  if (E.furar && marcados.length && (E.pausa || 0) <= agora && agora - (E.furou || 0) > 22 * H && daVez(hype, E.hype, agora, 65)) { E.furou = agora; await manda({ tipo: 'short', hype: 1, universo: '', medida: 'pe-60' }, 'f', { fura: 1 }); nota(`Explodiu agora: ${E.fila[0].n}. Passei na frente da fila.`, 'bom'); return fim('produzindo', 'Fazendo um Short do assunto que explodiu.'); }
   if (marcados.length) return fim('esperando', `${marcados.length} programado${marcados.length > 1 ? 's' : ''} no canal. Começo quando o último for ao ar.`);
   // 2. muitas falhas seguidas: descansa em vez de insistir
   if ((E.falhas || 0) >= 4) { E.falhas = 0; E.pausa = agora + 12 * H; nota('Quatro falhas seguidas. Descanso de 12 horas.', 'ruim'); }
   if (E.pausa > agora) return fim('pausa', 'Descansando depois de falhas seguidas. Volto sozinho.');
   // 3. nada programado: faz a próxima leva
   E.vez = E.vez || 0; for (let k = 0; k < E.pordia; k++) {
-    const r = pede(E.vez++), pedido = `piloto${agora.toString(36)}${k}`;
-    const d = await f(`https://api.github.com/repos/${env.GITHUB_REPOSITORY}/actions/workflows/gerar.yml/dispatches`, { method: 'POST', headers: { Authorization: 'Bearer ' + env.TOKEN, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: 'main', inputs: { tipo: r.tipo, universo: r.universo, medida: r.medida, pedido } }) });
-    if (!d.ok) throw new Error('O GitHub não aceitou o pedido: ' + d.status); E.fila.push({ pedido, em: agora, n: r.n });
+    await manda(pede(E.vez++), k);
   }
   nota(`Nada programado. Mandei fazer: ${E.fila.map(x => x.n).join(', ')}.`, 'bom'); return fim('produzindo', `${E.fila.length} vídeo${E.fila.length > 1 ? 's' : ''} sendo feito${E.fila.length > 1 ? 's' : ''} seguindo a estratégia.`);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const arq = process.argv[2] + '/piloto.json', E = await readFile(arq, 'utf8').then(JSON.parse).catch(() => ({})), radar = await readFile('radar.json', 'utf8').then(JSON.parse).catch(() => null);
-  try { await rodar({ E, env: process.env, radar }); } catch (e) { E.estado = 'erro'; E.msg = String(e.message).slice(0, 300); E.em = Date.now(); E.log = [{ em: Date.now(), t: E.msg, tipo: 'ruim' }, ...(E.log || [])].slice(0, 40); console.log(E.msg); }
+  const arq = process.argv[2] + '/piloto.json', E = await readFile(arq, 'utf8').then(JSON.parse).catch(() => ({})), radar = await readFile('radar.json', 'utf8').then(JSON.parse).catch(() => null), hype = await fetch(`https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY}/hype/hype.json?t=${Math.floor(Date.now() / 3e5)}`).then(r => r.ok ? r.json() : null).catch(() => null);
+  try { await rodar({ E, env: process.env, radar, hype }); } catch (e) { E.estado = 'erro'; E.msg = String(e.message).slice(0, 300); E.em = Date.now(); E.log = [{ em: Date.now(), t: E.msg, tipo: 'ruim' }, ...(E.log || [])].slice(0, 40); console.log(E.msg); }
   await writeFile(arq, JSON.stringify(E, null, 1));
 }

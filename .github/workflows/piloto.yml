@@ -31,7 +31,7 @@ jobs:
           mkdir -p /tmp/p
           curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/piloto/piloto.json?t=$(date +%s)" -o /tmp/p/piloto.json || echo '{}' > /tmp/p/piloto.json
           # desligado e sem ordem nova: não gasta máquina à toa
-          if [ "$ACAO" = ligar ] || [ "$ACAO" = desligar ] || [ "$ACAO" = testar ] || grep -q '"ligado": true' /tmp/p/piloto.json; then echo vai=1 >> "$GITHUB_OUTPUT"; fi
+          if [ "$ACAO" = ligar ] || [ "$ACAO" = desligar ] || [ "$ACAO" = testar ] || [ "$ACAO" = furar ] || [ "$ACAO" = naofurar ] || grep -q '"ligado": true' /tmp/p/piloto.json; then echo vai=1 >> "$GITHUB_OUTPUT"; fi
       - if: steps.e.outputs.vai
         uses: actions/checkout@v4
       - if: steps.e.outputs.vai

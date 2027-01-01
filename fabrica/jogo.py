@@ -144,7 +144,8 @@ def quiz(P,modo,aj):
     if moldes.eh(modo):return moldes.monta(P,modo)
     if modo not in NOMES:modo=random.choice(['bandeiras','capitais'])
     s=medida.segundos();pais=modo in('bandeiras','capitais') or modo in bd.VAR;ban=modo.startswith('bandeiras');va=modo[10:] if modo in bd.VAR else '';lg=s>75;n=100 if s>=720 else min(100,round((s-12)/(6.9 if ban else 8.1))) if lg else max(3,round((s-6)/(6.3 if pais else 8.2)));diz(5,'assunto',[f'montando o quiz: {NOMES[modo]}, {n} perguntas'],ja=True);ts=NOMES[modo]
-    if modo=='atual':n=min(n,18)
+    if modo=='atual' and aj and ((_g().do_hype(aj) or {}).get('yt')):modo='gerais'
+    if modo=='atual':n=min(n,8 if aj and not lg else 18)
     if pais:qs=_paises(modo,n)
     else:
         qs,ts=_ia(modo,aj,n,not lg)
