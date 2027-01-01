@@ -36,7 +36,7 @@ def julga(ts,g):
     nv=[t for t in ts if not t.get('ia')][:30]
     if not nv:return
     j=g.ia(f"""Você é o editor de um canal brasileiro no YouTube. Estes assuntos estão em alta agora. Para cada um, diga se dá um vídeo bom e seguro para monetizar, qualquer que seja o tema: futebol, famosos, TV, música, jogos, tecnologia, ciência, clima, comida, datas, dinheiro do dia a dia.
-"ok" é false se o centro do assunto for: {g.FORA}; resultado de loteria; ou se não der para entender do que se trata.
+"ok" é false se o centro do assunto for: {g.FORA}; resultado de loteria; só horário, canal ou link para assistir a algo, ou agenda local; ou se não der para entender do que se trata.
 {g.AVISO}
 {g.dados([{'n':i,'assunto':t['assunto'],'manchetes':[n['t'] for n in t['noticias'][:3]]} for i,t in enumerate(nv)])}
 JSON: {{"temas":[{{"n":0,"ok":true,"nome":"nome claro do assunto em até 34 letras, que alguém entenda sozinho","cat":"uma de {'|'.join(g.CATS)}","formato":"short se é uma história para contar, quiz se rende pelo menos 8 perguntas de conhecimento sobre o assunto","gancho":"título curioso e verdadeiro em até 70 letras, só com o que as manchetes dizem","motivo":"se ok for false, o porquê em até 5 palavras"}}]}}""",.3)

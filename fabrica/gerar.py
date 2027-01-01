@@ -195,7 +195,7 @@ def do_hype(t):
 def _sobre(hp):
     if not hp:return ''
     if hp.get('noticias'):return 'Este assunto está explodindo hoje. O título e o ângulo são sobre o que acabou de acontecer, nas manchetes: '+dados([x['t'] for x in hp['noticias']])
-    return 'É uma onda que está crescendo no YouTube agora. Faça um vídeo original na mesma onda, com fatos que dá para conferir e sem copiar estes: '+dados([x['t'] for x in hp.get('ex',[])])
+    return 'É uma onda que está crescendo no YouTube agora. Escolha um fato bem específico dentro dela. Ideia de partida, que só vale se as fontes confirmarem: '+dados(hp.get('gancho',''))+' Faça um vídeo original, com fatos que dá para conferir e sem copiar estes: '+dados([x['t'] for x in hp.get('ex',[])])
 def acha_pedido(t):
     hp=do_hype(t) if os.environ.get('UNIVERSO')=='hype' else None
     if hp:diz(8,None,[f"termômetro: {hp['nome']}, nota {hp['nota']}"],ja=True)
