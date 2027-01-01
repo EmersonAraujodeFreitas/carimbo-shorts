@@ -1,0 +1,30 @@
+name: Ensaio do hype
+on:
+  push:
+    branches: [teste-hype]
+jobs:
+  ensaio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {tipo: short, universo: hype, ajuda: 'Curiosidades Geográficas e Mapas'}
+          - {tipo: short, universo: hype, ajuda: 'Granizo e Alerta de Temporais'}
+          - {tipo: quiz, universo: atual, ajuda: 'Wizards x Spurs na NBA'}
+          - {tipo: quiz, universo: atual, ajuda: 'Fatos Curiosos Sobre Animais'}
+          - {tipo: quiz, universo: atual, ajuda: ''}
+    env:
+      TIPO: ${{ matrix.tipo }}
+      UNIVERSO: ${{ matrix.universo }}
+      AJUDA: ${{ matrix.ajuda }}
+      MEDIDA: pe-60
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy pillow playwright babel && npm i --silent --prefix ~/.cache/figuras @iconify-json/fluent-emoji-flat@1 flag-icons@7
+      - run: python fabrica/gerar.py assunto /tmp/p || echo "@@ FALHOU"
+      - run: python ensaio.py
