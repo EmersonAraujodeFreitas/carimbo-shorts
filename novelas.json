@@ -1,0 +1,183 @@
+[
+ {
+  "id": "6b33989e",
+  "titulo": "O Mestre da Pedra Apagada",
+  "universo": "epico",
+  "sinopse": "Humilhado por carregar um cristal cinza sem brilho, um jovem polidor desperta o poder das feras lendárias bem no meio da arena real.",
+  "segredo": "O cristal cinza é o coração selado do Dragão Primordial, e o reitor da academia trocou a pedra verdadeira do herói quando ele ainda era bebê.",
+  "elenco": [
+   {
+    "nome": "Léo",
+    "papel": "o polidor humilhado",
+    "visual": "Realistic 28-year-old adult Brazilian man with warm brown skin, short curly black hair, and determined amber eyes. He wears a dusty navy-blue apprentice tunic with silver trim and carries a dull grey crystal pendant.",
+    "tipo": "homem jovem",
+    "jeito": "firme e injustiçado",
+    "voz": "Puck"
+   },
+   {
+    "nome": "Brisa",
+    "papel": "a noiva que o desprezou",
+    "visual": "Realistic 26-year-old adult woman with pale porcelain skin, long straight platinum-blonde hair, and sharp icy-blue eyes. She wears an ornate crimson velvet academy robe with gold embroidery and a glowing ruby tiara.",
+    "tipo": "mulher jovem",
+    "jeito": "irônica e vaidosa",
+    "voz": "Leda"
+   },
+   {
+    "nome": "Vitor",
+    "papel": "o reitor traidor",
+    "visual": "Realistic 52-year-old adult man with olive skin, neatly combed salt-and-pepper hair, a trimmed beard, and calculating dark green eyes. He wears a high-collared emerald-green archmage coat and a heavy gold signet ring.",
+    "tipo": "homem maduro",
+    "jeito": "frio e calculista",
+    "voz": "Orus"
+   },
+   {
+    "nome": "Nara",
+    "papel": "a guardiã que sabe demais",
+    "visual": "Realistic 45-year-old adult Black woman with deep bronze skin, braided dark hair with silver beads, and wise golden-brown eyes. She wears a flowing violet silk cloak over leather armor and holds a carved wooden staff.",
+    "tipo": "mulher madura",
+    "jeito": "sábia e enigmática",
+    "voz": "Gacrux"
+   }
+  ],
+  "lugares": [
+   {
+    "nome": "Arena das Nuvens",
+    "en": "A massive floating stone arena surrounded by drifting white clouds, bright midday sunlight, glowing blue magic runes carved into the floor."
+   },
+   {
+    "nome": "Oficina dos Cristais",
+    "en": "A dimly lit underground crystal workshop with warm orange lantern light, dusty wooden tables, and shelves full of sparkling colorful gems."
+   },
+   {
+    "nome": "Salão do Conselho",
+    "en": "A grand marble hall with tall arched windows, golden afternoon sunlight streaming in, crystal chandeliers, and a long obsidian table."
+   }
+  ],
+  "capitulos": [
+   {
+    "n": 1,
+    "titulo": "A Pedra Apagada Desperta na Arena",
+    "resumo": "Brisa humilha Léo publicamente e rompe o noivado por causa de sua pedra sem brilho na Arena das Nuvens. O cristal cinza desperta com raios lendários, fazendo o reitor Vitor entrar em pânico para esconder seu segredo antigo.",
+    "gancho": "Por que o reitor teme tanto o despertar da pedra cinza de Léo?"
+   }
+  ]
+ },
+ {
+  "id": "6b31ecab",
+  "titulo": "O Cristal do Inútil",
+  "universo": "epico",
+  "sinopse": "Humilhado na arena por não ter magia, um carregador descobre que seu sangue ativa o artefato mais perigoso do reino flutuante.",
+  "segredo": "O suposto cristal sem valor que ele carrega no peito é o núcleo que sustenta a ilha flutuante dos nobres.",
+  "elenco": [
+   {
+    "nome": "Beto",
+    "papel": "o carregador desprezado",
+    "visual": "adult male, 28 years old, short messy black hair, dark brown eyes, bronze skin, strong jaw, wearing a tattered dark green tunic, leather wrist guards, and carrying a glowing blue crystal pendant.",
+    "tipo": "homem jovem",
+    "jeito": "humilde, firme e determinado",
+    "voz": "Puck"
+   },
+   {
+    "nome": "Vander",
+    "papel": "o nobre arrogante",
+    "visual": "adult male, 35 years old, slicked-back blonde hair, sharp icy blue eyes, pale skin, wearing ornate gold and white battle armor with a crimson cape and high leather boots.",
+    "tipo": "homem maduro",
+    "jeito": "debochado, autoritário e frio",
+    "voz": "Orus"
+   },
+   {
+    "nome": "Nara",
+    "papel": "a guardiã dos segredos",
+    "visual": "adult female, 30 years old, long braided auburn hair, hazel eyes, deep olive skin, wearing a sleek purple mage robe with glowing silver runes and a brass pocket watch.",
+    "tipo": "mulher jovem",
+    "jeito": "misteriosa, sabia e protetora",
+    "voz": "Leda"
+   }
+  ],
+  "lugares": [
+   {
+    "nome": "Arena dos Cristais",
+    "en": "A massive floating stone amphitheater floating above clouds, glowing blue magical barriers around the arena floor, bright midday sunlight casting sharp shadows."
+   },
+   {
+    "nome": "Academia de Força",
+    "en": "An ancient marble training hall filled with floating obsidian weights, colorful magical banners, lit by warm torchlight during golden hour dusk."
+   },
+   {
+    "nome": "Abismo dos Descartados",
+    "en": "A dark rocky canyon under a floating island, glowing neon blue crystal veins in the cliff walls, foggy atmosphere at twilight."
+   }
+  ],
+  "capitulos": [
+   {
+    "n": 1,
+    "titulo": "O Despertar do Esquecido",
+    "resumo": "Beto, um carregador de 28 anos sem magia, é humilhado pelo nobre Vander na Arena dos Cristais. Durante o confronto, seu pingente antigo desperta e absorve a magia, fazendo toda a ilha tremer.",
+    "gancho": "O que acontecerá agora que o carregador despertou o artefato proibido?"
+   }
+  ]
+ },
+ {
+  "id": "6b31e24c",
+  "titulo": "A Herança da Pitaya",
+  "universo": "frutas",
+  "sinopse": "Na mansão mais cara da cidade, uma noiva apaixonada descobre que seu noivo só quer a fortuna da família, mas um mordomo misterioso guarda a prova que pode destruir o casamento.",
+  "segredo": "O noivo na verdade não é um empresário rico, ele é um impostor falido que trocou de identidade com o verdadeiro herdeiro desaparecido.",
+  "elenco": [
+   {
+    "nome": "Pita",
+    "papel": "a noiva enganada",
+    "visual": "An adult anthropomorphic pink pitaya fruit with vibrant magenta skin, green leaf tips, and expressive dark eyes. She wears a sleek champagne silk evening gown, white pearl drop earrings, and a delicate silver bracelet.",
+    "tipo": "mulher jovem",
+    "jeito": "doce, romântica e magoada",
+    "voz": "Leda"
+   },
+   {
+    "nome": "Beto",
+    "papel": "o noivo interesseiro que engana",
+    "visual": "An adult anthropomorphic golden mango with smooth yellow-orange skin, a tall slender silhouette, and sharp amber eyes. He wears a tailored navy blue tuxedo, a crisp white shirt, a burgundy bow tie, and a shiny gold wristwatch.",
+    "tipo": "homem jovem",
+    "jeito": "charmoso, falso e calculista",
+    "voz": "Puck"
+   },
+   {
+    "nome": "Dona Berê",
+    "papel": "a tia milionária que desconfia",
+    "visual": "An adult anthropomorphic deep purple eggplant with glossy skin, a plump pear-shaped silhouette, and piercing green eyes. She wears an emerald green velvet gown, a faux fur stole, diamond stud earrings, and holds gold-rimmed lorgnette glasses.",
+    "tipo": "mulher madura",
+    "jeito": "elegante, desconfiada e irônica",
+    "voz": "Gacrux"
+   },
+   {
+    "nome": "Seu Alho",
+    "papel": "o mordomo que sabe demais",
+    "visual": "An adult anthropomorphic white garlic bulb with papery cream skin, a stout round silhouette, and wise hazel eyes. He wears a classic black butler tailcoat, a crisp white vest, white gloves, and a silver pocket watch.",
+    "tipo": "homem grave",
+    "jeito": "sério, misterioso e protetor",
+    "voz": "Algenib"
+   }
+  ],
+  "lugares": [
+   {
+    "nome": "Salão de Cristal",
+    "en": "A luxurious mansion ballroom with crystal chandeliers, marble floors, and tall arched windows, bathed in warm golden sunset light."
+   },
+   {
+    "nome": "Terraço da Piscina",
+    "en": "An upscale rooftop terrace overlooking a glittering city skyline with an infinity pool, illuminated by soft blue moonlight and warm string lights at night."
+   },
+   {
+    "nome": "Cozinha Gourmet",
+    "en": "A sleek modern mansion kitchen with white marble countertops, copper pots, and stainless steel appliances, lit by bright morning sunlight."
+   }
+  ],
+  "capitulos": [
+   {
+    "n": 1,
+    "titulo": "O Noivado das Máscaras",
+    "resumo": "Pita confronta Beto sobre suas intenções, mas é defendida pela desconfiada Dona Berê. O mordomo Seu Alho intervém e revela um documento que prova que Beto é um impostor que roubou a identidade do herdeiro.",
+    "gancho": "Onde está o verdadeiro herdeiro desaparecido?"
+   }
+  ]
+ }
+]
