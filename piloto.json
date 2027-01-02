@@ -1,0 +1,41 @@
+{
+ "fila": [
+  {
+   "pedido": "pilotomyegyiudf",
+   "em": 1798897220581,
+   "n": "Short do hype: Geografia curiosa do Brasil",
+   "fura": 1
+  }
+ ],
+ "pubs": {},
+ "pordia": 2,
+ "estado": "produzindo",
+ "msg": "1 vídeo sendo feito seguindo a estratégia.",
+ "em": 1798897245857,
+ "ligado": true,
+ "desde": 1798678746010,
+ "falhas": 0,
+ "pausa": 0,
+ "log": [
+  {
+   "em": 1798897220581,
+   "t": "Explodiu agora: Short do hype: Geografia curiosa do Brasil. Passei na frente da fila.",
+   "tipo": "bom"
+  },
+  {
+   "em": 1798897220581,
+   "t": "Fura-fila do hype ligado.",
+   "tipo": "info"
+  },
+  {
+   "em": 1798678746010,
+   "t": "Piloto ligado.",
+   "tipo": "info"
+  }
+ ],
+ "hype": {
+  "brasil curiosa geografia": 1798897220581
+ },
+ "furar": true,
+ "furou": 1798897220581
+}
